@@ -39,6 +39,7 @@ DOCUMENT CONTENT — the sections below are the document outline. Write them as 
 | Base-Case Operating Income, FY+5 | $X.XB (X% margin vs X% today) |
 | Top Growth Driver | [driver — $X.XB incremental revenue by FY+5] |
 | Our Base vs Consensus | Above / In line / Below — FY+2 revenue $X.XB vs consensus $X.XB (±X%) |
+| Probability-Weighted FY+3 Share Price | $X (±X% vs $X current; ±X%/yr) — base $X at Xx P/E |
 | Probability-Weighted FY+5 Share Price | $X (±X% vs $X current; ±X%/yr) — base $X at Xx P/E |
 | Single Biggest Advantage | [1 phrase] |
 | Single Biggest Risk | [1 phrase] |
@@ -93,7 +94,26 @@ Name every material driver of revenue or margin growth (typically 4–8). Cover 
 - **Incremental margin:** 1 bullet — FY0→FY+5 change in operating income ÷ change in revenue, and whether that is credible vs the company's history.
 - **Margin risk:** 1 bullet — the one cost line most likely to absorb the growth (new-product ramp costs, price-downs, capacity build, stock-based compensation).
 
-### 4. Scenarios — FY+5 (From Revenue to Share Price)
+### 4. Scenarios — FY+3 (The Midpoint Check)
+
+*The same four scenarios as section 5 (Bear, Base, Bull, Extreme Bull), with the **same probabilities**, measured at FY+3: where each scenario's path stands three years out and what the stock is worth there. It shows how much of the long-run value is reachable in the nearer window, and gives the PM a dated checkpoint to test each scenario against. The full scenario stories ("what has to happen", "early evidence") live in section 5; here each gets one line on what must be true by FY+3.*
+
+**Method:** identical to section 5's three steps, with FY+3 in place of FY+5 — FY+3 EPS = (FY+3 operating income − net interest) × (1 − tax rate) ÷ FY+3 diluted shares (same tax rate and GAAP / non-GAAP basis as section 5; the share count follows the same path, at its FY+3 point); multiple at FY+3 is our assumption, justified in one phrase; annualized return over the years to the FY+3 year-end. Two consistency rules:
+- **On the path:** each scenario's FY+3 revenue and margin must sit on the way to its own FY+5 figures (state FY+3→FY+5 CAGR in the table), and the Base row must equal the bridge's FY+3 column (section 2) and the profitability path's FY+3 margin (section 3).
+- **Multiples:** growth is faster at FY+3 than at FY+5, so within a scenario the FY+3 multiple is normally **at or above** its FY+5 multiple; Bear < Base < Bull still holds across scenarios. If you assume otherwise, say why.
+
+| Scenario | Probability | FY+3 Revenue (CAGR from FY0) | FY+3 → FY+5 Revenue CAGR | FY+3 Op. Margin | FY+3 EPS | Multiple at FY+3 | **Implied FY+3 Price** | Return vs Current (±%/yr over X.X yrs) |
+|----------|-------------|------------------------------|--------------------------|-----------------|----------|------------------|------------------------|----------------------------------------|
+| Bear | X% | $X.XB (+X%) | X% | X% | $X.XX | Xx P/E | **$X** | ±X% (±X%/yr) |
+| Base | X% | $X.XB (+X%) | X% | X% | $X.XX | Xx P/E | **$X** | ±X% (±X%/yr) |
+| Bull | X% | $X.XB (+X%) | X% | X% | $X.XX | Xx P/E | **$X** | ±X% (±X%/yr) |
+| Extreme Bull | X% | $X.XB (+X%) | X% | X% | $X.XX | Xx P/E | **$X** | ±X% (±X%/yr) |
+| **Probability-weighted** | 100% | $X.XB | — | — | $X.XX | — | **$X (Σ probability × scenario price)** | ±X% (±X%/yr) |
+
+- **What must be true by FY+3:** one line per scenario — the run-rate, contract, launch or margin that marks the scenario as on track at the FY+3 checkpoint (in dollars or %).
+- **FY+3 vs FY+5:** 1 bullet — compare the probability-weighted annualized returns at FY+3 and FY+5. Is the value front-loaded (most of it reachable by FY+3) or back-end-loaded (it needs the FY+4–FY+5 drivers)? A back-end-loaded case asks the PM to hold through more execution risk; say so.
+
+### 5. Scenarios — FY+5 (From Revenue to Share Price)
 
 *Four scenarios — Bear, Base, Bull, Extreme Bull — each worked end to end: what has to happen, the FY+5 revenue and profit, the FY+5 earnings per share, the multiple, and the implied share price and return. Each scenario is its own sub-section, so a reader sees one coherent story per case rather than two tables to cross-reference. The share price is a long-horizon, probability-weighted view of the growth outlook — not the 12-month price target.*
 
@@ -127,7 +147,7 @@ Write the four sub-sections in this order (Bear, Base, Bull, Extreme Bull), each
 *(same layout; the ✅ / ⚠️ drivers over-deliver)*
 
 #### Extreme Bull — X% probability
-*(same layout. This is the blue-sky case: every driver in the inventory works, including the speculative 🔴 ones, at the top of the market-size range. It is not a price target; it sizes the right tail. Keep its probability low — typically ≤10% — and name the 1–2 proof points that would have to appear first. If it needs a market share the Addressable Market Check (section 5) flags as implausible, say so in "What has to happen".)*
+*(same layout. This is the blue-sky case: every driver in the inventory works, including the speculative 🔴 ones, at the top of the market-size range. It is not a price target; it sizes the right tail. Keep its probability low — typically ≤10% — and name the 1–2 proof points that would have to appear first. If it needs a market share the Addressable Market Check (section 6) flags as implausible, say so in "What has to happen".)*
 
 #### Probability-Weighted Outcome
 
@@ -143,9 +163,9 @@ Write the four sub-sections in this order (Bear, Base, Bull, Extreme Bull), each
 - **Sensitivity:** one compact table of the **Base-case** implied price at three multiples (a low, the base, a high — e.g., 15x / 20x / 25x) against EPS at −20% / base / +20%, so the PM sees what the answer hinges on.
 - **Read:** 1 bullet — does the weighted annualized return clear a reasonable hurdle (state it, e.g., 10–12%/yr) at today's price, and which scenario carries most of the value (e.g., "Extreme Bull is 8% likely but supplies 30% of the weighted price").
 - **Quality:** state whether the growth itself is high-quality (recurring, diversified, contract-backed) or low-quality (one product, one customer, cyclical).
-- **Consistency:** the scenario revenues and margins must be the ones in the bridge (section 2) and profitability path (section 3), and the current price and share count must match the valuation and income-statement analyses (reconcile, don't restate). The valuation skill still sets the 12-month price target and stop.
+- **Consistency:** the scenario revenues and margins must be the ones in the bridge (section 2) and profitability path (section 3), the probabilities must match the FY+3 scenarios (section 4), and the current price and share count must match the valuation and income-statement analyses (reconcile, don't restate). The valuation skill still sets the 12-month price target and stop.
 
-### 5. Addressable Market Check
+### 6. Addressable Market Check
 
 | Market | TAM Today | TAM in FY+5 | TAM CAGR | Company Share Today | Share Implied by Base Case | Source |
 |--------|-----------|-------------|----------|---------------------|----------------------------|--------|
@@ -247,8 +267,8 @@ Do not write a python-docx script. Write the content as a JSON spec and render i
 
 - Spec: `Outputs/{TICKER}/6_{ticker_lowercase}_business_potential_{YYYYMMDD}_spec.json` with `"skill": "business_potential"`, `"title": "{TICKER} — Business Potential"`, `"output": "Outputs/{TICKER}/6_{ticker_lowercase}_business_potential_analysis_{YYYYMMDD}.docx"`
 - `{YYYYMMDD}` is the run date (use the date the parent `/single_stock_deep_research` run passed in, else today's): a same-day re-run overwrites these files, earlier dates stay as history, and the HTML hub links the pages of the same date.
-- Growth Outlook: the `###` sub-sections (1–5) are `heading` blocks with `"level": 2`; within section 4, each scenario sub-section (`####` Bear, Base, Bull, Extreme Bull, Probability-Weighted Outcome) is a `heading` block with `"level": 3`. Driver Inventory: `fills` on the Status cell — `C6EFCE` for ✅, `FFEB9C` for ⚠️, `FFC7CE` for 🔴. Revenue Bridge and Profitability Path: `bold_rows` on the Total revenue row; `F2F2F2` fills on every "our estimate" cell (FY+3 / FY+5 columns) to mark estimates. Scenarios (section 4): each scenario sub-section is one table — fill every cell of the Bear table `FFC7CE`, Base `FFEB9C`, Bull `C6EFCE`, Extreme Bull `A9D08E`, except the FY+5 EPS and Multiple value cells, which are `F2F2F2` (our assumptions); `bold_rows` on the Implied FY+5 share price row; the Probability-Weighted Outcome table has no fills with `bold_rows` on its price row; the sensitivity table follows it. Each table's `source` names the reported, guided, consensus and our-estimate inputs.
-- `summary.key_figures` must include: base-case FY+3 and FY+5 revenue with CAGR, base-case FY+5 operating margin, the FY+5 revenue range across bear / bull / extreme bull, the probability-weighted FY+5 share price with its annualized return and the base-case multiple, the top driver with its FY+5 dollars, and the NBT readiness score — `/single_stock_deep_research` reads these for its Growth Outlook.
+- Growth Outlook: the `###` sub-sections (1–6) are `heading` blocks with `"level": 2`; within section 5, each scenario sub-section (`####` Bear, Base, Bull, Extreme Bull, Probability-Weighted Outcome) is a `heading` block with `"level": 3`. Driver Inventory: `fills` on the Status cell — `C6EFCE` for ✅, `FFEB9C` for ⚠️, `FFC7CE` for 🔴. Revenue Bridge and Profitability Path: `bold_rows` on the Total revenue row; `F2F2F2` fills on every "our estimate" cell (FY+3 / FY+5 columns) to mark estimates. FY+3 Scenarios (section 4): one table followed by its bullets; fill every cell of the Bear row `FFC7CE`, Base `FFEB9C`, Bull `C6EFCE`, Extreme Bull `A9D08E`, except the FY+3 EPS and Multiple cells, which are `F2F2F2` (our assumptions); the Probability-weighted row has no fills and is in `bold_rows`. FY+5 Scenarios (section 5): each scenario sub-section is one table — fill every cell of the Bear table `FFC7CE`, Base `FFEB9C`, Bull `C6EFCE`, Extreme Bull `A9D08E`, except the FY+5 EPS and Multiple value cells, which are `F2F2F2` (our assumptions); `bold_rows` on the Implied FY+5 share price row; the Probability-Weighted Outcome table has no fills with `bold_rows` on its price row; the sensitivity table follows it. Each table's `source` names the reported, guided, consensus and our-estimate inputs.
+- `summary.key_figures` must include: base-case FY+3 and FY+5 revenue with CAGR, base-case FY+5 operating margin, the FY+5 revenue range across bear / bull / extreme bull, the probability-weighted FY+3 share price with its annualized return, the probability-weighted FY+5 share price with its annualized return and the base-case multiple, the top driver with its FY+5 dollars, and the NBT readiness score — `/single_stock_deep_research` reads these for its Growth Outlook.
 - NBT Readiness Scorecard: `bold_rows` on the Total row and a `fills` entry on its score cell — `C6EFCE` for 17–20, `FFEB9C` for 9–16, `FFC7CE` for ≤8.
 - Close with a `read_through` block (dimension: `NBT-Readiness`) — it replaces the Read-Through section above.
 - Render: `PYTHONIOENCODING=utf-8 .venv/Scripts/python report_renderer.py Outputs/{TICKER}/6_{ticker_lowercase}_business_potential_{YYYYMMDD}_spec.json` — writes the `.docx`, the interactive `.html`, `6_{ticker_lowercase}_business_potential_{YYYYMMDD}_summary.json` and refreshes `Outputs/index.html`
@@ -257,4 +277,4 @@ Do not write a python-docx script. Write the content as a JSON spec and render i
 
 ## Changes Since Last Run (when an earlier run exists)
 
-Before writing the spec, run `PYTHONIOENCODING=utf-8 .venv/Scripts/python prior_run.py Outputs/{TICKER}/6_{ticker_lowercase}_business_potential {YYYYMMDD}` (today's run date). If it returns `{"prior": null}` this is initial coverage and nothing below applies. Otherwise this is an update: follow `references/changes-since-last-run.md` and add a **"What Changed Since {prior date}"** section straight after the verdict / read-through / opening block. Items to compare for this skill: base-case FY+3 / FY+5 revenue, CAGR and operating margin; each growth driver's status and FY+5 dollars (new, dropped, upgraded ⚠️→✅); scenario probabilities; implied FY+5 share price per scenario, the probability-weighted price and the multiples assumed; NBT readiness score (/20) and each dimension score; NBT spend ratio; new signed deals, capacity, launches; the primary emerging opportunity if it changed.
+Before writing the spec, run `PYTHONIOENCODING=utf-8 .venv/Scripts/python prior_run.py Outputs/{TICKER}/6_{ticker_lowercase}_business_potential {YYYYMMDD}` (today's run date). If it returns `{"prior": null}` this is initial coverage and nothing below applies. Otherwise this is an update: follow `references/changes-since-last-run.md` and add a **"What Changed Since {prior date}"** section straight after the verdict / read-through / opening block. Items to compare for this skill: base-case FY+3 / FY+5 revenue, CAGR and operating margin; each growth driver's status and FY+5 dollars (new, dropped, upgraded ⚠️→✅); scenario probabilities; implied FY+3 and FY+5 share price per scenario, the probability-weighted prices and the multiples assumed (a prior run without FY+3 scenarios has no FY+3 comparison: say so once, don't recompute it); NBT readiness score (/20) and each dimension score; NBT spend ratio; new signed deals, capacity, launches; the primary emerging opportunity if it changed.
