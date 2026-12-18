@@ -34,7 +34,7 @@ END_STR   = END.strftime("%Y-%m-%d")
 # from a web search each run (see /market_sentiment_analysis Step 1) and
 # passed here; without a fresh value the Buffett chart/current-reading will
 # silently drift from the true current level over time.
-BUFFETT_ANCHOR_VALUE = 208.0   # % Market Cap/GDP, as of 2026-11-20 (228% on Nov 13 scaled by S&P 500 7562 -> 6910; Statista Q3 2026 reads 225%)
+BUFFETT_ANCHOR_VALUE = 217.7   # % Market Cap/GDP, as of 2026-12-17 (Dec 7 LongTermTrends 218.5% rolled forward by S&P 500 7,222.54 -> 7,196.60)
 
 STYLE = {
     "figure.facecolor": "white",
