@@ -441,7 +441,7 @@ Everything below is for working on the code and the skills.
     - Fisher's 15 Points, each scored 0–2 with sourced, dated evidence (max 30)
     - Knockout gate (PASS / FLAG / FAIL): Points 14 or 15 at 0, accounting or related-party red flags, dilution-funded growth, or no growth runway; a FAIL ends the case but the report is still completed
     - Modern overlays scored 0–2 each (max 10): ROIC vs cost of capital, FCF per share growth, durability of advantage, capital allocation, cyclicality/concentration
-    - Valuation: Bear / Base / Bull return model `((EPS_end × PE_end) / (EPS_now × PE_now))^(1/N) − 1`, multiple-compression test (−25% / −50%), reverse check, 3–5 peers; ranges, never a single-point target
+    - Valuation: Bear / Base / Bull return model `((EPS_end × PE_end) / (EPS_now × PE_now))^(1/N) − 1`, multiple-compression test (−25% / −50%) and reverse check, run at two horizons (3 and 5 years) in separate "Valuation at Year 3" / "Valuation at Year 5" sub-sections of the same format; then 3–5 peers; ranges, never a single-point target. The price rating and call stay anchored on the 5-year model
     - Sell rules (Fisher's three triggers, made company-specific) plus buy-more triggers
   - Classification: combined score /40 + gate → Fisher-grade compounder (34–40) / Strong candidate (27–33) / Watchlist (20–26) / Does not meet Fisher's standard; paired with a price-attractiveness rating (Attractive / Fair / Demanding / Unattractive)
   - Full-call `verdict` block mapped from classification × price: LONG (compounder or strong candidate at an attractive/fair price), PASS (great business at a demanding price, or watchlist), AVOID (fails the standard or the gate); long-only, never SHORT

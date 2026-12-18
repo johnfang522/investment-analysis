@@ -108,12 +108,16 @@ These reflect lessons Fisher did not need to emphasize. Score each 0 to 2 (max 1
 ### Step 6: Valuation reality check
 Fisher paid up for quality but not blindly. Show that the price embeds sensible expectations.
 
-1. **Return model.** Annualized price return over N years (default 5):
+Run the valuation at **two horizons, N = 3 and N = 5 years**, from the same starting EPS, price and starting multiple. Steps 1–4 are done once per horizon, in the same format; step 5 is done once.
+
+1. **Return model.** Annualized price return over N years:
    `((EPS_end x PE_end) / (EPS_now x PE_now))^(1/N) - 1`, plus dividends if material.
-2. **Three scenarios** in a table: Bear / Base / Bull, each with EPS CAGR, exit P/E, resulting annualized return, and the evidence supporting that scenario's growth rate.
-3. **Multiple compression test.** Hold EPS growth at the base case and show how returns change if the exit multiple is 25% and 50% lower than today's. Call out explicitly when great earnings growth still yields poor returns because of the starting multiple.
-4. **Reverse check.** What EPS growth for how many years is the current price implying? Is that consistent with the Step 3 evidence?
-5. **Peer context.** Compare P/E, EV/sales, and FCF yield against 3 to 5 true peers, adjusting for growth.
+2. **Three scenarios** in a table: Bear / Base / Bull, each with EPS CAGR, EPS at year N, exit P/E, price at year N, resulting annualized return, and the evidence supporting that scenario's growth rate.
+   - Use the same EPS CAGRs at both horizons unless the evidence supports a different near-term rate (e.g. consensus for the next 3 years, or a cycle peak or trough inside the window); if they differ, say why in the evidence column.
+   - Exit P/Es may differ by horizon: a 3-year exit sits closer to today's multiple, a 5-year exit nearer the steady-state multiple. State the choice.
+3. **Multiple compression test.** Hold EPS growth at the base case and show how returns change if the exit multiple is 25% and 50% lower than today's. Call out explicitly when great earnings growth still yields poor returns because of the starting multiple. At 3 years, a de-rating has less time for EPS growth to offset it, so the hit is larger; say so when it is.
+4. **Reverse check.** What EPS growth over the horizon is the current price implying (for a 10%/yr return at the base-case exit P/E and at 15x)? Is that consistent with the Step 3 evidence?
+5. **Peer context** (once, after both horizons). Compare P/E, EV/sales, and FCF yield against 3 to 5 true peers, adjusting for growth.
 
 Do not give a single-point price target. Give ranges and the assumptions that drive them.
 
@@ -140,7 +144,7 @@ Compute:
 
 Then pair business quality with price in a 2-line summary:
 - **Business quality:** classification above.
-- **Price attractiveness:** Attractive / Fair / Demanding / Unattractive, based on the Step 6 base-case annualized return and multiple-compression sensitivity.
+- **Price attractiveness:** Attractive / Fair / Demanding / Unattractive, based on the Step 6 five-year base-case annualized return and multiple-compression sensitivity; note it when the 3-year view tells a different story (e.g. a near-term de-rating risk).
 
 Final one-paragraph conclusion in plain language: what you would need to believe, the biggest risk, and what to monitor next. Offer research conclusions as analysis, not personalized advice.
 
@@ -176,19 +180,22 @@ Do not write a python-docx script. Write the report as a JSON spec and render it
 1. Spec: `Outputs/{TICKER}/{ticker_lowercase}_fisher_analysis_{YYYYMMDD}_spec.json` with `"output": "Outputs/{TICKER}/{ticker_lowercase}_fisher_analysis_{YYYYMMDD}.docx"` (the `.html` is written next to it; the `.docx` only if Word was requested).
 2. `"ticker"`, `"skill": "fisher"`, `"title"`: "{TICKER} — Fisher Growth Analysis", `"subtitle"`: company name, price and as-of date, analysis date, holding-period assumption.
 3. Blocks, in this order:
-   1. **Verdict** — a `verdict` block: `bias` and `conviction` from Step 9; `rows` = Current Price (as-of date) · Combined Score (X/40: Fisher X/30 + Overlays X/10) · Knockout Gate · Business Quality · Price Attractiveness · Base-Case Annualized Return (N years) · Bear–Bull Price Range at Year N · Sizing; `bullets` = `**Justification:** ...` plus the buy-more price/condition.
+   1. **Verdict** — a `verdict` block: `bias` and `conviction` from Step 9; `rows` = Current Price (as-of date) · Combined Score (X/40: Fisher X/30 + Overlays X/10) · Knockout Gate · Business Quality · Price Attractiveness · Base-Case Annualized Return (3 yrs) · Base-Case Annualized Return (5 yrs) · Bear–Bull Price Range at Year 3 · Bear–Bull Price Range at Year 5 · Sizing (the price rating and call stay anchored on the 5-year model; the 3-year rows show the nearer-term path); `bullets` = `**Justification:** ...` plus the buy-more price/condition.
    2. **Business Snapshot** — `table`, then the "This is a business that ___." line as a `paragraph`.
    3. **Scuttlebutt Findings** — `table` (Channel · What we found · Signal ✅ ⚠️ 🔴 · Source/date), then the verdict and 3–5 `bullets`.
    4. **How to Read the Scores** — one `bullets` block with parent items and `children`: the 0 / 1 / 2 point scale; the combined-score bands from Step 8; the gate outcomes (PASS / FLAG / FAIL).
    5. **Fisher 15 Points Scorecard** — `table` (# · Question · Score · Evidence · Source/date) with a bold subtotal row (`bold_rows`); `fills` on the Score cell: `C6EFCE` for 2, `FFEB9C` for 1, `FFC7CE` for 0.
    6. **Knockout Gate** — a colored `paragraph` (`007000` PASS · `BF8F00` FLAG · `C00000` FAIL) + reasoning `bullets`.
    7. **Modern Overlays** — `table` (Overlay · Score · Evidence · Source/date), same fills, bold subtotal row.
-   8. **Valuation Reality Check** — scenario `table` (Bear / Base / Bull: EPS CAGR · exit P/E · annualized return · evidence), multiple-compression `table`, reverse-check `bullets`, peer `table` with `"sortable": true`.
+   8. **Valuation Reality Check** — a short `bullets` block (starting EPS, starting multiple, return formula), then two sub-sections, each opened by a `heading` with `"level": 2`, in the same format:
+      - **Valuation at Year 3 (FY{now+3})**: scenario `table` (Scenario · EPS CAGR · EPS at year 3 · exit P/E · price at year 3 · annualized return · evidence), multiple-compression `table` (fills `C6EFCE` / `FFEB9C` / `FFC7CE`), reverse-check `bullets`.
+      - **Valuation at Year 5 (FY{now+5})**: the same three blocks for N = 5.
+      - After both sub-sections, the peer `table` with `"sortable": true` and a one-line peer read; a level-2 `heading` "Peer Context" before it so it does not sit inside the Year 5 sub-section.
    9. **Sell Rules and Add-More Triggers** — `bullets`, grouped by Fisher's three triggers, then the buy-more triggers.
    10. **Key Risks and What to Monitor** — two `bullets` blocks (top 3–5 risks; next-quarter monitors as `"numbered": true`).
    11. **Variant View** — a `variant_view` block (Step 10).
    12. **Sources** — `bullets` of `[title](url)` links with dates; list any `UNVERIFIED` figure here.
-4. `summary`: `as_of`, `thesis_bias` (= Step 9 bias), and `key_figures` — Combined Score, Gate, Business Quality, Price Attractiveness, Base-Case Annualized Return, ROIC, FCF/share CAGR, each with its source.
+4. `summary`: `as_of`, `thesis_bias` (= Step 9 bias), and `key_figures` — Combined Score, Gate, Business Quality, Price Attractiveness, Base-Case Annualized Return (3 yrs), Base-Case Annualized Return (5 yrs), ROIC, FCF/share CAGR, each with its source.
 5. Render: `PYTHONIOENCODING=utf-8 .venv/Scripts/python report_renderer.py Outputs/{TICKER}/{ticker_lowercase}_fisher_analysis_{YYYYMMDD}_spec.json` (append `--format docx|both` if Word was requested). It writes the `.html`, the `_summary.json`, and refreshes `Outputs/index.html`.
 
 If the user asks about several tickers, run each through the full workflow (one report per ticker) and finish the chat reply with a ranked comparison table.
@@ -197,7 +204,7 @@ If the user asks about several tickers, run each through the full workflow (one 
 
 ## Changes Since Last Run (when an earlier run exists)
 
-Before writing the spec, run `PYTHONIOENCODING=utf-8 .venv/Scripts/python prior_run.py Outputs/{TICKER}/{ticker_lowercase}_fisher_analysis {YYYYMMDD}` (today's run date). If it returns `{"prior": null}` this is initial coverage and nothing below applies. Otherwise follow `references/changes-since-last-run.md` and add a **"What Changed Since {prior date}"** section straight after the Verdict. Items to compare for this skill: combined score and classification, each of the 15 Points and 5 overlay scores that moved, gate result, scuttlebutt verdict, base-case annualized return and price rating, and any sell rule or thesis-break trigger that has fired.
+Before writing the spec, run `PYTHONIOENCODING=utf-8 .venv/Scripts/python prior_run.py Outputs/{TICKER}/{ticker_lowercase}_fisher_analysis {YYYYMMDD}` (today's run date). If it returns `{"prior": null}` this is initial coverage and nothing below applies. Otherwise follow `references/changes-since-last-run.md` and add a **"What Changed Since {prior date}"** section straight after the Verdict. Items to compare for this skill: combined score and classification, each of the 15 Points and 5 overlay scores that moved, gate result, scuttlebutt verdict, base-case annualized return (3 and 5 years) and price rating, and any sell rule or thesis-break trigger that has fired.
 
 ## Interaction with other skills (if available in the session)
 - For a full DCF, price target and technical entry, hand off to `/single_stock_deep_research` (or `/valuation_analysis`).

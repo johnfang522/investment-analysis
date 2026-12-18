@@ -1,5 +1,6 @@
 # One ticker per line. Lines starting with '#' are ignored.
 AAPL
+AKAM
 AMD
 AMZN
 ASML
@@ -15,6 +16,7 @@ GOOG
 ISRG
 LITE
 MDB
+META
 MRVL
 MSFT
 MU
