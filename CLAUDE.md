@@ -79,8 +79,8 @@ Everything below is for working on the code and the skills.
     - A diagnostic loop prints a few rows then dies, which looks like a data problem
   - Writing to files is unaffected; only stdout is affected
 - **Git**
-  - Gitignored: `Outputs/`, `.venv/`, `__pycache__/` (generated JSON, PNG, HTML, Word and Excel are never committed)
-  - Tracked: Python libraries at the project root, `.claude/commands/`, `references/`, `tickers.txt`, this file
+  - Gitignored: `Outputs/`, `.venv/`, `__pycache__/` (generated JSON, PNG, HTML, Word and Excel are never committed), `tickers.txt` (personal list, kept local)
+  - Tracked: Python libraries at the project root, `.claude/commands/`, `references/`, this file
 
 ## Data Flow
 
