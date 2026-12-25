@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-meta" content="{&quot;ticker&quot;: &quot;AMAT&quot;, &quot;skill&quot;: &quot;fisher&quot;, &quot;title&quot;: &quot;AMAT — 费雪成长投资分析（简体中文）&quot;, &quot;signal&quot;: &quot;PASS&quot;, &quot;conviction&quot;: 4, &quot;as_of&quot;: &quot;2026年12月24日（Yahoo盘中实时报价）&quot;, &quot;rendered&quot;: &quot;2026-12-24&quot;, &quot;rendered_at&quot;: &quot;2026-12-24T09:58:56&quot;, &quot;company&quot;: &quot;Applied Materials, Inc.&quot;}">
+<title>AMAT — 费雪成长投资分析（简体中文）</title>
+<style>/* font-scale 1.15 */
+/* House style for the interactive HTML reports (inlined by report_renderer.py). */
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #1f3864;          /* house dark blue (Word table headers) */
+  --accent-ink: #ffffff;
+  --head-bg: #1f3864;
+  --link: #256abf;
+  --wash: rgba(42, 120, 214, 0.08);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --pos: #2a78d6;             /* diverging poles: inflow / outflow */
+  --neg: #e34948;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --fill-good: #e3f4e3;
+  --fill-warn: #fff3d6;
+  --fill-bad: #fbe3e3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+    --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+    --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+    --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+  --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+  --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+  --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); }
+strong { font-weight: 650; }
+
+/* ---------- layout ---------- */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; }
+.toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; font-size: 15px; }
+.toc .toc-home { display: block; color: var(--muted); text-decoration: none; margin-bottom: 14px; font-size: 14px; letter-spacing: .02em; }
+.toc .toc-home:hover { color: var(--ink); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--grid); }
+.toc li a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
+.toc li a:hover { color: var(--ink); }
+.toc li a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+main { min-width: 0; }
+/* wide layout (quick_stock_metrics): full-width page, no sidebar, tables fit the frame with no scrolling */
+.shell.wide { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 0; padding: 20px 16px 48px; }
+.shell.wide .toc { display: none; }
+.shell.wide .table-wrap { overflow-x: visible; }
+.shell.wide table { font-size: clamp(12.5px, 0.9vw, 16px); }
+.shell.wide thead th { white-space: nowrap; padding: 8px 5px; }
+.shell.wide thead th.sortable::after { margin-left: 3px; }
+.shell.wide td { padding: 6px 5px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 0; }
+  .toc { display: none; }
+}
+
+/* ---------- collapsible side panel (buttons are added by report.js; the class is set on <html>) ---------- */
+.toc-toggle { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 0 12px auto; padding: 3px 10px; font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--grid); border-radius: 999px; cursor: pointer; }
+.toc-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.toc-expand { display: none; position: fixed; top: 12px; left: 12px; z-index: 40; width: 34px; height: 34px; align-items: center; justify-content: center; padding: 0; font-size: 19.5px; line-height: 1; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); cursor: pointer; }
+.toc-expand:hover { color: var(--ink); border-color: var(--muted); }
+@media (min-width: 961px) {
+  .toc-collapsed .shell:not(.wide) { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 64px; }
+  .toc-collapsed .shell:not(.wide) > .toc { display: none; }
+  .toc-collapsed .toc-expand { display: inline-flex; }
+}
+@media (max-width: 960px) { .toc-toggle, .toc-expand { display: none; } }
+
+/* ---------- header ---------- */
+.report-head { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; box-shadow: var(--shadow); margin-bottom: 28px; }
+.report-head .eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.report-head h1 { margin: 6px 0 4px; font-size: 34.5px; line-height: 1.2; letter-spacing: -0.01em; }
+.report-head .subtitle { margin: 0; color: var(--ink-2); }
+.theme-toggle { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); background: var(--surface-2); }
+.call-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; flex: 1 1 140px; max-width: 280px; }
+.stat .label { color: var(--muted); font-size: 14px; }
+.stat .value { font-size: 23px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.stat .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.meter { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+/* ---------- sections ---------- */
+h2 { font-size: 24px; margin: 40px 0 12px; padding-top: 4px; letter-spacing: -0.005em; }
+h3 { font-size: 19.5px; margin: 28px 0 10px; }
+h4 { font-size: 17px; margin: 22px 0 8px; }
+main > h2:first-of-type { margin-top: 8px; }
+p { margin: 10px 0; }
+ul.bullets, ol.bullets { margin: 10px 0; padding-left: 22px; }
+.bullets li { margin: 6px 0; }
+.bullets li::marker { color: var(--muted); }
+.source { color: var(--muted); font-size: 14.5px; font-style: italic; margin: 6px 0 16px; }
+hr.page-break { border: 0; border-top: 1px dashed var(--grid); margin: 32px 0; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin: 12px 0 4px; }
+table { --cell-line: color-mix(in srgb, var(--ink) 55%, transparent); border-collapse: collapse; width: 100%; font-size: 16px; }
+thead th { position: sticky; top: 0; background: var(--head-bg); color: #ffffff; font-weight: 600; text-align: left; padding: 9px 10px; }
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th.sortable::after { content: "↕"; opacity: .45; margin-left: 6px; font-size: 12.5px; }
+thead th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; }
+thead th[aria-sort="descending"]::after { content: "↓"; opacity: 1; }
+thead th:first-child { border-top-left-radius: 11px; }
+thead th:last-child { border-top-right-radius: 11px; }
+tbody td { padding: 8px 10px; vertical-align: top; }
+/* visible solid grid on every cell (theme-aware) */
+table { border: 1px solid var(--cell-line); }
+th, td { overflow-wrap: break-word; }
+th, td { border: 1px solid var(--cell-line); }
+tbody tr:hover td { background: var(--wash); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
+tr.bold td { font-weight: 650; }
+td.fill-good { background: var(--fill-good); }
+td.fill-warn { background: var(--fill-warn); }
+td.fill-bad { background: var(--fill-bad); }
+td.fill-muted { background: var(--surface-2); }
+
+/* ---------- callouts ---------- */
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: 12px; padding: 16px 20px; box-shadow: var(--shadow); margin: 12px 0; }
+.callout.bullish { border-left-color: var(--good); }
+.callout.bearish { border-left-color: var(--critical); }
+.callout .signal { display: flex; align-items: center; gap: 10px; font-size: 20.5px; font-weight: 650; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 650; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.badge.bullish .dot { background: var(--good); }
+.badge.bearish .dot { background: var(--critical); }
+.callout.verdict .call-strip { margin-top: 12px; }
+/* verdict tiles hold sentences, not just numbers: smaller, normal flow (flex split "$225.00" from its text) */
+.callout.verdict .stat { flex: 1 1 170px; max-width: none; }
+.callout.verdict .stat .value { display: block; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.report-head .stat .value { font-size: 20.5px; }
+.callout.verdict .signal { font-size: 25.5px; }
+.callout .scale { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+.call-line { font-size: 19.5px; padding-left: 12px; border-left: 4px solid var(--muted); }
+.call-line.good { border-left-color: var(--good); } .call-line.good strong { color: var(--good-ink); }
+.call-line.bad { border-left-color: var(--critical); } .call-line.bad strong { color: var(--critical); }
+.call-line.warn { border-left-color: var(--warning); }
+.call-line.serious { border-left-color: #ec835a; }
+.edge { background: var(--surface-2); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+
+/* ---------- charts ---------- */
+figure.viz { margin: 16px 0 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 10px; box-shadow: var(--shadow); position: relative; }
+figure.viz figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+figure.viz .viz-title { font-weight: 650; font-size: 17px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { font: inherit; font-size: 14.5px; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.legend button[aria-pressed="false"] { opacity: .45; }
+.legend button:hover { background: var(--surface-2); }
+.legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+.legend .swatch.line { height: 2px; width: 14px; border-radius: 1px; }
+.legend .latest { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.viz-canvas { position: relative; width: 100%; }
+.viz-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz-canvas svg:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.viz text { fill: var(--muted); font-size: 13px; font-family: inherit; }
+.viz text.value-label { fill: var(--ink); font-weight: 600; font-size: 14px; }
+.viz text.point-label { fill: var(--ink-2); font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.viz text.axis2 { font-variant-numeric: tabular-nums; }
+.viz .gridline { stroke: var(--grid); stroke-width: 1; }
+.viz .baseline { stroke: var(--axis); stroke-width: 1; }
+.viz .connector { stroke: var(--axis); stroke-width: 1; }
+.viz .band-hit { fill: transparent; }
+.viz .band-hit.active { fill: var(--wash); }
+.viz .refline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.viz text.ref-label { fill: var(--muted); font-size: 12.5px; }
+.viz .crosshair { stroke: var(--axis); stroke-width: 1; }
+.tooltip { position: absolute; pointer-events: none; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .14); padding: 8px 10px; font-size: 14.5px; min-width: 150px; opacity: 0; transition: opacity .08s; }
+.tooltip.show { opacity: 1; }
+.tooltip .tt-head { color: var(--muted); margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tooltip .tt-key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tooltip .tt-val { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tooltip .tt-name { color: var(--ink-2); }
+.tooltip .tt-note { color: var(--muted); }
+details.viz-data { margin-top: 6px; font-size: 15px; }
+details.viz-data summary { cursor: pointer; color: var(--muted); }
+details.viz-data .table-wrap { box-shadow: none; max-height: 420px; overflow: auto; }
+img.static-chart { width: 100%; height: auto; border-radius: 8px; background: #ffffff; }
+
+/* ---------- footer ---------- */
+.disclaimer { color: var(--muted); font-size: 14px; font-style: italic; border-top: 1px solid var(--grid); margin-top: 48px; padding-top: 16px; }
+
+/* ---------- index page ---------- */
+.shell.library { max-width: 1480px; }
+.toc li a .count { float: right; margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.toc ol.sub { border-left: 0; margin: 0 0 6px 12px; }
+.toc ol.sub li a { padding: 2px 0 2px 12px; font-size: 14.5px; color: var(--muted); }
+.stage { margin-bottom: 36px; scroll-margin-top: 16px; }
+.stage-title { margin: 0 0 2px; font-size: 25.5px; }
+.stage-title .stage-no { color: var(--accent); }
+.stage-desc { margin: 0 0 14px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; margin: 0; }
+.card { scroll-margin-top: 16px; }
+/* floating back button (draggable; position remembered) */
+.back-fab { position: fixed; left: 16px; bottom: 20px; z-index: 50; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.25); cursor: grab; touch-action: none; user-select: none; }
+.back-fab:active { cursor: grabbing; }
+.library-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.library-head h1 { margin: 0; font-size: 34.5px; }
+.library-head input { font: inherit; padding: 8px 14px; min-width: 260px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 8px; font-size: 20.5px; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card .last-run { color: var(--muted); font-size: 14.5px; }
+.card details > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.card details > summary::-webkit-details-marker { display: none; }
+.card .card-head { display: flex; align-items: baseline; gap: 10px; }
+.card .card-head::before { content: "▸"; color: var(--muted); font-size: 15px; display: inline-block; width: 12px; transition: transform .12s; }
+.card details[open] .card-head::before { transform: rotate(90deg); }
+.card .card-head h2 { margin: 0; }
+.card .card-head .count { color: var(--muted); font-size: 14px; }
+.card .card-meta { display: flex; align-items: center; gap: 10px; }
+.card details[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--grid); }
+.card .last-run time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.card li { padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; }
+.card li .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card .new-tag { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--good); color: #fff; font-size: 12.5px; font-weight: 650; vertical-align: 1px; }
+.toc ol.sub li a::before { content: "• "; }
+.card ul.sub { list-style: disc; margin: 6px 0 0; padding-left: 20px; }
+.card ul.sub li { border-top: 0; padding: 3px 0; font-size: 15px; }
+.card ul.sub li::marker { color: var(--muted); }
+.card li a { text-decoration: none; }
+.card li a:hover { text-decoration: underline; }
+.card .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+@media (max-width: 640px) { .shell.library { padding: 16px 16px 48px; } .library-head input { min-width: 0; width: 100%; } }
+
+/* ---------- print ---------- */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #ffffff; font-size: 11pt; }
+  .toc, .back-fab, .theme-toggle, .toc-toggle, .toc-expand, details.viz-data summary { display: none; }
+  .shell { display: block; padding: 0; }
+  figure.viz, .table-wrap, .callout { box-shadow: none; break-inside: avoid; }
+  hr.page-break { break-after: page; border: 0; }
+}
+
+.file-chip { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--grid); border-radius: 999px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--muted); vertical-align: 1px; }
+.file-chip:hover { color: var(--ink); border-color: var(--muted); }
+</style>
+<script>try{if(localStorage.getItem("toc-collapsed")==="1")document.documentElement.classList.add("toc-collapsed")}catch(e){}</script>
+</head>
+<body><div style="background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e0c870;padding:8px 16px;font:13px/1.4 system-ui,sans-serif;text-align:center">AI-generated research for information only. Not investment advice, not a recommendation to buy or sell any security. Figures come from SEC EDGAR, Yahoo Finance and web sources and may be incomplete or out of date.</div>
+<a class="back-fab" href="../index.html" title="返回上一页（可拖动）"><span aria-hidden="true">←</span> 返回</a>
+<div class="shell">
+<nav class="toc" aria-label="目录"><a class="toc-home" href="../index.html">← 投资研究报告库</a><ol><li><a href="#verdict">投资结论</a></li><li><a href="#section">业务概览</a></li><li><a href="#scuttlebutt">闲聊调研（Scuttlebutt）发现</a></li><li><a href="#section-2">评分说明</a></li><li><a href="#15">费雪15要点评分卡</a></li><li><a href="#section-3">否决门槛</a></li><li><a href="#section-4">现代补充指标</a></li><li><a href="#section-5">估值现实检验</a></li><li><a href="#section-7">卖出规则与加仓触发条件</a></li><li><a href="#section-8">主要风险与跟踪事项</a></li><li><a href="#variant-view-consensus-vs-our-read">差异化观点 — 市场共识 vs. 我们的判断</a></li><li><a href="#section-9">资料来源</a></li></ol></nav>
+<main>
+<header class="report-head"><div class="eyebrow"><span>AMAT · 费雪分析</span><button type="button" class="theme-toggle">深色模式</button></div><h1>AMAT — 费雪成长投资分析（简体中文）</h1><p class="subtitle">应用材料（Applied Materials, Inc.）· 股价 $301.32（Yahoo Finance实时报价，2026年12月24日盘中）· 分析日期：2026年12月24日 · 持有期假设：5–10年（用户未指定）· 全新首次覆盖，未参考任何以往报告</p><div class="call-strip"><div class="stat"><div class="label">信号</div><div class="value"><span class="badge neutral"><span class="dot"></span>PASS（观望）</span></div></div><div class="stat"><div class="label">信心度</div><div class="value">4 / 10</div><div class="meter"><span style="width:40%"></span></div></div><div class="stat"><div class="label">投资方向</div><div class="value">PASS（观望）</div></div><div class="stat" title="来源：本报告"><div class="label">综合评分</div><div class="value">28/40</div><div class="sub">(22 + 6)</div></div><div class="stat" title="来源：AMAT 8-K（2026年2月11日）；本报告"><div class="label">否决门槛</div><div class="value">警示（BIS罚款）</div></div><div class="stat" title="来源：本报告回报模型；Yahoo Finance股价"><div class="label">5年基准年化回报</div><div class="value">+9.5%/年</div></div></div></header>
+<h2 id="verdict">投资结论</h2>
+<div class="callout verdict neutral"><div class="signal"><span class="badge neutral"><span class="dot"></span>PASS（观望）</span> 信心度 4 / 10</div><div class="call-strip"><div class="stat"><div class="label">当前股价</div><div class="value">$301.32（Yahoo Finance，2026年12月24日盘中；52周区间 $255.96–$739.67）</div></div><div class="stat"><div class="label">综合评分</div><div class="value">28/40（费雪15要点 22/30 + 现代补充指标 6/10）</div></div><div class="stat"><div class="label">否决门槛</div><div class="value">警示（FLAG）：$2.525亿美国商务部工业与安全局（BIS）法定最高额出口罚款（2026年2月），外加3年期暂缓执行的出口禁令</div></div><div class="stat"><div class="label">企业质量</div><div class="value">观察名单。28/40原本属于“强力候选”，但门槛为“警示”时，分类上限为观察名单</div></div><div class="stat"><div class="label">价格吸引力</div><div class="value">合理（5年基准情景约9.5%/年 + 约0.7%股息；估值下调25%则降至2.9%/年）</div></div><div class="stat"><div class="label">基准情景年化回报（3年）</div><div class="value">+14.1%/年（FY2030 每股收益 $26.33 × 17倍 = $448）</div></div><div class="stat"><div class="label">基准情景年化回报（5年）</div><div class="value">+9.5%/年（FY2032 每股收益 $29.62 × 16倍 = $474）</div></div><div class="stat"><div class="label">第3年熊市–牛市价格区间</div><div class="value">$215 – $664（FY2030）</div></div><div class="stat"><div class="label">第5年熊市–牛市价格区间</div><div class="value">$270 – $774（FY2032）</div></div><div class="stat"><div class="label">仓位</div><div class="value">暂时回避（观察名单）：满足下文升级条件后再评估</div></div></div><ul class="bullets"><li><strong>理由：</strong> 应用材料是产品线最广、估值最低的大型半导体设备商（较高点回撤59%后，约为FY2027预期非GAAP每股收益的15.7倍），价格合理。但费雪把诚信放在首位：经韩国向中芯国际转运设备而被处以BIS史上第二高的罚款、2025年晶圆厂设备份额流失2.1个百分点，以及自由现金流落后于盈利，使其目前无法进入费雪式的做多名单。</li><li><strong>升级条件：</strong> 两项强制性出口合规审计顺利完成、暂缓执行的禁令未被激活，且2026年份额数据显示份额流失已止住。届时门槛变为“通过”，28/40即属“强力候选”，在约$300以下（约FY2027预期15.5倍）可建立做多试探仓。</li></ul><p class="source">来源：股价：Yahoo Finance（2026年12月24日）。评分：本报告。FY2027预期每股收益约$19.13–$19.32：Chartmill（2026年11月14日，41位分析师）/ TIKR / TheStreet（2026年11月）。BIS和解：AMAT 8-K（2026年2月11日）。</p><div class="scale">信心度刻度：9–10 = 最高信心的核心持仓 · 7–8 = 高 · 5–6 = 中等/试探仓 · 3–4 = 低/观察名单 · 1–2 = 回避或做空候选</div></div>
+<h2 id="section">业务概览</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">详情</th><th scope="col">来源 / 日期</th></tr></thead><tbody><tr><td>产品</td><td>业内最广的晶圆制造设备组合（沉积、刻蚀、化学机械抛光、离子注入、检测、外延），先进封装/HBM设备、显示设备，以及应用全球服务（备件、升级、维护）</td><td>AMAT FY2026第四财季业绩（2026年11月12日）</td></tr><tr><td>客户</td><td>全球晶圆代工/逻辑、DRAM及NAND厂商（台积电、三星、英特尔、SK海力士、美光等为最大客户）；FY2026 10-K中的单一客户占比此处未经证实（UNVERIFIED）</td><td>公司文件</td></tr><tr><td>业务分部（FY2026第四财季）</td><td>半导体系统 $8.00B · 应用全球服务 $1.90B · 其余为显示及其他</td><td>FY2026第四财季业绩（2026年11月12日）</td></tr><tr><td>地区分布</td><td>中国占FY2026收入的27%（$93.3亿），FY2024为37%；第四财季为25%，台湾以28%成为第一大地区</td><td>FourWeekMBA / Trefis 引用第四财季业绩（2026年11–12月）</td></tr><tr><td>收入</td><td>FY2026（截至2026年10月25日）$34.45B，+21.4%；第四财季 $10.41B（同比+53.1%）</td><td>SEC EDGAR</td></tr><tr><td>5年增长（FY2021→FY2026）</td><td>收入年复合增长8.4%；GAAP稀释每股收益年复合增长14.5%（$6.40 → $12.62）；FY2026非GAAP每股收益$12.89（+37%）</td><td>SEC EDGAR（计算）；第四财季业绩</td></tr><tr><td>利润率（FY2026）</td><td>毛利率50.0% · 营业利润率32.2% · 净利率29.3% · 自由现金流利润率18.0%；第四财季营业利润率35.1%</td><td>SEC EDGAR</td></tr><tr><td>股本</td><td>稀释股数约9.20亿股（FY2021）→ 约7.99亿股（FY2026），减少13.1%；截至2026年10月25日流通股7.87亿股</td><td>SEC EDGAR（净利润 ÷ 稀释每股收益）</td></tr><tr><td>净现金</td><td>现金及等价物$7.24B，总债务$6.43B → 净现金$8.06亿（Yahoo含投资的总现金为$9.34B）</td><td>SEC EDGAR；Yahoo Finance</td></tr><tr><td>市值 / 企业价值</td><td>$237.17B / $235.77B；企业价值/收入 6.8倍</td><td>Yahoo Finance（2026年12月24日）</td></tr><tr><td>资本密集度</td><td>FY2026资本开支$2.67B（占收入7.8%），FY2024为$1.19B，主要用于EPIC研发中心建设</td><td>SEC EDGAR</td></tr></tbody></table></div><p class="source">来源：SEC EDGAR XBRL（FY2021–FY2026）；Yahoo Finance；AMAT FY2026第四财季业绩（2026年11月12日）。</p>
+<p>这是一家向每一次制程节点升级出售最全套芯片制造设备的企业，营业利润率达32–35%。但它的份额正在被更专注的竞争对手蚕食，还因向被列入黑名单的中国客户发货而支付了创纪录级别的罚款。</p>
+<h2 id="scuttlebutt">闲聊调研（Scuttlebutt）发现</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">渠道</th><th scope="col">调研发现</th><th scope="col">信号</th><th scope="col">来源 / 日期</th></tr></thead><tbody><tr><td>客户</td><td>FY2027第一财季指引$11.1B ±$0.5B（高于$108.9亿的一致预期），说明客户在下单；与英特尔在希尔斯伯勒EPIC中心的合作加深了研发绑定；管理层称在HBM/先进封装、GAA及背面供电领域份额领先</td><td>✅</td><td>FY2026第四财季业绩及电话会（2026年11月12日）</td></tr><tr><td>供应商 / 合作伙伴</td><td>管理层表示AI需求超过供给；资本开支自FY2024以来翻倍以上，用于扩产及EPIC中心</td><td>⚠️</td><td>BigGo Finance（2026年11月12日）；SEC EDGAR</td></tr><tr><td>竞争对手</td><td>全球晶圆厂设备份额从20.0%（2024年）降至17.9%（2025年），而泛林、科磊、阿斯麦份额上升；管理层承认2025年中国以外增长最快的细分领域恰是其份额低或为零的领域</td><td>🔴</td><td>24/7 Wall St.（2026年10月11日）；AMAT FY2025第四财季电话会（2025年11月）</td></tr><tr><td>员工</td><td>Glassdoor 3.9/5（4,567条评价），接近制造业平均3.5分；反复出现“频繁且悄无声息的裁员”、薪酬低于同行、工时长等评价</td><td>⚠️</td><td>Glassdoor（2026年12月访问）</td></tr><tr><td>行业专家</td><td>CEO Dickerson预计2027年晶圆厂设备增长超过30%；半导体系统业务2026日历年有望增长40%以上；第四财季后FY2027每股收益一致预期从$18.75上调至约$19.29</td><td>✅</td><td>Benzinga（2026年11月）；TIKR（2026年11月）</td></tr><tr><td>管理层行为</td><td>以$2.525亿（法定最高额，BIS史上第二高）和解BIS调查，涉及经应用材料韩国公司向中芯国际违法再出口56次；司法部与证监会已结案且未采取行动。内部人6月中旬在约$740高位附近出售约$6500万（CEO约$4900万），12个月内零买入</td><td>🔴</td><td>AMAT 8-K（2026年2月11日）；Tom&#x27;s Hardware（2026年2月）；GuruFocus / MoneyCheck（2026年6月）</td></tr></tbody></table></div><p class="source">来源：网络检索，访问日期2026年12月24日；出版物及日期如表所列。</p>
+<p class="call-line warn"><strong>闲聊调研结论：中性。需求强劲，但份额、企业文化与合规表现偏弱</strong></p>
+<ul class="bullets"><li><strong>需求不是问题：</strong> 创纪录的$104.1亿季度收入、高于预期的指引，以及2027年晶圆厂设备增长30%以上的展望。</li><li><strong>份额才是问题：</strong> 2025年晶圆厂设备份额下降2.1个百分点，与费雪第11要点的理想状态背道而驰；增长流向了更专注的对手（泛林的刻蚀/沉积、科磊的制程控制）。</li><li><strong>行为是费雪关注的核心问题：</strong> 经韩国子公司向被列入实体清单的中芯国际工厂转运设备，被处以法定最高额罚款、两项强制合规审计及3年期暂缓执行的出口禁令。</li><li><strong>利益一致性偏弱：</strong> 内部人持股0.37%（Yahoo Finance）；CEO于2026年6月中旬在约60倍静态市盈率时出售约$4900万，此后股价下跌59%。</li><li><strong>中国仍占收入27%</strong>（此前为37%），众议院已于2026年12月21日以331–0通过出口法案，等待签署；其中一项条款可能要求为已安装设备提供服务也需许可证。</li></ul>
+<h2 id="section-2">评分说明</h2>
+<ul class="bullets"><li><strong>单项评分（15要点及5项现代补充指标）：</strong><ul><li><strong>2</strong> = 明确通过，且有外部证据支持</li><li><strong>1</strong> = 部分通过、尚未证实或证据不一</li><li><strong>0</strong> = 不通过</li></ul></li><li><strong>综合评分（费雪 /30 + 补充指标 /10 = /40）：</strong><ul><li>34–40 且门槛通过 = 费雪级复利企业</li><li>27–33 且门槛通过 = 强力候选</li><li>20–26 且门槛通过或警示 = 观察名单（门槛为警示时，任何分数的分类上限均为观察名单）</li><li>低于20或门槛不通过 = 未达费雪标准</li></ul></li><li><strong>否决门槛：</strong><ul><li>通过（PASS）= 不存在诚信、会计、稀释或成长空间方面的否决因素</li><li>警示（FLAG）= 部分存在否决因素，需要更多证据</li><li>不通过（FAIL）= 无论得分高低，投资逻辑终止</li></ul></li></ul>
+<h2 id="15">费雪15要点评分卡</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">问题</th><th scope="col" class=num>得分</th><th scope="col">证据</th><th scope="col">来源 / 日期</th></tr></thead><tbody><tr><td>1</td><td>产品或服务是否有足够市场潜力，支撑多年销售增长</td><td class="num fill-good">2</td><td>预计2027年晶圆厂设备增长超过30%；AI推动逻辑、DRAM/HBM及先进封装，应用材料在这些领域覆盖面最广</td><td>FY2026第四财季电话会（2026年11月12日）；Benzinga（2026年11月）</td></tr><tr><td>2</td><td>管理层是否决心持续开发新产品</td><td class="num fill-good">2</td><td>GAA及背面供电沉积/刻蚀、HBM与3D芯粒封装设备、EPIC中心联合开发（英特尔）</td><td>FY2026第四财季业绩；Nasdaq/Zacks（2026年）</td></tr><tr><td>3</td><td>相对于公司规模，研发是否有效</td><td class="num fill-warn">1</td><td>业内最大的研发预算（FY2026运营费用$6.13B，占收入17.8%）未能阻止2025年份额下降2.1个百分点；FY2026研发单项金额未经证实（UNVERIFIED）</td><td>SEC EDGAR；24/7 Wall St.（2026年10月）</td></tr><tr><td>4</td><td>销售组织是否高于平均水平</td><td class="num fill-warn">1</td><td>服务业务每季度约$19亿，显示装机基础黏性强；但在增长最快的细分领域份额流向对手</td><td>FY2026第四财季业绩；AMAT FY2025第四财季电话会</td></tr><tr><td>5</td><td>利润率是否可观</td><td class="num fill-warn">1</td><td>FY2026毛利率50.0%、营业利润率32.2%、自由现金流利润率18.0%：不错，但低于泛林（37.0%）和科磊（Yahoo约42.6%）的营业利润率</td><td>SEC EDGAR；Yahoo Finance</td></tr><tr><td>6</td><td>为维持或提升利润率采取了哪些措施</td><td class="num fill-good">2</td><td>第四财季毛利率同比+2.4个百分点、营业利润率+9.9个百分点；经营杠杆2.14倍</td><td>SEC EDGAR</td></tr><tr><td>7</td><td>劳资关系是否出色</td><td class="num fill-warn">1</td><td>Glassdoor 3.9/5，接近行业平均；“悄无声息的裁员”和薪酬低于同行的抱怨反复出现</td><td>Glassdoor（2026年12月）</td></tr><tr><td>8</td><td>高管关系是否出色</td><td class="num fill-good">2</td><td>核心团队稳定：CEO Dickerson自2013年任职，CFO Brice Hill自2019年任职；未发现2026年高管离职</td><td>公司简介；Creately/委托书（2024–26年）</td></tr><tr><td>9</td><td>管理层是否有深度</td><td class="num fill-warn">1</td><td>CEO任职13年且无明确继任者；委托书有继任规划章节，但未披露人选，存在关键人物风险</td><td>AMAT委托书目录；MarketScreener（2026年5月）</td></tr><tr><td>10</td><td>成本分析与会计控制是否良好</td><td class="num fill-warn">1</td><td>财务报告干净，但出口合规控制失效（56次违法再出口）；FY2026自由现金流/净利润仅0.61，FY2026第二财季自由现金流$2.10亿而净利润$28.1亿</td><td>AMAT 8-K（2026年2月11日）；SEC EDGAR</td></tr><tr><td>11</td><td>行业特有指标所反映的竞争地位</td><td class="num fill-warn">1</td><td>按收入计全球第一大晶圆厂设备商，但份额从20.0%降至17.9%（2024→25年），而泛林、科磊、阿斯麦份额上升</td><td>24/7 Wall St.（2026年10月11日）</td></tr><tr><td>12</td><td>对利润持短期还是长期视角</td><td class="num fill-good">2</td><td>EPIC中心及资本开支翻倍（FY2024 $11.9亿 → FY2026 $26.7亿），在周期之前抢占下一代节点位置</td><td>SEC EDGAR</td></tr><tr><td>13</td><td>成长是否需要稀释性股权融资</td><td class="num fill-good">2</td><td>FY2021→FY2026稀释股数−13.1%；FY2026回购$3.18B + 股息$1.57B；净现金$8亿</td><td>SEC EDGAR；FY2026第四财季业绩</td></tr><tr><td>14</td><td>管理层在逆境时是否依然坦诚</td><td class="num fill-good">2</td><td>多年来在文件中持续披露出口调查；提前量化FY2026出口规则带来的$6亿影响及中国市场萎缩</td><td>AMAT 10-Q（2026年4月）；Yahoo Finance / 彭博（2025年10月）</td></tr><tr><td>15</td><td>管理层诚信是否无可置疑</td><td class="num fill-warn">1</td><td>$2.525亿BIS和解（法定最高额，BIS史上第二高），涉及经韩国向中芯国际再出口；司法部/证监会结案未采取行动，公司未承认刑事责任。内部人在高位出售约$6500万且零买入</td><td>AMAT 8-K（2026年2月11日）；Tom&#x27;s Hardware（2026年2月）；GuruFocus（2026年6月）</td></tr><tr class=bold><td></td><td><strong>费雪小计</strong></td><td class="num"><strong>22/30</strong></td><td></td><td></td></tr></tbody></table></div><p class="source">来源：SEC EDGAR XBRL；AMAT 8-K / 10-Q文件；网络检索来源如表所列（访问日期2026年12月24日）。</p>
+<h2 id="section-3">否决门槛</h2>
+<p class="call-line warn"><strong>否决门槛：警示（FLAG）</strong></p>
+<ul class="bullets"><li><strong>为何不是“通过”：</strong> BIS认定，中芯国际被列入实体清单后，公司经应用材料韩国公司向其违法再出口56次（约$1.26亿设备）。这是看似有意的控制失效，被处以法定最高额罚款及3年期暂缓执行的出口禁令。费雪第15要点无法评为“无可置疑”。</li><li><strong>为何不是“不通过”：</strong> 要点14和15均不为0；事件已和解并付清（FY2026第二财季支付$2.53亿），司法部和证监会结案未采取执法行动，不存在会计操纵，公司披露一贯。</li><li><strong>要点13及1–2</strong> 均得2分：不存在稀释或成长空间方面的否决因素。</li><li><strong>结果：</strong> 按照本框架，无论28/40的得分如何，门槛为“警示”时分类上限为观察名单。待两项强制合规审计完成且暂缓禁令未被启用而到期（约2029年2月）后解除，若审计结果提前公开且无问题，则可更早解除。</li></ul>
+<h2 id="section-4">现代补充指标</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">指标</th><th scope="col" class=num>得分</th><th scope="col">证据</th><th scope="col">来源 / 日期</th></tr></thead><tbody><tr><td>投入资本回报率 vs 资本成本</td><td class="num fill-good">2</td><td>FY2026投入资本回报率约38.1%（FY2025为36.7%）= 营业利润 × (1 − 约13%税率) ÷ (股东权益 + 债务 − 现金)，对比约10%的加权平均资本成本（贝塔1.71）</td><td>SEC EDGAR（计算）；Yahoo Finance贝塔</td></tr><tr><td>每股自由现金流增长</td><td class="num fill-warn">1</td><td>每股自由现金流约$5.19（FY2021）→ 约$7.75（FY2026），年复合增长8.4%，与收入增速（8.4%）持平，但远低于每股收益（14.5%），因资本开支翻倍</td><td>SEC EDGAR（计算）</td></tr><tr><td>竞争优势的持久性</td><td class="num fill-warn">1</td><td>产品组合与装机基础（服务业务）最广，但份额正流向专注型对手，中国本土设备商（北方华创、中微）正在吸收其中国市场</td><td>24/7 Wall St.（2026年10月）；行业数据（2025–26年）</td></tr><tr><td>资本配置</td><td class="num fill-warn">1</td><td>持续回购（股本−13%）与分红，但每年$26.7亿投入EPIC中心及产能的资本开支回报尚未证实，每股自由现金流落后于每股收益</td><td>SEC EDGAR；FY2026第四财季业绩</td></tr><tr><td>周期性与集中度</td><td class="num fill-warn">1</td><td>周期性低于同行（FY2021–26年收入逐年增长；服务约占收入18%），但中国占27%且S.6088待签署，暂缓禁令构成“二元”尾部风险</td><td>SEC EDGAR；Trefis（2026年12月21日）；AMAT 8-K</td></tr><tr class=bold><td><strong>补充指标小计</strong></td><td class="num"><strong>6/10</strong></td><td></td><td></td></tr></tbody></table></div><p class="source">来源：SEC EDGAR XBRL（计算）；Yahoo Finance；其他来源如表所列。</p>
+<h2 id="section-5">估值现实检验</h2>
+<ul class="bullets"><li><strong>起始每股收益：</strong> FY2027（截至2027年10月）非GAAP一致预期约$19.25，为$19.13–$19.32的中值（Chartmill 2026年11月14日，41位分析师；TIKR；TheStreet）。第一财季指引$4.35 ±$0.20。FY2026非GAAP为$12.89；过去十二个月GAAP为$12.62（SEC EDGAR）。</li><li><strong>起始市盈率：</strong> $301.32 ÷ $19.25 = FY2027预期的 <strong>15.7倍</strong>（FY2026非GAAP 23.4倍；静态GAAP 24.0倍，Yahoo Finance）。Yahoo显示的12.2倍“远期市盈率”基于FY2028预期（forwardEps $24.80）。</li><li><strong>回报公式：</strong> ((期末每股收益 × 期末市盈率) ÷ (当前每股收益 × 当前市盈率))^(1/N) − 1。股息另外每年贡献约0.7%（每股$2.12，Yahoo Finance）。</li><li><strong>周期提示：</strong> FY2027预期较FY2026增长49%，因此熊市情景同时纳入晶圆厂设备下行年与中国业务削减。</li></ul>
+<h3 id="3-fy2030">第3年估值（FY2030）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">情景</th><th scope="col" class=num>每股收益年复合增长</th><th scope="col" class=num>第3年每股收益</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第3年股价</th><th scope="col" class=num>年化回报</th><th scope="col">依据</th></tr></thead><tbody><tr><td>熊市</td><td class="num">−5%</td><td class="num">$16.50</td><td class="num">13倍</td><td class="num">$215</td><td class="num fill-bad">−10.7%</td><td>S.6088签署：失去一半中国业务将使营业利润减少约21%（Trefis），叠加2028–29年设备消化期；份额继续流失；低谷估值</td></tr><tr><td>基准</td><td class="num">+11%</td><td class="num">$26.33</td><td class="num">17倍</td><td class="num">$448</td><td class="num fill-good">+14.1%</td><td>FY2028预期一致值$24.6–$25.8（TIKR/TheStreet），随后在消化年份大致持平；退出估值接近其历史周期中段水平</td></tr><tr><td>牛市</td><td class="num">+18%</td><td class="num">$31.63</td><td class="num">21倍</td><td class="num">$664</td><td class="num fill-good">+30.1%</td><td>2027年设备增长30%以上并延续；在GAA/背面供电/HBM领域收复份额；中国损失可控；溢价估值</td></tr></tbody></table></div><p class="source">来源：本报告回报模型；股价 Yahoo Finance（2026年12月24日）；每股收益一致预期 Chartmill / TIKR / TheStreet（2026年11月）；中国敏感性 Trefis（2026年12月21日）。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">退出市盈率（基准每股收益$26.33）</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第3年股价</th><th scope="col" class=num>年化回报</th></tr></thead><tbody><tr><td>维持当前估值</td><td class="num">15.7倍</td><td class="num">$412</td><td class="num fill-good">+11.0%</td></tr><tr><td>估值下调25%</td><td class="num">11.7倍</td><td class="num">$309</td><td class="num fill-warn">+0.9%</td></tr><tr><td>估值下调50%</td><td class="num">7.8倍</td><td class="num">$206</td><td class="num fill-bad">−11.9%</td></tr></tbody></table></div><p class="source">来源：本报告回报模型。</p>
+<ul class="bullets"><li><strong>3年期估值压缩冲击更大：</strong> 每股收益年增11%而估值下调25%，年化回报仅+0.9%。如果市场把FY2030视为周期顶点，盈利增长将被抵消殆尽。</li><li><strong>反向检验：</strong> 要实现10%/年回报至$401，需要FY2030每股收益在17倍时达$23.59（<strong>每股收益年增7.0%</strong>），或在15倍时达$26.74（<strong>年增11.6%</strong>）。FY2028一致预期已超过前者，当前股价并未要求“英雄式”增长。</li></ul>
+<h3 id="5-fy2032">第5年估值（FY2032）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">情景</th><th scope="col" class=num>每股收益年复合增长</th><th scope="col" class=num>第5年每股收益</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第5年股价</th><th scope="col" class=num>年化回报</th><th scope="col">依据</th></tr></thead><tbody><tr><td>熊市</td><td class="num">0%</td><td class="num">$19.25</td><td class="num">14倍</td><td class="num">$270</td><td class="num fill-bad">−2.2%</td><td>基本失去中国市场并经历一个完整下行周期；FY2032每股收益不高于FY2027</td></tr><tr><td>基准</td><td class="num">+9%</td><td class="num">$29.62</td><td class="num">16倍</td><td class="num">$474</td><td class="num fill-warn">+9.5%</td><td>低于FY2021–26 GAAP每股收益年复合增长14.5%（当时有回购和利润率顺风），接近收入增速加约2%/年的缩股</td></tr><tr><td>牛市</td><td class="num">+15%</td><td class="num">$38.72</td><td class="num">20倍</td><td class="num">$774</td><td class="num fill-good">+20.8%</td><td>重复FY2021–26的每股收益增长纪录；份额回升；AI使设备支出结构性抬升</td></tr></tbody></table></div><p class="source">来源：本报告回报模型；FY2021–26每股收益年复合增长来自SEC EDGAR（$6.40 → $12.62）。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">退出市盈率（基准每股收益$29.62）</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第5年股价</th><th scope="col" class=num>年化回报</th></tr></thead><tbody><tr><td>维持当前估值</td><td class="num">15.7倍</td><td class="num">$464</td><td class="num fill-good">+9.0%</td></tr><tr><td>估值下调25%</td><td class="num">11.7倍</td><td class="num">$348</td><td class="num fill-warn">+2.9%</td></tr><tr><td>估值下调50%</td><td class="num">7.8倍</td><td class="num">$232</td><td class="num fill-bad">−5.1%</td></tr></tbody></table></div><p class="source">来源：本报告回报模型。</p>
+<ul class="bullets"><li><strong>5年期更能缓冲估值下调：</strong> 估值下调25%仍有+2.9%/年回报（含股息约+3.6%），只有估值腰斩才会亏损。</li><li><strong>反向检验：</strong> 要实现10%/年回报至$485，需要FY2032每股收益在16倍时达$30.33（<strong>年增9.5%</strong>），或在15倍时达$32.35（<strong>年增10.9%</strong>）。两者都低于其FY2021–26年14.5%的纪录。价格是合理的，问题在于企业质量方面的警示，而非估值。</li></ul>
+<h3 id="section-6">同业比较</h3>
+<div class="table-wrap"><table class=sortable><thead><tr><th scope="col">公司</th><th scope="col">市值</th><th scope="col" class=num>静态市盈率</th><th scope="col">远期市盈率（Yahoo）</th><th scope="col">企业价值/收入</th><th scope="col" class=num>收入同比增长</th><th scope="col" class=num>营业利润率</th><th scope="col">自由现金流收益率</th></tr></thead><tbody><tr><td>应用材料（AMAT）</td><td>$237.5B</td><td class="num">24.1倍</td><td>12.2倍（FY2028E）</td><td>6.8倍</td><td class="num">53.1%</td><td class="num">32.9%</td><td>2.6%（SEC过去十二个月自由现金流）</td></tr><tr><td>泛林集团（LRCX）</td><td>$226.3B</td><td class="num">27.0倍</td><td>14.8倍</td><td>8.5倍</td><td class="num">54.4%</td><td class="num">37.0%</td><td>2.0%</td></tr><tr><td>科磊（KLAC）</td><td>$182.7B</td><td class="num">35.2倍</td><td>19.7倍</td><td>12.7倍</td><td class="num">28.9%</td><td class="num">42.6%</td><td>1.5%</td></tr><tr><td>阿斯麦（ASML）</td><td>$524.9B</td><td class="num">33.9倍</td><td>21.3倍</td><td>不适用（欧元/美元混合）</td><td class="num">55.2%</td><td class="num">38.6%</td><td>不适用</td></tr><tr><td>东京电子（8035.T）</td><td>¥18.4万亿</td><td class="num">45.8倍</td><td>不适用</td><td>6.0倍</td><td class="num">48.4%</td><td class="num">28.3%</td><td>不适用</td></tr></tbody></table></div><p class="source">来源：Yahoo Finance（2026年12月24日），通过 yfinance 获取；AMAT自由现金流收益率 = SEC EDGAR过去十二个月自由现金流（$6.20B）÷ Yahoo市值；其他公司为Yahoo freeCashflow ÷ 市值。远期市盈率基于Yahoo forwardEps，未经证实（UNVERIFIED）；外币口径数据标为不适用。</p>
+<ul class="bullets"><li><strong>同业解读：</strong> 在四大设备商中，应用材料的静态及远期市盈率和企业价值/收入均最低，增速相当。这一折价与其较低的利润率、份额流失及合规阴影相符，是“便宜有原因”，而非错误定价。</li></ul>
+<h2 id="section-7">卖出规则与加仓触发条件</h2>
+<ul class="bullets"><li><strong>1. 分析失误（出现以下情况说明原始逻辑错误）：</strong><ul><li>2025年的份额流失是结构性的：应用材料2026年晶圆厂设备份额再次下降（低于17.9%）</li><li>GAA/背面供电/HBM领先地位的说法未获证实：FY2027先进逻辑或封装收入增速低于整体设备市场</li><li>2027年设备扩张停滞：应用材料自己“增长30%以上”的展望被下调至10%以下</li></ul></li><li><strong>2. 业务恶化（可量化）：</strong><ul><li>任何新的出口管制违规、暂缓禁令被启用，或强制合规审计出现不利发现：按费雪第15要点自动退出</li><li>在非下行期，非GAAP毛利率连续两个季度低于47%（FY2026第四财季为50.4%）</li><li>自由现金流/净利润连续第二个财年低于0.6（FY2026为0.61），且EPIC建设完成后资本开支未回落</li><li>CEO离任且未披露继任者</li></ul></li><li><strong>3. 出现明显更好的机会：</strong><ul><li>同一主题中，泛林在本框架下得分更高（门槛更干净、利润率更高、份额在提升），在预期回报相近时持有者应优先选择泛林</li><li>按照费雪原则，股价上涨或估值偏高本身不是卖出理由；极端估值（超过FY2027预期25倍，约$480）只应降低仓位</li></ul></li><li><strong>升级 / 买入触发条件（从观察名单升为做多试探仓）：</strong><ul><li>公司披露合规审计已完成且结果无问题，门槛改为“通过”：在约$300以下（约FY2027预期15.5倍）即成为“强力候选”做多试探仓</li><li>2026年晶圆厂设备份额数据（2027年春季发布）显示份额企稳或回升</li><li>在基本面不变的情况下由市场驱动跌破约$250（约FY2027预期13倍），可提升价格吸引力，但仅凭这一点不能抵消门槛警示</li></ul></li></ul>
+<h2 id="section-8">主要风险与跟踪事项</h2>
+<ul class="bullets"><li><strong>对华出口法案（S.6088）：</strong> 众议院于2026年12月21日以331–0通过；中国占收入27%，服务许可证条款可能同时冲击装机服务业务。</li><li><strong>合规尾部风险：</strong> 3年期暂缓执行的出口禁令（自2026年2月起）。任何新违规都可能导致出口权被切断，概率低但影响致命。</li><li><strong>份额流失：</strong> 2025年晶圆厂设备份额下降2.1个百分点，专注型对手正在赢得增长最快的工艺步骤。</li><li><strong>周期顶部：</strong> FY2027预期每股收益增长49%，市场通常会在下行之前提前下调设备股估值（股价已较高点下跌59%）。</li><li><strong>现金转化：</strong> FY2026自由现金流/净利润仅0.61，而资本开支占收入7.8%。</li></ul>
+<ol class="bullets"><li>S.6088 是否签署，以及应用材料量化的中国及服务业务影响</li><li>FY2027第一财季业绩（2027年2月中旬）：收入对比$11.1B ±$0.5B、每股收益对比$4.35 ±$0.20、中国占比、毛利率</li><li>10-K/10-Q中关于两项BIS强制出口合规审计进展的披露</li><li>2026年晶圆厂设备市场份额数据（Gartner/TechInsights，2027年春季），对比2025年的17.9%</li><li>EPIC中心投入使用后，自由现金流/净利润的回升及资本开支走势</li></ol>
+<h2 id="variant-view-consensus-vs-our-read">差异化观点 — 市场共识 vs. 我们的判断</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">争议点</th><th scope="col">市场共识 / 卖方观点</th><th scope="col">我们的判断</th></tr></thead><tbody><tr><td>应用材料是否是参与2027年设备景气的便宜选择？（第6步）</td><td>强烈买入共识（35位分析师，平均目标价$540）；较高点回撤59%后“远期”市盈率仅12倍</td><td>以当前财年计为15.7倍，属合理而非便宜；5年基准情景约9.5%/年（另加0.7%股息），与泛林相近，但企业得分更低（28 vs 泛林33/40）</td></tr><tr><td>2025年的份额流失是否只是噪音？（要点3、4、11）</td><td>源于中国业务结构；公司称在可参与市场中保持了份额</td><td>在设备市场增长20%以上的年份，全球份额下降2.1个百分点，是费雪框架中的危险信号：业内最大的研发预算未能转化为份额，每股自由现金流（8.4%年复合增长）也落后于每股收益（14.5%）</td></tr><tr><td>BIS和解是否已成过去？（要点15 / 门槛）</td><td>已了结：司法部与证监会撤案，罚款已付，市场已忽略</td><td>财务上已了结，但对费雪式持有者而言并未了结：因向黑名单客户转运设备被处以法定最高额罚款，加上仍在有效期内的3年暂缓禁令，在审计完成前，分类只能停留在观察名单</td></tr></tbody></table></div><p class="source">来源：一致预期：Yahoo Finance（35位分析师，2026年12月）；TIKR / TheStreet（2026年11月）。我们的观点：本报告。</p>
+<div class="edge"><strong>我们的优势：</strong> 市场把应用材料相对泛林和科磊的折价视为估值机会；而我们的费雪分析认为，这一折价是“应得的”（份额流失、现金转化偏弱、诚信警示）。因此我们的优势在于等待：重估的催化剂是干净的合规审计结果和份额止跌的证据，而不是人人都已看到的2027年设备上行周期。</div>
+<h2 id="section-9">资料来源</h2>
+<ul class="bullets"><li>SEC EDGAR XBRL 公司财务数据：AMAT利润表、资产负债表及现金流量表（FY2020–FY2026，季度数据截至2026年10月25日）；获取日期2026年12月24日</li><li>Yahoo Finance 报价及同业数据（通过 yfinance）；获取日期2026年12月24日（AMAT实时报价$301.32）</li><li><a href="https://www.sec.gov/Archives/edgar/data/0000006951/000162828026073360/exhibit991q42026earningsre.htm">AMAT FY2026第四财季业绩公告（8-K，sec.gov）</a>，2026年11月12日</li><li><a href="https://investinglive.com/stocks/applied-materials-beats-on-q4-and-guides-above-forecasts-as-chip-equipment-demand-holds/">应用材料第四财季超预期且指引高于预测（investingLive）</a>，2026年11月</li><li><a href="https://www.benzinga.com/markets/large-cap/26/11/63231559/applied-materials-sees-another-record-year-in-2027">应用材料预计2027年再创纪录（Benzinga）</a>，2026年11月</li><li><a href="https://finance.biggo.com/news/US_AMAT_2026-11-12">应用材料指引第一财季$111亿，AI需求超过供给（BigGo Finance）</a>，2026年11月12日</li><li><a href="https://www.tikr.com/blog/applied-materials-2027-eps-estimate-rose-to-19-29-after-its-record-quarter-its-average-price-target-fell-to-562">AMAT 2027年每股收益预期升至$19.29（TIKR）</a>，2026年11月</li><li><a href="https://pro.thestreet.com/portfolio/applied-materials-caps-record-year-but-were-still-trimming-our-price-target">应用材料创纪录的一年（TheStreet Pro）</a>，2026年11月</li><li><a href="https://www.sec.gov/Archives/edgar/data/6951/000162828026007444/amat-20260211.htm">AMAT BIS和解 8-K（sec.gov）</a>，2026年2月11日；<a href="https://www.sec.gov/Archives/edgar/data/0000006951/000162828026037227/amat-20260426.htm">AMAT FY2026第二财季10-Q（sec.gov）</a>，2026年4月</li><li><a href="https://www.tomshardware.com/tech-industry/applied-materials-to-pay-252-million-bis-penalty">应用材料将支付2.52亿美元BIS罚款（Tom&#x27;s Hardware）</a>，2026年2月</li><li><a href="https://247wallst.com/investing/2026/10/11/applied-materials-faces-market-share-test-as-global-chip-equipment-spending-surges-23/">应用材料面临市场份额考验（24/7 Wall St.）</a>，2026年10月11日</li><li><a href="https://fourweekmba.com/ai-applied-materials-china-share-falls-to-25-as-taiwan-leads/">AMAT中国占比降至25%，台湾领先（FourWeekMBA）</a>，2026年11月</li><li><a href="https://www.trefis.com/stock/amat/articles/636944/applied-materials-stock-at-328-china-buys-more-than-the-u-s-europe-and-japan-together/2026-12-21">应用材料的90亿美元中国风险（Trefis）</a>，2026年12月21日</li><li><a href="https://www.tikr.com/blog/applied-materials-sinks-7-on-unanimous-china-chip-curbs-cramer-says-investors-may-read-very-negative-rules">对华芯片限制获一致通过，应用材料下跌7%（TIKR）</a>，2026年12月</li><li><a href="https://www.trefis.com/articles/630888/your-applied-materials-stock-halved-while-sales-hit-records/12022026">销售创纪录而股价腰斩（Trefis）</a>，2026年12月2日</li><li><a href="https://www.gurufocus.com/news/8942050/insider-sell-gary-dickerson-sells-78321-shares-of-applied-materials-inc-amat">内部人减持：Dickerson出售78,321股（GuruFocus）</a>，2026年6月30日；<a href="https://moneycheck.com/applied-materials-amat-stock-executives-dump-65m-worth-of-shares-following-131-surge/">高管在大涨131%后减持6500万美元（MoneyCheck）</a>，2026年6月</li><li><a href="https://www.glassdoor.com/Reviews/Employee-Review-Applied-Materials-E1139-RVW101769711.htm">应用材料员工评价（Glassdoor）</a>，2026年12月访问</li><li><a href="https://www.nasdaq.com/articles/amat-scales-logic-dram-advanced-packaging-whats-ahead">AMAT扩大逻辑、DRAM及先进封装业务（Nasdaq/Zacks）</a>，2026年</li><li><strong>未经证实（UNVERIFIED）：</strong> FY2026研发费用及单一客户收入集中度（未获取FY2026 10-K）；FY2028预期一致值（TIKR $24.63、TheStreet $25.75、Yahoo forwardEps $24.80）；投入资本回报率为本报告自行计算（现金不含短期投资）；Glassdoor数据快照日期。</li></ul>
+<footer class="disclaimer">本分析由人工智能根据人工指令生成，仅供参考，不构成投资建议。过往表现不代表未来结果。在做出任何投资决策之前，请务必自行研究并咨询合格的财务顾问。</footer>
+</main>
+</div>
+<script>/* Interactive layer for the HTML reports (inlined by report_renderer.py). No dependencies. */
+(function () {
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---------- theme ----------
+  function storedTheme() { try { return localStorage.getItem("report-theme"); } catch (e) { return null; } }
+  function storeTheme(t) { try { localStorage.setItem("report-theme", t); } catch (e) { /* private mode */ } }
+  var initial = storedTheme();
+  if (initial) document.documentElement.setAttribute("data-theme", initial);
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function labelToggle(btn) { btn.textContent = currentTheme() === "dark" ? "浅色模式" : "深色模式"; }
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    labelToggle(btn);
+    btn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      storeTheme(next);
+      labelToggle(btn);
+      redrawAll();
+    });
+  });
+
+  // ---------- collapsible side panel ----------
+  // The "toc-collapsed" class lives on <html>; a tiny script in <head> restores it before first paint.
+  (function () {
+    var toc = document.querySelector(".shell:not(.wide) > .toc");
+    if (!toc) return;   // wide layout has no side panel
+    var root = document.documentElement;
+    function stored() { try { return localStorage.getItem("toc-collapsed") === "1"; } catch (e) { return false; } }
+    function store(v) { try { localStorage.setItem("toc-collapsed", v ? "1" : "0"); } catch (e) { /* private mode */ } }
+    var hide = document.createElement("button");
+    hide.type = "button"; hide.className = "toc-toggle"; hide.textContent = "‹ 隐藏目录";
+    hide.title = "隐藏侧边目录"; hide.setAttribute("aria-expanded", "true");
+    toc.insertBefore(hide, toc.firstChild);
+    var show = document.createElement("button");
+    show.type = "button"; show.className = "toc-expand"; show.textContent = "☰";
+    show.title = "显示侧边目录"; show.setAttribute("aria-label", "显示侧边目录");
+    show.setAttribute("aria-expanded", "false");
+    document.body.appendChild(show);
+    function set(collapsed, persist) {
+      root.classList.toggle("toc-collapsed", collapsed);
+      hide.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      show.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (persist) store(collapsed);
+    }
+    hide.addEventListener("click", function () { set(true, true); });
+    show.addEventListener("click", function () { set(false, true); });
+    set(stored(), false);
+  })();
+
+  // ---------- number formatting (mirrors doc_utils.fmt_value) ----------
+  function fmtUSD(v, compact) {
+    if (v === null || v === undefined) return "N/A";
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (compact) {
+      if (a >= 1e9) return s + "$" + trim(a / 1e9) + "B";
+      if (a >= 1e6) return s + "$" + trim(a / 1e6) + "M";
+      if (a >= 1e3) return s + "$" + trim(a / 1e3) + "K";
+      return s + "$" + trim(a);
+    }
+    if (a >= 1e9) return s + "$" + (a / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(1) + "M";
+    if (a >= 1e3) return s + "$" + (a / 1e3).toFixed(1) + "K";
+    return s + "$" + a.toFixed(2);
+  }
+  function trim(x) { return (Math.round(x * 10) / 10).toString(); }
+  function formatter(unit, compact) {
+    if (unit === "usd") return function (v) { return fmtUSD(v, compact); };
+    if (unit === "pct") return function (v) { return v === null ? "N/A" : (compact ? trim(v) : v.toFixed(1)) + "%"; };
+    if (unit === "x") return function (v) { return v === null ? "N/A" : v.toFixed(compact ? 1 : 2) + "x"; };
+    if (unit === "price") return function (v) { return v === null ? "N/A" : "$" + v.toFixed(2); };
+    return function (v) { return v === null ? "N/A" : (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : trim(v)); };
+  }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function catLabel(c, long) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c);
+    if (!m) return c;
+    return long ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : MONTHS[+m[2] - 1] + " '" + m[1].slice(2);
+  }
+
+  // ---------- svg helpers ----------
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, str, attrs) {
+    var t = el("text", Object.assign({ x: x, y: y }, attrs || {}), parent);
+    t.textContent = str;
+    return t;
+  }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function niceTicks(lo, hi, count) {
+    if (lo === hi) { hi = lo + 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / count)));
+    var err = (count * step) / span;
+    if (err <= 0.15) step *= 10; else if (err <= 0.35) step *= 5; else if (err <= 0.75) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, out = [];
+    for (var v = t0; v <= t1 + step / 2; v += step) out.push(Math.abs(v) < step / 1e6 ? 0 : v);
+    return out;
+  }
+  // A bar with a 4px rounded data-end, square at the baseline.
+  function barPath(x, w, yBase, yTip) {
+    var r = Math.min(4, w / 2, Math.abs(yBase - yTip));
+    if (yTip <= yBase) {
+      return "M" + x + "," + yBase + "V" + (yTip + r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+        "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip + r) + "V" + yBase + "Z";
+    }
+    return "M" + x + "," + yBase + "V" + (yTip - r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+      "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip - r) + "V" + yBase + "Z";
+  }
+
+  // A series can borrow another slot's color (`slot`, 1-based) and be drawn faded (`faded`, e.g. consensus).
+  function colorOf(s, i) { return "var(--series-" + (s.slot || i + 1) + ")"; }
+
+  // Date categories: label the first point of every k-th month so labels never crowd.
+  function dateTicks(cats, width) {
+    var idx = [], lastKey = null;
+    cats.forEach(function (c, i) {
+      var m = /^(\d{4})-(\d{2})/.exec(c);
+      if (!m) return;
+      var key = m[1] + m[2];
+      if (key !== lastKey) { idx.push(i); lastKey = key; }
+    });
+    var maxLabels = Math.max(2, Math.floor(width / 72)), k = 1;
+    while (idx.length / k > maxLabels) k++;
+    return idx.filter(function (_, j) { return j % k === 0; });
+  }
+
+  // ---------- tooltip ----------
+  function tooltip(canvas) {
+    var tip = document.createElement("div");
+    tip.className = "tooltip";
+    tip.setAttribute("role", "status");
+    canvas.appendChild(tip);
+    return {
+      show: function (head, rows, x, y) {
+        tip.replaceChildren();
+        var h = document.createElement("div"); h.className = "tt-head"; h.textContent = head; tip.appendChild(h);
+        rows.forEach(function (r) {
+          var row = document.createElement("div"); row.className = "tt-row";
+          if (r.color) { var k = document.createElement("span"); k.className = "tt-key"; k.style.background = r.color; row.appendChild(k); }
+          var v = document.createElement("span"); v.className = "tt-val"; v.textContent = r.value; row.appendChild(v);
+          var n = document.createElement("span"); n.className = "tt-name"; n.textContent = r.name; row.appendChild(n);
+          if (r.note) { var o = document.createElement("span"); o.className = "tt-note"; o.textContent = "· " + r.note; row.appendChild(o); }
+          tip.appendChild(row);
+        });
+        tip.classList.add("show");
+        var cw = canvas.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = x + 14; if (left + tw > cw) left = Math.max(0, x - tw - 14);
+        tip.style.left = left + "px";
+        tip.style.top = Math.max(0, y - th / 2) + "px";
+      },
+      hide: function () { tip.classList.remove("show"); }
+    };
+  }
+
+  // ---------- data table view ----------
+  function dataTable(fig, data) {
+    var det = document.createElement("details"); det.className = "viz-data";
+    var sum = document.createElement("summary"); sum.textContent = "Show data"; det.appendChild(sum);
+    var wrap = document.createElement("div"); wrap.className = "table-wrap";
+    var tbl = document.createElement("table"), thead = tbl.createTHead(), hr = thead.insertRow(), body = tbl.createTBody();
+    var f = formatter(data.unit, false);
+    function th(t, num) { var c = document.createElement("th"); c.textContent = t; if (num) c.className = "num"; hr.appendChild(c); }
+    if (data.kind === "waterfall") {
+      th("Step"); th("Value", true);
+      data.steps.forEach(function (s) {
+        var r = body.insertRow(); r.insertCell().textContent = s.label;
+        var c = r.insertCell(); c.className = "num"; c.textContent = f(s.value);
+      });
+    } else {
+      th("Period");
+      data.series.forEach(function (s) { th(s.name, true); });
+      if (data.overlay) th(data.overlay.name, true);
+      if (data.category_notes) th("Note");
+      var step = data.categories.length > 60 ? 5 : 1;   // daily series: every 5th session keeps the table readable
+      data.categories.forEach(function (cat, i) {
+        if (step > 1 && (data.categories.length - 1 - i) % step !== 0) return;
+        var r = body.insertRow(); r.insertCell().textContent = catLabel(cat, true);
+        data.series.forEach(function (s) {
+          var c = r.insertCell(); c.className = "num";
+          c.textContent = s.values[i] === null ? "—" : f(s.values[i]) + (s.notes && s.notes[i] ? " (" + s.notes[i] + ")" : "");
+        });
+        if (data.overlay) {
+          var oc = r.insertCell(), ovv = data.overlay.points[i]; oc.className = "num";
+          oc.textContent = ovv === null ? "—" : formatter(data.overlay.unit || "price", false)(ovv);
+        }
+        if (data.category_notes) r.insertCell().textContent = data.category_notes[i] || "";
+      });
+    }
+    wrap.appendChild(tbl); det.appendChild(wrap); fig.appendChild(det);
+  }
+
+  // ---------- legend ----------
+  function legend(cap, data, state, kind, redraw) {
+    var box = document.createElement("div"); box.className = "legend";
+    var f = formatter(data.unit, false);
+    data.series.forEach(function (s, i) {
+      var b = document.createElement("button"); b.type = "button";
+      b.setAttribute("aria-pressed", "true");
+      var sw = document.createElement("span"); sw.className = "swatch" + (kind === "line" ? " line" : "");
+      sw.style.background = colorOf(s, i); if (s.faded) sw.style.opacity = "0.45"; b.appendChild(sw);
+      var name = document.createElement("span"); name.textContent = s.name; b.appendChild(name);
+      var last = null;
+      for (var k = s.values.length - 1; k >= 0; k--) if (s.values[k] !== null) { last = s.values[k]; break; }
+      if (data.legend_latest !== false) { var lv = document.createElement("span"); lv.className = "latest"; lv.textContent = f(last); b.appendChild(lv); }
+      b.title = "Click to hide or show " + s.name;
+      b.addEventListener("click", function () {
+        var visibleCount = state.visible.filter(Boolean).length;
+        if (state.visible[i] && visibleCount === 1) return;   // keep at least one series
+        state.visible[i] = !state.visible[i];
+        b.setAttribute("aria-pressed", String(state.visible[i]));
+        redraw();
+      });
+      box.appendChild(b);
+    });
+    if (data.overlay) {
+      var ov = data.overlay, ob = document.createElement("button"); ob.type = "button"; ob.setAttribute("aria-pressed", "true");
+      var osw = document.createElement("span"); osw.className = "swatch line";
+      osw.style.background = "var(--series-" + (ov.slot || 7) + ")"; ob.appendChild(osw);
+      var on = document.createElement("span"); on.textContent = ov.name + " (right axis)"; ob.appendChild(on);
+      var olast = ov.daily ? ov.daily.y[ov.daily.y.length - 1] : null;
+      if (olast === null) for (var q = ov.points.length - 1; q >= 0; q--) if (ov.points[q] !== null) { olast = ov.points[q]; break; }
+      var olv = document.createElement("span"); olv.className = "latest"; olv.textContent = formatter(ov.unit || "price", false)(olast); ob.appendChild(olv);
+      ob.title = "Latest value; click to hide or show " + ov.name;
+      ob.addEventListener("click", function () {
+        state.overlay = !state.overlay;
+        ob.setAttribute("aria-pressed", String(state.overlay));
+        redraw();
+      });
+      box.appendChild(ob);
+    }
+    cap.appendChild(box);
+  }
+
+  // ---------- bar & line charts ----------
+  var CHAR_W = 6.3;   // approx. width of one point-label character (10.5px semibold)
+  function pointLabel(parent, x, y, str, attrs) {
+    return text(parent, x, y, str, Object.assign({ "text-anchor": "middle", class: "point-label" }, attrs || {}));
+  }
+  function drawSeriesChart(canvas, data, state, tip) {
+    var kind = data.kind;
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(420, Math.max(260, W * 0.44)));
+    var shown = data.series.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) { return state.visible[o.i]; });
+    var n = data.categories.length;
+    var ov = kind === "bar" && data.overlay && state.overlay ? data.overlay : null;
+    var fLabel = formatter(data.unit, true), fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    // line labels: every point when there is room; otherwise a thinned set (one series) or end labels (several)
+    var lineMode = null;
+    var m = { top: 16, right: 16, bottom: 34, left: 62 };
+    if (ov) m.right = 64;
+    if (data.category_dates) m.bottom += 14;   // second axis line: period-end date
+    if (kind === "line") {
+      lineMode = (W - m.left - m.right) / n >= 44 ? "all" : shown.length === 1 ? "thin" : "end";
+      if (lineMode === "end") {
+        var longest = 0;
+        shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) longest = Math.max(longest, fLabel(v).length); }); });
+        m.right = Math.max(m.right, longest * CHAR_W + 14);
+      }
+    }
+    var ih = H - m.top - m.bottom, iw = W - m.left - m.right, band = iw / n;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var vals = [];
+    shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) vals.push(v); }); });
+    var lo = Math.min.apply(null, vals.concat(kind === "bar" ? [0] : [])), hi = Math.max.apply(null, vals.concat(kind === "bar" ? [0] : []));
+    (data.refs || []).forEach(function (r) { lo = Math.min(lo, r.value); hi = Math.max(hi, r.value); });
+    if (kind === "line") { var pad = (hi - lo) * 0.06 || 1, floor0 = lo >= 0; lo -= pad; hi += pad; if (floor0 && lo < 0) lo = 0; }
+    var fixed = data.y_min != null && data.y_max != null;
+    if (data.y_min != null) lo = data.y_min;
+    if (data.y_max != null) hi = data.y_max;
+    var ticks = niceTicks(lo, hi, 5);
+    if (fixed) ticks = ticks.filter(function (t) { return t >= lo && t <= hi; });
+    else if (kind === "bar") { lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]); }
+    else { lo = ticks[0]; hi = ticks[ticks.length - 1]; }
+
+    // bar geometry, then the label room it needs (labels turn vertical when wider than a bar)
+    var k = shown.length, gap = 2, bw = 0, groupW = 0, rotate = false, padTop = 0, padBottom = 0;
+    if (kind === "bar") {
+      bw = Math.max(3, Math.min(24, (band * 0.72 - gap * (k - 1)) / k));
+      groupW = bw * k + gap * (k - 1);
+      var maxChars = 0, anyNeg = false, anyPos = false;
+      shown.forEach(function (o) { o.s.values.forEach(function (v) {
+        if (v === null) return;
+        maxChars = Math.max(maxChars, fLabel(v).length);
+        if (v < 0) anyNeg = true; else anyPos = true;
+      }); });
+      rotate = maxChars * CHAR_W > (k === 1 ? band * 0.9 : bw + gap + 2);   // room = distance to the neighbouring bar
+      var room = rotate ? maxChars * CHAR_W + 8 : 16;
+      padTop = anyPos ? room : 0; padBottom = anyNeg ? room : 0;
+    } else if (lineMode === "all") { padTop = 14; padBottom = 14; }
+    var ovBand = 0;
+    var yTop = m.top + ovBand + padTop, yBot = m.top + ih - padBottom;
+    function y(v) { return yBot - ((v - lo) / (hi - lo)) * (yBot - yTop); }
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      if (t < lo - 1e-9 || t > hi + 1e-9) return;
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 && kind === "bar" ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var labelIdx, isDates = n > 40 && /^\d{4}-\d{2}-\d{2}$/.test(data.categories[0]);
+    if (isDates) labelIdx = dateTicks(data.categories, iw);
+    else {
+      var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));
+      labelIdx = data.categories.map(function (_, i) { return i; }).filter(function (i) { return i % every === 0; });
+    }
+    labelIdx.forEach(function (i) {
+      text(g, m.left + band * (i + 0.5), m.top + ih + 18, catLabel(data.categories[i]), { "text-anchor": "middle" });
+      if (data.category_dates && data.category_dates[i]) text(g, m.left + band * (i + 0.5), m.top + ih + 33, "(" + data.category_dates[i] + ")", { "text-anchor": "middle" });
+    });
+    (data.refs || []).forEach(function (r) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(r.value), y2: y(r.value), class: "refline" }, g);
+      if (r.label) text(g, W - m.right - 4, y(r.value) - 5, r.label, { "text-anchor": "end", class: "ref-label" });
+    });
+    var marks = el("g", {}, svg), labels = el("g", {}, svg);
+    if (kind === "bar") {
+      shown.forEach(function (o, j) {
+        o.s.values.forEach(function (v, i) {
+          if (v === null) return;
+          var x = m.left + band * i + (band - groupW) / 2 + j * (bw + gap), cx = x + bw / 2, tipY = y(v);
+          el("path", { d: barPath(x, bw, y(0), tipY), fill: colorOf(o.s, o.i), "fill-opacity": o.s.faded ? 0.45 : 1 }, marks);
+          var neg = v < 0, ly = neg ? tipY + 4 : tipY - 4;
+          if (rotate) pointLabel(labels, cx, ly, fLabel(v), { "text-anchor": neg ? "end" : "start",
+            transform: "rotate(-90 " + cx + " " + ly + ")", dy: "0.35em" });
+          else pointLabel(labels, cx, neg ? tipY + 13 : tipY - 5, fLabel(v));
+        });
+      });
+    } else {
+      var ends = [];
+      shown.forEach(function (o) {
+        var d = "", pen = false, color = colorOf(o.s, o.i), last = -1;
+        o.s.values.forEach(function (v, i) {
+          if (v === null) { pen = false; return; }
+          d += (pen ? "L" : "M") + (m.left + band * (i + 0.5)) + "," + y(v); pen = true; last = i;
+        });
+        el("path", { d: d, fill: "none", stroke: color, "stroke-width": o.s.width || 2,
+          "stroke-opacity": o.s.faded ? 0.6 : 1, "stroke-dasharray": o.s.dashed ? "6 4" : "none",
+          "stroke-linejoin": "round", "stroke-linecap": "round" }, marks);
+        if (last < 0) return;
+        var pts;
+        if (lineMode === "all") pts = o.s.values.map(function (_, i) { return i; });
+        else if (lineMode === "thin") {
+          var minGap = Math.ceil(56 / band);
+          pts = (isDates ? labelIdx.slice() : o.s.values.map(function (_, i) { return i; }).filter(function (i) { return (last - i) % minGap === 0; }))
+            .filter(function (i) { return last - i >= minGap; });
+          pts.push(last);
+        } else pts = [last];
+        pts.forEach(function (i) {
+          var v = o.s.values[i];
+          if (v === null) return;
+          var px = m.left + band * (i + 0.5), py = y(v);
+          el("circle", { cx: px, cy: py, r: i === last ? 4 : 3, fill: color, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          if (lineMode === "end") { ends.push({ y: py, v: v, color: color }); return; }
+          // with several series, the highest value at a point labels above and the rest below
+          var below = false;
+          if (shown.length > 1) shown.forEach(function (p) { var w = p.s.values[i]; if (p !== o && w !== null && w > v) below = true; });
+          var ty = below ? py + 15 : Math.max(m.top + 8, py - 8);
+          pointLabel(labels, Math.min(W - m.right - 14, Math.max(m.left + 14, px)), ty, fLabel(v), { style: "fill:" + color });
+        });
+      });
+      // end labels in the right margin, nudged apart so they never collide
+      ends.sort(function (a, b) { return a.y - b.y; });
+      for (var e = 1; e < ends.length; e++) if (ends[e].y - ends[e - 1].y < 13) ends[e].y = ends[e - 1].y + 13;
+      ends.forEach(function (o) {
+        pointLabel(labels, W - m.right + 8, o.y + 4, fLabel(o.v), { "text-anchor": "start", style: "fill:" + o.color });
+      });
+    }
+    // overlay: its own right-hand axis in the band above the bars (the income trend's share price)
+    var y2 = null, fOv = null, color2 = null;
+    if (ov) {
+      fOv = formatter(ov.unit || "price", false);
+      color2 = "var(--series-" + (ov.slot || 7) + ")";
+      var pv = ov.points.filter(function (v) { return v !== null; }).concat(ov.daily ? ov.daily.y : []);
+      if (pv.length) {
+        var t2 = niceTicks(Math.min.apply(null, pv), Math.max.apply(null, pv), 3), lo2 = t2[0], hi2 = t2[t2.length - 1];
+        var top2 = yTop, bot2 = yBot;
+        y2 = function (v) { return bot2 - ((v - lo2) / (hi2 - lo2 || 1)) * (bot2 - top2); };
+        var fT2 = formatter(ov.unit || "price", true);
+        t2.forEach(function (t) {
+          text(g, W - m.right + 8, y2(t) + 4, (ov.unit || "price") === "price" ? "$" + trim(t) : fT2(t),
+            { "text-anchor": "start", class: "axis2", style: "fill:" + color2 });
+        });
+        el("line", { x1: W - m.right + 2, x2: W - m.right + 2, y1: y2(hi2), y2: y2(lo2), stroke: color2, "stroke-width": 1, "stroke-opacity": 0.5 }, g);
+        var ox = function (c) { return m.left + band * (c + 0.5); };
+        if (ov.daily && ov.daily.x.length) {
+          var d2 = "";
+          ov.daily.x.forEach(function (c, j) { d2 += (j ? "L" : "M") + ox(c).toFixed(1) + "," + y2(ov.daily.y[j]).toFixed(1); });
+          el("path", { d: d2, fill: "none", stroke: color2, "stroke-width": 1.4, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, marks);
+          var lx = ox(ov.daily.x[ov.daily.x.length - 1]), lyv = ov.daily.y[ov.daily.y.length - 1];
+          el("circle", { cx: lx, cy: y2(lyv), r: 4.5, fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          var lt = ov.daily.last_label || fOv(lyv);
+          // keep the tag clear of the price line: try above, higher, below, then left of the end point
+          var tw = lt.length * CHAR_W, tx = Math.min(W - m.right - tw / 2, lx), ty = y2(lyv) - 9;
+          var cands = [[0, -9], [0, -30], [0, 24], [-tw * 0.8, -9], [-tw * 0.8, 24], [-tw * 1.6, -30]], bestC = null;
+          for (var ci = 0; ci < cands.length; ci++) {
+            var cxx = tx + cands[ci][0], cyy = y2(lyv) + cands[ci][1], hits = 0;
+            ov.daily.x.forEach(function (c, j) {
+              var px_ = ox(c), py_ = y2(ov.daily.y[j]);
+              if (Math.abs(px_ - cxx) < tw / 2 + 4 && py_ > cyy - 14 && py_ < cyy + 6) hits++;
+            });
+            if (!bestC || hits < bestC.hits) bestC = { hits: hits, dx: cands[ci][0], dy: cands[ci][1] };
+            if (!hits) break;
+          }
+          pointLabel(labels, Math.max(m.left + tw / 2, tx + bestC.dx), y2(lyv) + bestC.dy, lt, { style: "fill:" + color2, class: "point-label price-tag" });
+        }
+        ov.points.forEach(function (v, i) {
+          if (v === null) return;
+          var cx = ox(i), cy = y2(v), s = 5;
+          el("path", { d: "M" + cx + "," + (cy - s) + "L" + (cx + s) + "," + cy + "L" + cx + "," + (cy + s) + "L" + (cx - s) + "," + cy + "Z",
+            fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+        });
+      }
+    }
+    // hover layer
+    var hover = el("g", {}, svg), hl = null, cross = null, active = -1;
+    if (kind === "bar") hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    else cross = el("line", { class: "crosshair", y1: m.top, y2: m.top + ih, visibility: "hidden" }, hover);
+    if (hl) marks.parentNode.insertBefore(hover, marks);
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i;
+      var cx = m.left + band * (i + 0.5);
+      if (hl) { hl.setAttribute("x", m.left + band * i); hl.classList.add("active"); }
+      if (cross) { cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible"); }
+      var rows = shown.map(function (o) {
+        return { color: colorOf(o.s, o.i), value: fVal(o.s.values[i]), name: o.s.name,
+          note: o.s.notes ? o.s.notes[i] : null };
+      });
+      if (y2 && ov.points[i] !== null) rows.push({ color: color2, value: fOv(ov.points[i]), name: ov.name + " (period-end close)" });
+      var scale = canvas.clientWidth / W;
+      rows = rows.filter(function (r) { return r.value !== "N/A"; });
+      var head = catLabel(data.categories[i], true) + (data.category_notes && data.category_notes[i] ? " · " + data.category_notes[i] : "");
+      tip.show(head, rows, cx * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; if (hl) hl.classList.remove("active"); if (cross) cross.setAttribute("visibility", "hidden"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width);
+      var i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- waterfall ----------
+  function drawWaterfall(canvas, data, state, tip) {
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.36)));
+    var m = { top: 26, right: 16, bottom: 34, left: 62 };
+    var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var run = 0, bars = data.steps.map(function (s) {
+      var from = s.total ? 0 : run, to = s.total ? s.value : run + s.value;
+      run = to;
+      return { s: s, from: from, to: to };
+    });
+    var pts = [0];
+    bars.forEach(function (b) { pts.push(b.from, b.to); });
+    var ticks = niceTicks(Math.min.apply(null, pts), Math.max.apply(null, pts), 5);
+    var lo = ticks[0], hi = ticks[ticks.length - 1];
+    function y(v) { return m.top + ih - ((v - lo) / (hi - lo)) * ih; }
+    var fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var n = bars.length, band = iw / n, bw = Math.min(64, band * 0.5);
+    var hover = el("g", {}, svg), hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    var marks = el("g", {}, svg);
+    bars.forEach(function (b, i) {
+      var x = m.left + band * i + (band - bw) / 2;
+      var up = b.to >= b.from, color = b.s.total ? (b.to >= 0 ? "var(--pos)" : "var(--neg)") : (up ? "var(--pos)" : "var(--neg)");
+      var top = Math.min(y(b.from), y(b.to)), h = Math.max(1, Math.abs(y(b.from) - y(b.to)));
+      if (b.s.total) el("path", { d: barPath(x, bw, y(0), y(b.to)), fill: color }, marks);
+      else el("rect", { x: x, y: top, width: bw, height: h, rx: 3, fill: color, "fill-opacity": 0.75 }, marks);
+      if (i < n - 1) {
+        var nx = m.left + band * (i + 1) + (band - bw) / 2;
+        el("line", { x1: x + bw, x2: nx, y1: y(b.to), y2: y(b.to), class: "connector" }, marks);
+      }
+      var ly = (b.to >= b.from ? Math.min(y(b.to), y(b.from)) - 8 : Math.max(y(b.to), y(b.from)) + 16);
+      text(marks, x + bw / 2, b.s.total ? (b.to >= 0 ? y(b.to) - 8 : y(b.to) + 16) : ly,
+        (b.s.total || b.s.value < 0 ? "" : "+") + fVal(b.s.total ? b.to : b.s.value), { "text-anchor": "middle", class: "value-label" });
+      text(g, m.left + band * (i + 0.5), H - m.bottom + 18, b.s.label, { "text-anchor": "middle" });
+    });
+    var active = -1;
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i; hl.setAttribute("x", m.left + band * i); hl.classList.add("active");
+      var b = bars[i], scale = canvas.clientWidth / W;
+      var rows = [{ value: fVal(b.s.total ? b.to : b.s.value), name: b.s.total ? "total" : "change" }];
+      if (!b.s.total) rows.push({ value: fVal(b.to), name: "running total" });
+      tip.show(b.s.label, rows, (m.left + band * (i + 0.5)) * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; hl.classList.remove("active"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width), i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- chart bootstrap ----------
+  var charts = [];
+  function redrawAll() { charts.forEach(function (c) { c.draw(); }); }
+  document.querySelectorAll("figure.viz[data-chart]").forEach(function (fig) {
+    var data;
+    try { data = JSON.parse(fig.querySelector("script.chart-data").textContent); } catch (e) { return; }
+    var cap = fig.querySelector("figcaption");
+    var canvas = document.createElement("div"); canvas.className = "viz-canvas";
+    fig.insertBefore(canvas, cap.nextSibling);
+    var state = { visible: (data.series || []).map(function () { return true; }), overlay: true };
+    var tip = tooltip(canvas), svg = null;
+    function draw() {
+      var next = data.kind === "waterfall" ? drawWaterfall(canvas, data, state, tip) : drawSeriesChart(canvas, data, state, tip);
+      if (svg) canvas.replaceChild(next, svg); else canvas.insertBefore(next, canvas.firstChild);
+      svg = next;
+    }
+    if (data.series && (data.series.length > 1 || data.overlay)) legend(cap, data, state, data.kind, draw);
+    dataTable(fig, data);
+    var src = fig.querySelector(".source");
+    if (src) fig.appendChild(src);
+    charts.push({ draw: draw });
+    draw();
+    if (window.ResizeObserver) {
+      var lastW = canvas.clientWidth;
+      new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - lastW) > 4) { lastW = canvas.clientWidth; draw(); } }).observe(canvas);
+    }
+  });
+
+  // ---------- sortable tables ----------
+  function parseCell(t) {
+    var s = t.replace(/[−–]/g, "-").replace(/,/g, "");
+    var mm = /(-)?\s*\$?\s*(\d*\.?\d+)\s*([BMK%x×])?/.exec(s);
+    if (!mm) return null;
+    var v = parseFloat(mm[2]);
+    if (mm[1] || /^\s*\(.*\)\s*$/.test(s)) v = -v;
+    var mult = { B: 1e9, M: 1e6, K: 1e3 }[mm[3]];
+    return mult ? v * mult : v;
+  }
+  document.querySelectorAll("table.sortable").forEach(function (tbl) {
+    var heads = tbl.tHead ? tbl.tHead.rows[0].cells : [];
+    Array.prototype.forEach.call(heads, function (th, col) {
+      th.classList.add("sortable");
+      th.tabIndex = 0;
+      function sort() {
+        var dir = th.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+        Array.prototype.forEach.call(heads, function (h) { h.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", dir);
+        var body = tbl.tBodies[0], rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = a.cells[col] ? a.cells[col].textContent : "", y2 = b.cells[col] ? b.cells[col].textContent : "";
+          var nx = parseCell(x), ny = parseCell(y2), r;
+          if (nx !== null && ny !== null) r = nx - ny;
+          else if (nx !== null) r = -1; else if (ny !== null) r = 1;
+          else r = x.localeCompare(y2);
+          return dir === "ascending" ? r : -r;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      }
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+    });
+  });
+
+  // ---------- table of contents scroll-spy ----------
+  var links = document.querySelectorAll(".toc a[href^='#']");
+  if (links.length && window.IntersectionObserver) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var a = byId[en.target.id]; if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Object.keys(byId).forEach(function (id) { var h = document.getElementById(id); if (h) obs.observe(h); });
+  }
+
+  // ---------- library search ----------
+  var search = document.getElementById("library-search");
+  if (search) {
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(function (c) {
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.style.display = hit ? "" : "none";
+        var det = c.querySelector("details");
+        if (det && q && hit) det.open = true;
+      });
+      document.querySelectorAll(".stage").forEach(function (st) {
+        var any = st.querySelector(".card:not([style*='none'])");
+        st.style.display = !q || any || !st.querySelector(".card") ? "" : "none";
+      });
+    });
+  }
+
+  // ---------- floating back button: click = previous page (or the library), drag = move ----------
+  var fab = document.querySelector(".back-fab");
+  if (fab) {
+    try {
+      var pos = JSON.parse(localStorage.getItem("back-fab-pos") || "null");
+      if (pos) { fab.style.left = pos.x + "px"; fab.style.top = pos.y + "px"; fab.style.bottom = "auto"; }
+    } catch (e) {}
+    var drag = null;
+    fab.addEventListener("pointerdown", function (e) {
+      var r = fab.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 4) drag.moved = true;
+      if (!drag.moved) return;
+      var x = Math.min(Math.max(0, e.clientX - drag.dx), window.innerWidth - fab.offsetWidth);
+      var y = Math.min(Math.max(0, e.clientY - drag.dy), window.innerHeight - fab.offsetHeight);
+      fab.style.left = x + "px"; fab.style.top = y + "px"; fab.style.bottom = "auto";
+    });
+    fab.addEventListener("pointerup", function () {
+      if (drag && drag.moved) {
+        try { localStorage.setItem("back-fab-pos", JSON.stringify({ x: parseFloat(fab.style.left), y: parseFloat(fab.style.top) })); } catch (e) {}
+      }
+    });
+    fab.addEventListener("click", function (e) {
+      if (drag && drag.moved) { e.preventDefault(); drag = null; return; }
+      if (window.history.length > 1 && document.referrer) { e.preventDefault(); window.history.back(); }
+    });
+  }
+
+  // ---------- library cards: open the target card from a nav link / hash; open matches while filtering ----------
+  function openCardFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    var d = t && t.querySelector && t.querySelector("details");
+    if (d) d.open = true;
+  }
+  window.addEventListener("hashchange", openCardFromHash);
+  openCardFromHash();
+})();
+</script>
+</body>
+</html>

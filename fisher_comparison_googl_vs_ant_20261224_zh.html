@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-meta" content="{&quot;ticker&quot;: null, &quot;skill&quot;: &quot;fisher_comparison&quot;, &quot;title&quot;: &quot;Alphabet 对比 Anthropic — Fisher 成长投资对比（中文版）&quot;, &quot;signal&quot;: null, &quot;conviction&quot;: null, &quot;as_of&quot;: &quot;2026 年第三季度（截至 2026 年 9 月 30 日）；股价为 2026 年 12 月 24 日&quot;, &quot;rendered&quot;: &quot;2026-12-24&quot;, &quot;rendered_at&quot;: &quot;2026-12-24T20:49:10&quot;, &quot;company&quot;: null}">
+<title>Alphabet 对比 Anthropic — Fisher 成长投资对比（中文版）</title>
+<style>/* font-scale 1.15 */
+/* House style for the interactive HTML reports (inlined by report_renderer.py). */
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #1f3864;          /* house dark blue (Word table headers) */
+  --accent-ink: #ffffff;
+  --head-bg: #1f3864;
+  --link: #256abf;
+  --wash: rgba(42, 120, 214, 0.08);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --pos: #2a78d6;             /* diverging poles: inflow / outflow */
+  --neg: #e34948;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --fill-good: #e3f4e3;
+  --fill-warn: #fff3d6;
+  --fill-bad: #fbe3e3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+    --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+    --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+    --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+  --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+  --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+  --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); }
+strong { font-weight: 650; }
+
+/* ---------- layout ---------- */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; }
+.toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; font-size: 15px; }
+.toc .toc-home { display: block; color: var(--muted); text-decoration: none; margin-bottom: 14px; font-size: 14px; letter-spacing: .02em; }
+.toc .toc-home:hover { color: var(--ink); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--grid); }
+.toc li a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
+.toc li a:hover { color: var(--ink); }
+.toc li a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+main { min-width: 0; }
+/* wide layout (quick_stock_metrics): full-width page, no sidebar, tables fit the frame with no scrolling */
+.shell.wide { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 0; padding: 20px 16px 48px; }
+.shell.wide .toc { display: none; }
+.shell.wide .table-wrap { overflow-x: visible; }
+.shell.wide table { font-size: clamp(12.5px, 0.9vw, 16px); }
+.shell.wide thead th { white-space: nowrap; padding: 8px 5px; }
+.shell.wide thead th.sortable::after { margin-left: 3px; }
+.shell.wide td { padding: 6px 5px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 0; }
+  .toc { display: none; }
+}
+
+/* ---------- collapsible side panel (buttons are added by report.js; the class is set on <html>) ---------- */
+.toc-toggle { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 0 12px auto; padding: 3px 10px; font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--grid); border-radius: 999px; cursor: pointer; }
+.toc-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.toc-expand { display: none; position: fixed; top: 12px; left: 12px; z-index: 40; width: 34px; height: 34px; align-items: center; justify-content: center; padding: 0; font-size: 19.5px; line-height: 1; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); cursor: pointer; }
+.toc-expand:hover { color: var(--ink); border-color: var(--muted); }
+@media (min-width: 961px) {
+  .toc-collapsed .shell:not(.wide) { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 64px; }
+  .toc-collapsed .shell:not(.wide) > .toc { display: none; }
+  .toc-collapsed .toc-expand { display: inline-flex; }
+}
+@media (max-width: 960px) { .toc-toggle, .toc-expand { display: none; } }
+
+/* ---------- header ---------- */
+.report-head { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; box-shadow: var(--shadow); margin-bottom: 28px; }
+.report-head .eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.report-head h1 { margin: 6px 0 4px; font-size: 34.5px; line-height: 1.2; letter-spacing: -0.01em; }
+.report-head .subtitle { margin: 0; color: var(--ink-2); }
+.theme-toggle { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); background: var(--surface-2); }
+.call-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; flex: 1 1 140px; max-width: 280px; }
+.stat .label { color: var(--muted); font-size: 14px; }
+.stat .value { font-size: 23px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.stat .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.meter { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+/* ---------- sections ---------- */
+h2 { font-size: 24px; margin: 40px 0 12px; padding-top: 4px; letter-spacing: -0.005em; }
+h3 { font-size: 19.5px; margin: 28px 0 10px; }
+h4 { font-size: 17px; margin: 22px 0 8px; }
+main > h2:first-of-type { margin-top: 8px; }
+p { margin: 10px 0; }
+ul.bullets, ol.bullets { margin: 10px 0; padding-left: 22px; }
+.bullets li { margin: 6px 0; }
+.bullets li::marker { color: var(--muted); }
+.source { color: var(--muted); font-size: 14.5px; font-style: italic; margin: 6px 0 16px; }
+hr.page-break { border: 0; border-top: 1px dashed var(--grid); margin: 32px 0; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin: 12px 0 4px; }
+table { --cell-line: color-mix(in srgb, var(--ink) 55%, transparent); border-collapse: collapse; width: 100%; font-size: 16px; }
+thead th { position: sticky; top: 0; background: var(--head-bg); color: #ffffff; font-weight: 600; text-align: left; padding: 9px 10px; }
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th.sortable::after { content: "↕"; opacity: .45; margin-left: 6px; font-size: 12.5px; }
+thead th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; }
+thead th[aria-sort="descending"]::after { content: "↓"; opacity: 1; }
+thead th:first-child { border-top-left-radius: 11px; }
+thead th:last-child { border-top-right-radius: 11px; }
+tbody td { padding: 8px 10px; vertical-align: top; }
+/* visible solid grid on every cell (theme-aware) */
+table { border: 1px solid var(--cell-line); }
+th, td { overflow-wrap: break-word; }
+th, td { border: 1px solid var(--cell-line); }
+tbody tr:hover td { background: var(--wash); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
+tr.bold td { font-weight: 650; }
+td.fill-good { background: var(--fill-good); }
+td.fill-warn { background: var(--fill-warn); }
+td.fill-bad { background: var(--fill-bad); }
+td.fill-muted { background: var(--surface-2); }
+
+/* ---------- callouts ---------- */
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: 12px; padding: 16px 20px; box-shadow: var(--shadow); margin: 12px 0; }
+.callout.bullish { border-left-color: var(--good); }
+.callout.bearish { border-left-color: var(--critical); }
+.callout .signal { display: flex; align-items: center; gap: 10px; font-size: 20.5px; font-weight: 650; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 650; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.badge.bullish .dot { background: var(--good); }
+.badge.bearish .dot { background: var(--critical); }
+.callout.verdict .call-strip { margin-top: 12px; }
+/* verdict tiles hold sentences, not just numbers: smaller, normal flow (flex split "$225.00" from its text) */
+.callout.verdict .stat { flex: 1 1 170px; max-width: none; }
+.callout.verdict .stat .value { display: block; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.report-head .stat .value { font-size: 20.5px; }
+.callout.verdict .signal { font-size: 25.5px; }
+.callout .scale { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+.call-line { font-size: 19.5px; padding-left: 12px; border-left: 4px solid var(--muted); }
+.call-line.good { border-left-color: var(--good); } .call-line.good strong { color: var(--good-ink); }
+.call-line.bad { border-left-color: var(--critical); } .call-line.bad strong { color: var(--critical); }
+.call-line.warn { border-left-color: var(--warning); }
+.call-line.serious { border-left-color: #ec835a; }
+.edge { background: var(--surface-2); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+
+/* ---------- charts ---------- */
+figure.viz { margin: 16px 0 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 10px; box-shadow: var(--shadow); position: relative; }
+figure.viz figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+figure.viz .viz-title { font-weight: 650; font-size: 17px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { font: inherit; font-size: 14.5px; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.legend button[aria-pressed="false"] { opacity: .45; }
+.legend button:hover { background: var(--surface-2); }
+.legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+.legend .swatch.line { height: 2px; width: 14px; border-radius: 1px; }
+.legend .latest { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.viz-canvas { position: relative; width: 100%; }
+.viz-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz-canvas svg:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.viz text { fill: var(--muted); font-size: 13px; font-family: inherit; }
+.viz text.value-label { fill: var(--ink); font-weight: 600; font-size: 14px; }
+.viz text.point-label { fill: var(--ink-2); font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.viz text.axis2 { font-variant-numeric: tabular-nums; }
+.viz .gridline { stroke: var(--grid); stroke-width: 1; }
+.viz .baseline { stroke: var(--axis); stroke-width: 1; }
+.viz .connector { stroke: var(--axis); stroke-width: 1; }
+.viz .band-hit { fill: transparent; }
+.viz .band-hit.active { fill: var(--wash); }
+.viz .refline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.viz text.ref-label { fill: var(--muted); font-size: 12.5px; }
+.viz .crosshair { stroke: var(--axis); stroke-width: 1; }
+.tooltip { position: absolute; pointer-events: none; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .14); padding: 8px 10px; font-size: 14.5px; min-width: 150px; opacity: 0; transition: opacity .08s; }
+.tooltip.show { opacity: 1; }
+.tooltip .tt-head { color: var(--muted); margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tooltip .tt-key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tooltip .tt-val { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tooltip .tt-name { color: var(--ink-2); }
+.tooltip .tt-note { color: var(--muted); }
+details.viz-data { margin-top: 6px; font-size: 15px; }
+details.viz-data summary { cursor: pointer; color: var(--muted); }
+details.viz-data .table-wrap { box-shadow: none; max-height: 420px; overflow: auto; }
+img.static-chart { width: 100%; height: auto; border-radius: 8px; background: #ffffff; }
+
+/* ---------- footer ---------- */
+.disclaimer { color: var(--muted); font-size: 14px; font-style: italic; border-top: 1px solid var(--grid); margin-top: 48px; padding-top: 16px; }
+
+/* ---------- index page ---------- */
+.shell.library { max-width: 1480px; }
+.toc li a .count { float: right; margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.toc ol.sub { border-left: 0; margin: 0 0 6px 12px; }
+.toc ol.sub li a { padding: 2px 0 2px 12px; font-size: 14.5px; color: var(--muted); }
+.stage { margin-bottom: 36px; scroll-margin-top: 16px; }
+.stage-title { margin: 0 0 2px; font-size: 25.5px; }
+.stage-title .stage-no { color: var(--accent); }
+.stage-desc { margin: 0 0 14px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; margin: 0; }
+.card { scroll-margin-top: 16px; }
+/* floating back button (draggable; position remembered) */
+.back-fab { position: fixed; left: 16px; bottom: 20px; z-index: 50; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.25); cursor: grab; touch-action: none; user-select: none; }
+.back-fab:active { cursor: grabbing; }
+.library-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.library-head h1 { margin: 0; font-size: 34.5px; }
+.library-head input { font: inherit; padding: 8px 14px; min-width: 260px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 8px; font-size: 20.5px; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card .last-run { color: var(--muted); font-size: 14.5px; }
+.card details > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.card details > summary::-webkit-details-marker { display: none; }
+.card .card-head { display: flex; align-items: baseline; gap: 10px; }
+.card .card-head::before { content: "▸"; color: var(--muted); font-size: 15px; display: inline-block; width: 12px; transition: transform .12s; }
+.card details[open] .card-head::before { transform: rotate(90deg); }
+.card .card-head h2 { margin: 0; }
+.card .card-head .count { color: var(--muted); font-size: 14px; }
+.card .card-meta { display: flex; align-items: center; gap: 10px; }
+.card details[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--grid); }
+.card .last-run time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.card li { padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; }
+.card li .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card .new-tag { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--good); color: #fff; font-size: 12.5px; font-weight: 650; vertical-align: 1px; }
+.toc ol.sub li a::before { content: "• "; }
+.card ul.sub { list-style: disc; margin: 6px 0 0; padding-left: 20px; }
+.card ul.sub li { border-top: 0; padding: 3px 0; font-size: 15px; }
+.card ul.sub li::marker { color: var(--muted); }
+.card li a { text-decoration: none; }
+.card li a:hover { text-decoration: underline; }
+.card .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+@media (max-width: 640px) { .shell.library { padding: 16px 16px 48px; } .library-head input { min-width: 0; width: 100%; } }
+
+/* ---------- print ---------- */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #ffffff; font-size: 11pt; }
+  .toc, .back-fab, .theme-toggle, .toc-toggle, .toc-expand, details.viz-data summary { display: none; }
+  .shell { display: block; padding: 0; }
+  figure.viz, .table-wrap, .callout { box-shadow: none; break-inside: avoid; }
+  hr.page-break { break-after: page; border: 0; }
+}
+
+.file-chip { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--grid); border-radius: 999px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--muted); vertical-align: 1px; }
+.file-chip:hover { color: var(--ink); border-color: var(--muted); }
+</style>
+<script>try{if(localStorage.getItem("toc-collapsed")==="1")document.documentElement.classList.add("toc-collapsed")}catch(e){}</script>
+</head>
+<body><div style="background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e0c870;padding:8px 16px;font:13px/1.4 system-ui,sans-serif;text-align:center">AI-generated research for information only. Not investment advice, not a recommendation to buy or sell any security. Figures come from SEC EDGAR, Yahoo Finance and web sources and may be incomplete or out of date.</div>
+<a class="back-fab" href="index.html" title="Back to the previous page (drag to move)"><span aria-hidden="true">←</span> Back</a>
+<div class="shell">
+<nav class="toc" aria-label="Contents"><a class="toc-home" href="index.html">← Investment Research Library</a><ol><li><a href="#section">并列结论</a></li><li><a href="#section-2">关于本次对比</a></li><li><a href="#section-3">业务概况</a></li><li><a href="#scuttlebutt">闲聊调研（Scuttlebutt）发现</a></li><li><a href="#section-4">如何阅读评分</a></li><li><a href="#fisher-15">Fisher 15 要点 — 并列对比</a></li><li><a href="#section-5">一票否决关卡</a></li><li><a href="#section-6">现代补充指标 — 并列对比</a></li><li><a href="#section-7">估值现实检验</a></li><li><a href="#alphabet-anthropic">交叉持股：通过 Alphabet 持有 Anthropic</a></li><li><a href="#section-9">卖出规则与加仓条件</a></li><li><a href="#section-10">主要风险与跟踪事项</a></li><li><a href="#vs">差异化观点 — 市场共识 vs. 我们的判断</a></li><li><a href="#section-11">资料来源</a></li></ol></nav>
+<main>
+<header class="report-head"><div class="eyebrow"><span>Fisher Comparison</span><button type="button" class="theme-toggle">Dark mode</button></div><h1>Alphabet 对比 Anthropic — Fisher 成长投资对比（中文版）</h1><p class="subtitle">GOOGL $292.91 · ANT $157.05（Yahoo Finance，2026 年 12 月 24 日）· 分析日期 2026 年 12 月 24 日 · 数据截至 2026 年第三季度（Alphabet 10-Q；Anthropic 424B4）· 假设持有期 5–10 年</p><div class="call-strip"><div class="stat"><div class="label">Thesis bias</div><div class="value">做多 GOOGL · 观望 ANT</div></div><div class="stat" title="Source: 我们的评分"><div class="label">综合得分</div><div class="value">GOOGL 32/40 · ANT 24/40</div></div><div class="stat" title="Source: 基于 Yahoo Finance 股价的我们的模型"><div class="label">5 年基准回报</div><div class="value">GOOGL +13.1% · ANT +1.9%</div></div><div class="stat" title="Source: 我们的评分"><div class="label">操作建议</div><div class="value">GOOGL 做多 7/10 · ANT 观望 4/10</div></div></div></header>
+<h2 id="section">并列结论</h2>
+<p class="call-line good"><strong>Alphabet（GOOGL）：做多（LONG）· 信心 7/10 · 试探仓位，逢低加仓。强势候选，价格合理</strong></p>
+<p class="call-line warn"><strong>Anthropic（ANT）：观望（PASS）· 信心 4/10 · 观察名单。AI 领域增长势头最强，但股价已计入乐观情景</strong></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">Alphabet（GOOGL）</th><th scope="col">Anthropic（ANT）</th></tr></thead><tbody><tr><td>当前股价（日期）</td><td>$292.91（Yahoo Finance，2026 年 12 月 24 日）</td><td>$157.05（Yahoo Finance，2026 年 12 月 24 日）；2026 年 11 月 18 日 IPO 定价 $83</td></tr><tr><td>市值</td><td>$3.60 万亿（Yahoo Finance）</td><td>按 132.2 亿股 A 类 + N 类股计 $2.08 万亿；若亚马逊票据转股则为 <strong>$2.32 万亿</strong>（424B4）</td></tr><tr><td>Fisher 15 要点</td><td><strong>26/30</strong></td><td><strong>21/30</strong></td></tr><tr><td>现代补充指标</td><td><strong>6/10</strong></td><td><strong>3/10</strong></td></tr><tr class=bold><td>综合得分</td><td class="fill-good"><strong>32/40</strong></td><td class="fill-warn"><strong>24/40</strong></td></tr><tr><td>一票否决关卡</td><td class="fill-good">通过（第 13 点接近警示）</td><td class="fill-warn">警示（第 13 点 = 0；现金可覆盖约 3 年承诺支出）</td></tr><tr><td>企业质量</td><td class="fill-good">强势候选</td><td class="fill-warn">观察名单</td></tr><tr><td>价格吸引力</td><td class="fill-good">合理，偏上限（FY2027E 每股收益 19.0 倍）</td><td class="fill-bad">无吸引力（年化收入 25.6 倍；GAAP 亏损）</td></tr><tr><td>基准情景回报，3 年</td><td class="fill-good"><strong>+12.0%/年</strong></td><td class="fill-bad"><strong>−3.6%/年</strong></td></tr><tr><td>基准情景回报，5 年</td><td class="fill-good"><strong>+13.1%/年</strong></td><td class="fill-bad"><strong>+1.9%/年</strong></td></tr><tr><td>第 3 年悲观–乐观价格</td><td>$252 – $582（基准 $411）</td><td>$31 – $343（基准 $141）</td></tr><tr><td>第 5 年悲观–乐观价格</td><td>$268 – $846（基准 $543）</td><td>$26 – $471（基准 $173）</td></tr><tr class=bold><td>操作建议</td><td>做多 · 7/10</td><td>观望 · 4/10</td></tr><tr><td>仓位</td><td>试探仓位；随自由现金流恢复逐步加至核心仓位</td><td>暂不买入；入场价见下方</td></tr><tr><td>加仓 / 入场条件</td><td>基本面不变的情况下跌破约 $260（52 周低点 $259）：基准回报约 16%/年</td><td>约 $98（基准回报 12%/年），或上市后连续两个季度 GAAP 营业利润率为正</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance 报价（2026 年 12 月 24 日）；Anthropic 424B4 招股说明书（2026 年 11 月 19 日）；我们的评分与回报模型（见估值部分）</p>
+<ul class="bullets"><li><strong>理由（GOOGL）：</strong> 一家能自我造血的卓越企业，云业务正在加速。股价为明年每股收益的 19.0 倍，因此只要每股收益增长 12%，无需估值提升即可获得约 13%/年的回报。唯一的 Fisher 弱点是 2026 年资本开支超过经营现金流，且部分靠发行股票融资。</li><li><strong>理由（ANT）：</strong> 在增长空间、研发、销售和人才上几乎满分（第 1–4、7、8、11、12 点）。但目前尚无像样的 GAAP 利润率（第 5 点 = 0），增长一直靠股权融资（第 13 点 = 0），且股价已隐含 2031 年约 $6,600 亿收入、25% 净利率的预期。</li><li><strong>两者的关联：</strong> Alphabet 持有 Anthropic <strong>13.4%</strong> 的股份（17.75 亿股，约 $2,790 亿，占 Alphabet 市值的 <strong>7.7%</strong>），并向其出售 TPU。持有 GOOGL，就以 19 倍市盈率的「外壳」间接获得了 Anthropic 的敞口（见「交叉持股」部分）。</li><li><strong>Fisher 的「禁忌」：</strong> Anthropic 触及其中两条：它是最热门行业中尚未盈利的公司，且股价在五周内较 IPO 价上涨 89%，现在买入等于随大流。Alphabet 一条都没有触及。</li></ul>
+<h2 id="section-2">关于本次对比</h2>
+<ul class="bullets"><li><strong>框架：</strong> 两家公司走完全相同的 Fisher 流程：闲聊调研法（scuttlebutt）、15 要点（每项 0–2 分）、一票否决关卡、五项现代补充指标，以及 3 年和 5 年回报模型。假设持有期 5–10 年（未另行指定）。</li><li><strong>对 Anthropic 的调整：</strong> Anthropic 每股收益为负，因此回报模型从当前股价出发，用「收入 × 净利率 ÷ 稀释后股数」推算第 N 年每股收益，再乘以退出市盈率得到第 N 年股价。财务数据来自 424B4 招股说明书，因为 SEC EDGAR XBRL 尚无其财务数据（上市不足 4 个季度）。</li><li><strong>Alphabet：</strong> 本报告更新了我们 2026 年 10 月 28 日的 Fisher 报告（<a href="GOOGL/googl_fisher_analysis_20261028.html">GOOGL Fisher 报告，10 月 28 日</a>）。评分不变。股价从 $324.89 跌至 $292.91，使 5 年基准回报从 +10.5% 提升至 <strong>+13.1%/年</strong>。</li><li><strong>利益披露：</strong> 本报告由 Anthropic 开发的 AI 模型 Claude 撰写。Anthropic 的评分采用与 Alphabet 相同的标准和证据要求。凡证据仅来自 Anthropic 自身、或作为上市公司尚未经验证的，评分均为 1 分或更低。阅读 Anthropic 相关部分时请考虑这一利益冲突。</li><li>本报告为研究分析，不构成个人投资建议。</li></ul>
+<h2 id="section-3">业务概况</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">Alphabet（GOOGL）</th><th scope="col">Anthropic（ANT）</th></tr></thead><tbody><tr><td>销售什么</td><td>搜索与 YouTube 广告；Google Cloud（GCP、TPU、Gemini、Workspace）；订阅与设备；其他押注（Waymo）</td><td>通过 API、Claude 应用和订阅（Claude Code、Claude Enterprise）提供 Claude 模型，按 token 计费</td></tr><tr><td>客户是谁</td><td>广告主；企业与 AI 实验室（Anthropic 是 TPU 大客户）；消费者</td><td>企业（超过 50% 的财富 500 强过去 12 个月支出 $10 万以上）、开发者、专业个人用户、政府</td></tr><tr><td>收入（过去 12 个月）</td><td>$4,711.0 亿（第三季度同比 +24.7%）— SEC EDGAR</td><td>$352.8 亿（2025 年第四季度至 2026 年第三季度）；2026 年第三季度 $169.6 亿（同比 +1,127%）— 424B4</td></tr><tr><td>年化收入 / 积压订单</td><td>云业务积压订单 $5,610 亿（第三季度电话会）</td><td>2026 年 10 月 31 日年化收入约 $810 亿（一个月内增加 $100 亿）— 424B4</td></tr><tr><td>营业利润率</td><td>过去 12 个月 33.3%（SEC EDGAR）；第三季度云业务 36.2%</td><td>过去 12 个月 −11.6%；第三季度 −3.3%；2026 年前 9 个月调整后（剔除股权激励）+12% — 424B4</td></tr><tr><td>算力成本 / 收入</td><td>不适用（过去 12 个月毛利率 60.9%，SEC EDGAR）</td><td>第一季度 71.6% → 第二季度 48.1% → <strong>第三季度 58.2%</strong>（算力与基础设施 ÷ 收入）— 424B4</td></tr><tr><td>自由现金流</td><td>过去 12 个月 $197.5 亿（利润率 4.2%）；第三季度资本开支 $513.5 亿下为 −$90.6 亿 — SEC EDGAR</td><td>2026 年前 9 个月约 $36.9 亿（经营现金流 $65.7 亿 − 固定资产 $9.3 亿 − 租赁预付款 $19.6 亿；我们的计算）— 424B4</td></tr><tr><td>资产负债表</td><td>债务 $1,261.2 亿，现金及等价物 $563.3 亿（另有证券投资）— SEC EDGAR 第三季度</td><td>IPO 后备考现金及投资 <strong>$2,323.5 亿</strong>；总负债 $1,259 亿 — 424B4</td></tr><tr><td>承诺支出</td><td>2026 年资本开支 $1,950–2,050 亿；2027 年「显著」更高（FactSet 估计约 $2,570 亿）</td><td><strong>$9,009 亿</strong> 算力与基础设施承诺；2031 年前 $4,516 亿；未来 12 个月 $707 亿 — 424B4</td></tr><tr><td>股本 / 控制权</td><td>创始人通过 B 类股控制；2026 年第三季度暂停回购</td><td>F 类股（7 位联合创始人）固定拥有 50.1% 投票权；长期利益信托（LTBT）选举董事会多数席位；N 类股无投票权（亚马逊占股本 14.6%，谷歌 13.4%）</td></tr><tr><td>净亏损（GAAP）</td><td>不适用 — 过去 12 个月净利润 $2,356.9 亿（被 SpaceX / Anthropic 估值收益抬高）</td><td>2026 年前 9 个月 −$1,040.4 亿，其中 −$943.2 亿为可转换票据 / SAFE 公允价值变动（非现金）— 424B4</td></tr></tbody></table></div><p class="source">Source: SEC EDGAR（GOOGL，2026 年第三季度）；Anthropic 424B4 招股说明书（2026 年 11 月 19 日）；Alphabet 2026 年第三季度财报及电话会；Tickeron（2026 年 12 月）2027 年资本开支估计</p>
+<p>这是一场对比：一方是现金充裕的老牌巨头，向 AI 建设出租基础设施并持有赢家的一部分股权；另一方就是赢家本身，增速超过有记录以来的任何软件公司，但尚未证明能留住利润。</p>
+<h2 id="scuttlebutt">闲聊调研（Scuttlebutt）发现</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">渠道</th><th scope="col">Alphabet（GOOGL）</th><th scope="col">信号</th><th scope="col">Anthropic（ANT）</th><th scope="col">信号</th></tr></thead><tbody><tr><td>客户</td><td>云业务积压订单 $5,610 亿；Gemini 应用 10 亿用户；搜索仍 +12%（第三季度电话会，2026 年 10 月）</td><td>✅</td><td>净收入留存率约 900%；$10 万以上客户一年内从 950 家增至 11,900 家；无单一客户占收入超过 10%（424B4）</td><td>✅</td></tr><tr><td>供应商 / 合作伙伴</td><td>Anthropic 承诺使用最多 100 万颗 TPU，并自 2027 年起再增 3.5 GW；博通共同打造 TPU（ITPro，2025–26）</td><td>✅</td><td>多芯片（Trainium、TPU、NVIDIA、AMD），但其供应商亚马逊和谷歌同时也是其最大股东和 AI 竞争对手（424B4）</td><td>⚠️</td></tr><tr><td>竞争对手</td><td>Gemini 占企业 API 支出约 9%，一年前为 21%（Menlo Ventures，2026 年 11 月，经二手来源）；搜索份额约 90%</td><td>⚠️</td><td>企业 API 支出约 55%，OpenAI 31%（Menlo，2026 年 11 月；Menlo 是 Anthropic 投资方）；Ramp：43.8% 的美国企业使用，OpenAI 40.6%（2026 年 9 月）</td><td>✅</td></tr><tr><td>员工</td><td>Glassdoor 4.4/5，CEO 支持率 83%；持续裁员影响士气（2026 年 10 月）</td><td>⚠️</td><td>两年留存率 80%，OpenAI 67%、DeepMind 78%；工程师从 OpenAI 跳槽到 Anthropic 的概率是反向的 8 倍（SignalFire，2025；数据已较旧）。IPO 带来的财富可能考验「使命重于金钱」的文化</td><td>✅</td></tr><tr><td>行业专家</td><td>Ironwood TPU 是唯一经过规模验证的 NVIDIA 商用替代品；Waymo 每周付费出行超过 50 万次</td><td>✅</td><td>前沿模型：过去 6 个月发布的模型贡献了第三季度超过 80% 的收入。体现了进步速度，也说明领先优势衰减之快（424B4）</td><td>✅</td></tr><tr><td>管理层行为</td><td>坦承折旧压力；2026 年三次上调资本开支指引，但未给出自由现金流指引</td><td>✅</td><td>招股说明书对模型失准、模型在评估时表现不同、年化收入口径等风险的披露异常坦率。尚无上市后的财报电话会</td><td>⚠️</td></tr></tbody></table></div><p class="source">Source: 见各单元格引用；参见「资料来源」</p>
+<p>闲聊调研结论 — Alphabet：强 · Anthropic：强（客户和人才渠道为行业最佳；供应商渠道存在利益交织）</p>
+<ul class="bullets"><li><strong>Anthropic 客户扩张速度超过任何上市软件公司：</strong> 净收入留存率 900%，Claude Enterprise 中使用 Claude Code 的前 5% 用户，支出约为未使用者的 20 倍（424B4）。</li><li><strong>Anthropic 收入也高度依赖新模型：</strong> 第三季度超过 80% 的收入来自发布不足六个月的模型版本。错过一个发布周期，一个季度内就会反映在收入上。美国银行提示，若研发暂停，2027 年上半年存在风险（Yahoo Finance，2026 年 12 月）。</li><li><strong>Alphabet 失去的是企业 API 份额，而不是钱包份额：</strong> Gemini 的 API 份额下降，但第三季度云业务增长 +103%，部分正来自 Anthropic 租用 TPU。</li><li><strong>两家公司互为客户、供应商、竞争对手和股东。</strong> 对其中一家的调研，在一定程度上也是对另一家的调研。</li></ul>
+<h2 id="section-4">如何阅读评分</h2>
+<ul class="bullets"><li><strong>单项评分：</strong><ul><li>2 = 明确通过，有来源支持</li><li>1 = 部分通过或尚未验证</li><li>0 = 不通过</li></ul></li><li><strong>综合得分区间（/40，15 要点 + 补充指标）：</strong><ul><li>34–40 Fisher 级复利成长股</li><li>27–33 强势候选</li><li>20–26 观察名单</li><li>低于 20，或关卡不通过：不符合 Fisher 标准</li></ul></li><li><strong>一票否决关卡：</strong><ul><li>通过：无诚信、会计、稀释或增长空间方面的红旗</li><li>警示：存在严重弱点，限制仓位（例如第 13 点 = 0 但暂时资金充足）</li><li>不通过：投资逻辑终止（第 14 或 15 点 = 0、操纵行为，或增长需要持续大量稀释）</li></ul></li></ul>
+<h2 id="fisher-15">Fisher 15 要点 — 并列对比</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Fisher 的问题</th><th scope="col" class=num>GOOGL</th><th scope="col">Alphabet 证据</th><th scope="col" class=num>ANT</th><th scope="col">Anthropic 证据</th></tr></thead><tbody><tr><td>1</td><td>是否有足够市场潜力支撑多年销售增长？</td><td class="num fill-good">2</td><td>云业务 +103%，积压订单 $5,610 亿；搜索在单季 $630 亿的基数上仍 +12%（2026 年第三季度财报）</td><td class="num fill-good">2</td><td>收入从 $4,100 万（2023 年）增至 2026 年第三季度 $169.6 亿；财富 500 强客户在 Claude 上的支出不到其总费用的 0.1%（424B4）</td></tr><tr><td>2</td><td>管理层是否决心持续开发新产品？</td><td class="num fill-good">2</td><td>Gemini、对外销售 TPU、AI Mode、Waymo（2026 年第三季度电话会）</td><td class="num fill-good">2</td><td>Claude Code、智能体、以月计的模型迭代：新模型贡献第三季度超过 80% 的收入（424B4）</td></tr><tr><td>3</td><td>研发相对规模是否高效？</td><td class="num fill-good">2</td><td>同时拥有前沿模型和规模化自研 AI 芯片；云业务从亏损转为 36.2% 利润率</td><td class="num fill-good">2</td><td>第三季度收入同比 +1,127%，算力成本 +382%；Opus 5.5 单任务成本较 Opus 5 降低约 40%（424B4）</td></tr><tr><td>4</td><td>销售组织是否高于平均水平？</td><td class="num fill-good">2</td><td>云业务签下 $5,610 亿积压订单</td><td class="num fill-good">2</td><td>净收入留存率约 900%；$10 万以上客户一年增长 12.5 倍；企业 API 支出份额约 55%（424B4；Menlo，2026 年 11 月）</td></tr><tr><td>5</td><td>利润率是否可观？</td><td class="num fill-good">2</td><td>过去 12 个月营业利润率 33.3%（SEC EDGAR）；云业务 36.2%</td><td class="num fill-bad">0</td><td>过去 12 个月 GAAP 营业利润率 −11.6%，2026 年第三季度 −3.3%。+12% 的调整后利润率剔除了前 9 个月 $33 亿的股权激励（424B4）。目前尚不可观</td></tr><tr><td>6</td><td>是否在维持或提升利润率？</td><td class="num fill-warn">1</td><td>利润率同比 +1.3 个百分点，但折旧摊销 +49%，2027 年资本开支上升（第三季度财报）</td><td class="num fill-warn">1</td><td>营业利润率从 −176%（2025 财年）改善至 −4%（2026 年前 9 个月），但第三季度因算力占收入升至 58%，从第二季度的 +8.4% 回落（424B4）</td></tr><tr><td>7</td><td>劳资关系是否出色？</td><td class="num fill-warn">1</td><td>Glassdoor 4.4/5；裁员与重组影响士气（2026 年 10 月）</td><td class="num fill-good">2</td><td>两年留存率 80%，AI 实验室中最高；人才从 OpenAI 和 DeepMind 净流入（SignalFire，2025）</td></tr><tr><td>8</td><td>高管关系是否出色？</td><td class="num fill-good">2</td><td>CEO 自 2015 年任职；无公开内斗</td><td class="num fill-good">2</td><td>七位联合创始人全部仍在公司，并通过 Founder LLC 绑定（424B4）</td></tr><tr><td>9</td><td>管理层是否有深度？</td><td class="num fill-good">2</td><td>搜索、云、DeepMind、Waymo 均有深厚的管理梯队</td><td class="num fill-warn">1</td><td>创始团队强大，但未经上市公司规模的考验；对 CEO 个人依赖较重</td></tr><tr><td>10</td><td>成本分析与会计控制是否良好？</td><td class="num fill-good">2</td><td>分部损益；投资收益单独列示并说明对每股收益的影响</td><td class="num fill-warn">1</td><td>算力成本披露清晰，但 GAAP 被前 9 个月 $943 亿公允价值费用淹没；年化收入以 28 天数据推算（424B4）；作为上市公司的首个审计周期</td></tr><tr><td>11</td><td>行业特有指标反映的竞争地位？</td><td class="num fill-good">2</td><td>搜索份额约 90%；除 NVIDIA 外唯一规模化的商用 AI 芯片</td><td class="num fill-good">2</td><td>企业 LLM API 支出（约 55%）和 AI 编程均排名第一（Menlo，2026 年 11 月）</td></tr><tr><td>12</td><td>利润着眼长期还是短期？</td><td class="num fill-good">2</td><td>2026 年资本开支 $1,950–2,050 亿，领先于已签约的积压订单</td><td class="num fill-good">2</td><td>截至 2045 年 $9,009 亿承诺；研究优先的使命（424B4）</td></tr><tr><td>13</td><td>增长是否无需稀释性股权融资？</td><td class="num fill-warn">1</td><td>2026 年 6 月股权融资 $847.5 亿，另有 $850 亿以上债务；暂停回购；在五年内股数减少 11% 之后稀释约 2%</td><td class="num fill-bad">0</td><td>靠优先股轮次和可转债融资；IPO 9.56 亿股 + 3.13 亿股私募；亚马逊票据可能新增 15.5 亿股；未确认股权激励 $262 亿（424B4）</td></tr><tr><td>14</td><td>坏消息时管理层是否同样坦诚？</td><td class="num fill-good">2</td><td>在业绩不及预期的季度提示折旧压力，并单独列示 SpaceX 损失</td><td class="num fill-warn">1</td><td>招股说明书在安全、年化收入和季节性方面异常坦诚，但尚无上市后的不及预期季度可供检验</td></tr><tr><td>15</td><td>诚信是否无可置疑？</td><td class="num fill-warn">1</td><td>无会计问题；但两项美国垄断裁决（上诉中）以及双重股权控制</td><td class="num fill-warn">1</td><td>无会计红旗；公益公司（PBC）+ LTBT 使命治理；但有 $15 亿 Bartz 版权和解（2025）、创始人固定 50.1% 投票权，且两大股东同时是供应商（424B4）</td></tr><tr class=bold><td></td><td><strong>Fisher 小计</strong></td><td class="num"><strong>26/30</strong></td><td></td><td class="num"><strong>21/30</strong></td><td></td></tr></tbody></table></div><p class="source">Source: Alphabet 2026 年第三季度财报及电话会、SEC EDGAR、Glassdoor（2026 年 10 月）— 沿用我们 2026 年 10 月 28 日的报告；Anthropic 424B4（2026 年 11 月 19 日）、Menlo Ventures（经二手来源，2026 年 11 月）、SignalFire（2025）</p>
+<ul class="bullets"><li><strong>差异所在：</strong> Anthropic 仅在劳资关系（第 7 点）上胜过 Alphabet，在利润率（5）、管理深度（9）、会计控制（10）、坦诚记录（14），尤其是稀释（13）上落后。5 分的差距几乎全部在于<strong>已被证明</strong>的东西，而非<strong>潜力</strong>：第 1–4 点双方都是 2/2。</li></ul>
+<h2 id="section-5">一票否决关卡</h2>
+<p class="call-line good"><strong>Alphabet：通过（第 13 点接近警示）</strong></p>
+<ul class="bullets"><li>第 14、15 点均高于 0，无会计或关联交易红旗；增长空间完好（第 1–2 点 = 2）。</li><li>2026 年 6 月的股权融资是 Alphabet 现代史上首次，目前稀释约 2%，而此前五年持续回购。若 2027 年需要再次融资，关卡将降为警示。</li></ul>
+<p class="call-line warn"><strong>Anthropic：警示（第 13 点 = 0，但暂时资金充足）</strong></p>
+<ul class="bullets"><li>第 13 点得 0 分：迄今每一段增长都靠股权或可转债融资，亚马逊票据最多可新增 15.5 亿股（+11.7%）（424B4）。</li><li>未判为不通过，因为 $2,323.5 亿备考现金足以覆盖未来 12 个月到期的 $707 亿承诺，也能在不新增股权的情况下覆盖花旗估计的 2027 年约 $600 亿现金消耗约三年（Yahoo Finance，2026 年 12 月）。</li><li>第 14、15 点为 1 分而非 0 分：没有操纵指控。Bartz 版权和解与创始人 50.1% 投票权属于治理折价，不是诚信失败。</li><li><strong>何种情况会判为不通过：</strong> 2027–28 年为算力再次进行股权或可转债融资，或首份 10-K 出现重述或内控缺陷。</li></ul>
+<h2 id="section-6">现代补充指标 — 并列对比</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">补充指标</th><th scope="col" class=num>GOOGL</th><th scope="col">Alphabet 证据</th><th scope="col" class=num>ANT</th><th scope="col">Anthropic 证据</th></tr></thead><tbody><tr><td>ROIC 对比资本成本</td><td class="num fill-good">2</td><td>过去 12 个月 ROIC 约 26%，资本成本约 10%（我们的估计，2026 年 10 月）；2026–27 年资本开支的回报尚待验证</td><td class="num fill-bad">0</td><td>营业利润为负（过去 12 个月 −$41.0 亿）；尚无资本回报</td></tr><tr><td>每股自由现金流增长</td><td class="num fill-warn">1</td><td>2020–25 财年每股自由现金流 +14.0%/年，但因资本开支，过去 12 个月自由现金流降至 $197.5 亿（利润率 4.2%）（SEC EDGAR）</td><td class="num fill-bad">0</td><td>2026 年前 9 个月自由现金流约 $36.9 亿，首次转正，但花旗预计 2027 年消耗约 $600 亿，且股数在增加（Yahoo Finance，2026 年 12 月）</td></tr><tr><td>优势的持久性</td><td class="num fill-warn">1</td><td>云和 TPU 优势在扩大；搜索边缘在收窄（AI 聊天、零点击、法院补救措施）</td><td class="num fill-warn">1</td><td>企业信任和编程领先是真实的，但前沿领先几个月就会衰减（超过 80% 收入来自不足 6 个月的模型）</td></tr><tr><td>资本配置</td><td class="num fill-warn">1</td><td>Anthropic 和 SpaceX 持股大获成功，但在约 $352–355 发行股票并暂停回购</td><td class="num fill-warn">1</td><td>算力效率高，但 $9,009 亿承诺约为年化收入的 11 倍，且大多为照付不议</td></tr><tr><td>周期性与集中度</td><td class="num fill-warn">1</td><td>广告约占收入 65%；监管风险；云积压订单依赖少数 AI 实验室</td><td class="num fill-warn">1</td><td>前 5 大客户占第三季度收入 21%（此前 36%）；供应商集中于亚马逊、谷歌、NVIDIA；初创客户依赖风险投资（424B4）</td></tr><tr class=bold><td><strong>补充指标小计</strong></td><td class="num"><strong>6/10</strong></td><td></td><td class="num"><strong>3/10</strong></td><td></td></tr></tbody></table></div><p class="source">Source: SEC EDGAR；Alphabet 2026 年第三季度财报；Anthropic 424B4（2026 年 11 月 19 日）；Yahoo Finance（花旗报告，2026 年 12 月）；我们的计算</p>
+<h2 id="section-7">估值现实检验</h2>
+<ul class="bullets"><li><strong>公式：</strong> 年化回报 =（第 N 年每股收益 × 退出市盈率 ÷ 当前股价）^(1/N) − 1。两家公司股息均可忽略（GOOGL 股息率 0.31%）。</li><li><strong>Alphabet 起点：</strong> $292.91（Yahoo Finance，2026 年 12 月 24 日），FY2027E 每股收益 <strong>$15.40</strong>（Yahoo 远期每股收益，即下一财年；10 月一致预期为 $15.20）= <strong>19.0 倍</strong>。</li><li><strong>Anthropic 起点：</strong> $157.05（Yahoo Finance，2026 年 12 月 24 日）。每股收益为负，因此第 N 年每股收益 = 收入 × 净利率 ÷ 稀释后股数。股数起点 147.7 亿（132.2 亿 A 类 + N 类股，加上亚马逊票据转股的 15.5 亿，424B4），并因股权激励每年增长 2%：第 3 年 156.7 亿，第 5 年 163.0 亿。</li><li><strong>Anthropic 收入锚点：</strong> 一致预期 2026E 约 $550 亿、2027E $1,340 亿、2028E $2,510 亿（TIKR，经 Yahoo Finance，2026 年 12 月；花旗、瑞银、美银、德银、奥本海默的 2028E 区间为 $2,330–2,800 亿）。</li></ul>
+<h3 id="3-fy2029">第 3 年估值（FY2029）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">公司</th><th scope="col">情景</th><th scope="col">增长驱动</th><th scope="col" class=num>第 3 年每股收益</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第 3 年股价</th><th scope="col" class=num>年化回报</th><th scope="col">依据</th></tr></thead><tbody><tr><td>GOOGL</td><td>悲观</td><td>每股收益 +3%/年</td><td class="num">$16.83</td><td class="num">15 倍</td><td class="num">$252</td><td class="num fill-bad"><strong>−4.8%</strong></td><td>$2,500 亿以上资本开支带来的折旧压垮利润率；搜索份额流失；估值降至公用事业水平</td></tr><tr><td>GOOGL</td><td>基准</td><td>每股收益 +12%/年</td><td class="num">$21.64</td><td class="num">19 倍</td><td class="num">$411</td><td class="num fill-good"><strong>+12.0%</strong></td><td>云业务兑现 $5,610 亿积压订单；搜索高个位数增长；按当前倍数退出</td></tr><tr><td>GOOGL</td><td>乐观</td><td>每股收益 +18%/年</td><td class="num">$25.30</td><td class="num">23 倍</td><td class="num">$582</td><td class="num fill-good"><strong>+25.7%</strong></td><td>云和 TPU 成为第二个搜索级利润池；资本开支强度于 2027 年见顶</td></tr><tr><td>ANT</td><td>悲观</td><td>收入 $1,400 亿，利润率 10%</td><td class="num">$0.89</td><td class="num">35 倍</td><td class="num">$31</td><td class="num fill-bad"><strong>−41.6%</strong></td><td>价格战和错过一个模型周期使收入停滞在 2027E 附近；照付不议的算力合同压低利润率</td></tr><tr><td>ANT</td><td>基准</td><td>收入 $3,500 亿，利润率 18%</td><td class="num">$4.02</td><td class="num">35 倍</td><td class="num">$141</td><td class="num fill-bad"><strong>−3.6%</strong></td><td>一致预期路径（2028 年 $2,510 亿，2029 年 +40%）；规模效应改善利润率；仍按成长股定价</td></tr><tr><td>ANT</td><td>乐观</td><td>收入 $4,800 亿，利润率 28%</td><td class="num">$8.58</td><td class="num">40 倍</td><td class="num">$343</td><td class="num fill-good"><strong>+29.7%</strong></td><td>强大 AI 的需求超出一致预期约 35%；算力效率带来软件级利润率</td></tr></tbody></table></div><p class="source">Source: 我们的模型；Yahoo Finance 股价与远期每股收益（2026 年 12 月 24 日）；一致预期收入经 Yahoo Finance / TIKR（2026 年 12 月）；股数来自 Anthropic 424B4</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">公司</th><th scope="col" class=num>退出倍数（基准每股收益不变）</th><th scope="col" class=num>第 3 年股价</th><th scope="col" class=num>年化回报</th></tr></thead><tbody><tr><td>GOOGL</td><td class="num">19.0 倍（当前）</td><td class="num">$411</td><td class="num fill-good">+12.0%</td></tr><tr><td>GOOGL</td><td class="num">14.3 倍（−25%）</td><td class="num">$309</td><td class="num fill-warn">+1.8%</td></tr><tr><td>GOOGL</td><td class="num">9.5 倍（−50%）</td><td class="num">$206</td><td class="num fill-bad">−11.1%</td></tr><tr><td>ANT</td><td class="num">35 倍（基准）</td><td class="num">$141</td><td class="num fill-bad">−3.6%</td></tr><tr><td>ANT</td><td class="num">26.3 倍（−25%）</td><td class="num">$106</td><td class="num fill-bad">−12.4%</td></tr><tr><td>ANT</td><td class="num">17.5 倍（−50%）</td><td class="num">$70</td><td class="num fill-bad">−23.5%</td></tr></tbody></table></div><p class="source">Source: 我们的模型</p>
+<ul class="bullets"><li><strong>GOOGL 反向检验：</strong> 按 19 倍实现 10%/年回报，只需每股收益增长 <strong>10.0%</strong>；按 15 倍需 19.1%。10% 低于 Alphabet 过去五年 25.6% 的营业利润复合增长率，门槛很低。</li><li><strong>ANT 反向检验：</strong> 按 35 倍实现 10%/年回报，需要 FY2029 净利润约 $940 亿，即 18% 利润率下 <strong>约 $5,200 亿收入</strong>，是 2028 年一致预期的两倍。按 15 倍则需约 $1.2 万亿收入。</li><li><strong>三年期内估值下调的伤害更大：</strong> 倍数下降 25%，Alphabet 的基准回报大部分被抹去，Anthropic 的基准情景则变为两位数年化亏损。</li></ul>
+<h3 id="5-fy2031">第 5 年估值（FY2031）</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">公司</th><th scope="col">情景</th><th scope="col">增长驱动</th><th scope="col" class=num>第 5 年每股收益</th><th scope="col" class=num>退出市盈率</th><th scope="col" class=num>第 5 年股价</th><th scope="col" class=num>年化回报</th><th scope="col">依据</th></tr></thead><tbody><tr><td>GOOGL</td><td>悲观</td><td>每股收益 +3%/年</td><td class="num">$17.85</td><td class="num">15 倍</td><td class="num">$268</td><td class="num fill-bad"><strong>−1.8%</strong></td><td>同第 3 年；补救措施削弱搜索默认地位</td></tr><tr><td>GOOGL</td><td>基准</td><td>每股收益 +12%/年</td><td class="num">$27.14</td><td class="num">20 倍</td><td class="num">$543</td><td class="num fill-good"><strong>+13.1%</strong></td><td>积压订单兑现；在折旧高峰期营业利润率维持在 30% 左右</td></tr><tr><td>GOOGL</td><td>乐观</td><td>每股收益 +18%/年</td><td class="num">$35.23</td><td class="num">24 倍</td><td class="num">$846</td><td class="num fill-good"><strong>+23.6%</strong></td><td>云/TPU 利润池加上 Waymo 商业化；资本开支占收入比例下降</td></tr><tr><td>ANT</td><td>悲观</td><td>收入 $1,600 亿，利润率 12%</td><td class="num">$1.18</td><td class="num">22 倍</td><td class="num">$26</td><td class="num fill-bad"><strong>−30.3%</strong></td><td>AI 能力进入平台期；开源和自研模型使 token 商品化；承诺支出形成束缚</td></tr><tr><td>ANT</td><td>基准</td><td>收入 $4,500 亿，利润率 25%</td><td class="num">$6.90</td><td class="num">25 倍</td><td class="num">$173</td><td class="num fill-warn"><strong>+1.9%</strong></td><td>2028 年一致预期之后每年约 21%；利润率接近成熟的超大规模云厂商</td></tr><tr><td>ANT</td><td>乐观</td><td>收入 $8,000 亿，利润率 32%</td><td class="num">$15.70</td><td class="num">30 倍</td><td class="num">$471</td><td class="num fill-good"><strong>+24.6%</strong></td><td>Claude 成为企业默认的「数字员工」；收入约为 2028 年一致预期的 3 倍</td></tr></tbody></table></div><p class="source">Source: 我们的模型；Yahoo Finance 股价与远期每股收益（2026 年 12 月 24 日）；一致预期收入经 Yahoo Finance / TIKR（2026 年 12 月）；股数来自 Anthropic 424B4</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">公司</th><th scope="col">退出倍数（基准每股收益不变）</th><th scope="col" class=num>第 5 年股价</th><th scope="col" class=num>年化回报</th></tr></thead><tbody><tr><td>GOOGL</td><td>20 倍（基准）</td><td class="num">$543</td><td class="num fill-good">+13.1%</td></tr><tr><td>GOOGL</td><td>14.3 倍（较当前 19.0 倍 −25%）</td><td class="num">$387</td><td class="num fill-warn">+5.7%</td></tr><tr><td>GOOGL</td><td>9.5 倍（−50%）</td><td class="num">$258</td><td class="num fill-bad">−2.5%</td></tr><tr><td>ANT</td><td>25 倍（基准）</td><td class="num">$173</td><td class="num fill-warn">+1.9%</td></tr><tr><td>ANT</td><td>18.8 倍（−25%）</td><td class="num">$129</td><td class="num fill-bad">−3.8%</td></tr><tr><td>ANT</td><td>12.5 倍（−50%）</td><td class="num">$86</td><td class="num fill-bad">−11.3%</td></tr></tbody></table></div><p class="source">Source: 我们的模型</p>
+<ul class="bullets"><li><strong>GOOGL 反向检验：</strong> 按 20 倍退出实现 10%/年，需每股收益增长 <strong>8.9%</strong>；按 15 倍需 15.3%。与第 3 步的证据一致（云 +103%，搜索 +12%）。</li><li><strong>ANT 反向检验：</strong> 按 25 倍退出实现 10%/年，需要 FY2031 净利润约 $1,650 亿，即 25% 利润率下 <strong>约 $6,600 亿收入</strong>。这是 2028 年一致预期的 2.6 倍、2027 年一致预期的约 5 倍，当前股价已计入大部分乐观情景。</li><li><strong>Fisher 的要点：</strong> Anthropic 是「盈利高速增长仍因起始价格过高而回报平平」的教科书案例。即使在基准情景中收入翻两番，年化回报也只有约 2%。</li></ul>
+<h3 id="section-8">同业对比</h3>
+<div class="table-wrap"><table class=sortable><thead><tr><th scope="col">公司</th><th scope="col" class=num>股价</th><th scope="col" class=num>市值</th><th scope="col">历史市盈率</th><th scope="col">远期市盈率</th><th scope="col">市销率（过去 12 个月）</th><th scope="col" class=num>收入增长（同比）</th><th scope="col" class=num>营业利润率</th></tr></thead><tbody><tr><td>Alphabet（GOOGL）</td><td class="num">$292.91</td><td class="num">$36,010 亿</td><td>15.2 倍*</td><td>19.0 倍</td><td>7.6 倍</td><td class="num">+24.7%</td><td class="num">33.3%</td></tr><tr><td>Anthropic（ANT）</td><td class="num">$157.05</td><td class="num">$20,760 亿†</td><td>无意义（亏损）</td><td>无意义</td><td>过去 12 个月 58.8 倍 · 年化收入 25.6 倍 · 2027E 15.5 倍</td><td class="num">+1,127%（第三季度）</td><td class="num">−11.6%</td></tr><tr><td>Microsoft（MSFT）</td><td class="num">$466.63</td><td class="num">$34,650 亿</td><td>24.4 倍</td><td>19.3 倍</td><td>10.0 倍</td><td class="num">+18.8%</td><td class="num">47.1%</td></tr><tr><td>Amazon（AMZN）</td><td class="num">$274.21</td><td class="num">$29,650 亿</td><td>22.2 倍</td><td>25.1 倍</td><td>3.7 倍</td><td class="num">+12.1%</td><td class="num">13.1%</td></tr><tr><td>Meta（META）</td><td class="num">$736.89</td><td class="num">$18,840 亿</td><td>25.1 倍</td><td>20.7 倍</td><td>7.8 倍</td><td class="num">+26.1%</td><td class="num">37.8%</td></tr><tr><td>NVIDIA（NVDA）</td><td class="num">$141.83</td><td class="num">$34,040 亿</td><td>15.2 倍</td><td>8.5 倍‡</td><td>9.4 倍</td><td class="num">+103.2%</td><td class="num">66.1%</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance（2026 年 12 月 24 日）。*GOOGL 历史市盈率被 SpaceX/Anthropic 估值收益美化，应使用远期。†132.2 亿 A 类 + N 类股 × 股价（424B4）；含亚马逊票据为 $2.32 万亿。‡NVDA 的 Yahoo 远期每股收益为两个财年之后。Anthropic 利润率与增长来自 424B4</p>
+<ul class="bullets"><li><strong>同业解读：</strong> Alphabet 是远期市盈率最低的超大型科技股（19.0 倍），收入增速却快于微软和亚马逊。Anthropic 按年化收入计的市销率约为 Alphabet 的 3 倍（25.6 倍 vs 7.6 倍），按过去 12 个月收入约为 8 倍，且没有盈利作为锚。</li></ul>
+<h2 id="alphabet-anthropic">交叉持股：通过 Alphabet 持有 Anthropic</h2>
+<ul class="bullets"><li><strong>持股：</strong> 谷歌持有 1,774,959,745 股 N 类股，占 Anthropic 股本 13.4%（424B4）。按 $157.05 计算约 <strong>$2,790 亿，相当于每股 GOOGL $22.67，占 Alphabet 市值 7.7%</strong>。成本为 2026 年 4 月以 $3,500 亿估值投入约 $100 亿现金，另有最多 $300 亿与里程碑挂钩（TechCrunch，2026 年 4 月 24 日）。</li><li><strong>两种赚钱方式：</strong> Alphabet 通过 TPU 和云合同（最多 100 万颗 TPU，并自 2027 年起再增 3.5 GW）从 Anthropic 的算力支出中获利，同时享有股权增值。Anthropic $9,009 亿承诺支出中的相当一部分是别人的收入，而 Alphabet 是三大主要接收方之一。</li><li><strong>对冲：</strong> 如果 Anthropic 的领先优势被 Gemini 夺走，Alphabet 获得其失去的份额；如果 Anthropic 继续胜出，Alphabet 的持股和云积压订单都会增长。直接持有 ANT 没有这种对冲。</li><li><strong>剔除持股后的估值：</strong> 扣除约 $2,790 亿持股（税前），Alphabet 其余部分市值约 $3.32 万亿，约为 FY2027E 每股收益的 17.5 倍。市场为「收费站」支付的倍数低于为「车流」支付的倍数。</li><li><strong>注意：</strong> Anthropic 的股价现在会影响 Alphabet 的 GAAP 每股收益。2026 年第四季度的重估（从 9 月 30 日的私募估值到 $157.05）将带来一笔巨额非现金收益。评估 Alphabet 应看营业利润，而非账面每股收益。</li></ul>
+<h2 id="section-9">卖出规则与加仓条件</h2>
+<ul class="bullets"><li><strong>Alphabet — Fisher 的三个卖出条件：</strong><ul><li>分析有误：云积压订单兑现停滞（云业务连续两个季度增速低于 30%），或 2027 年资本开支回报低于约 10%（云利润率跌破 25%）。</li><li>业务恶化：搜索收入连续两个季度同比下降；为资本开支再次股权融资或削减股息；上诉结果不利，被迫剥离 Chrome/Android。</li><li>更好的机会：质量相当（≥32/40）且基准回报高于约 16%/年的企业。</li></ul></li><li><strong>Alphabet — 加仓：</strong> 在云业务增速仍高于 50% 的情况下，因市场原因跌破约 $260；或资本开支强度下降使自由现金流重新转正（升为核心仓位）。<ul></ul></li><li><strong>Anthropic — 什么会改变「观望」判断（目前未持有）：</strong><ul><li>升为强势候选：上市后连续两个季度 GAAP 营业利润率为正，且算力成本低于收入的 50%（修复第 5–6 点和 ROIC 指标）；2027 年底前不再进行股权或可转债融资（修复第 13 点）。</li><li>入场价：约 $98，此时 5 年基准回报约 12%/年；若 2028 年一致预期升至 $3,000 亿以上，则约 $120。</li><li>持有者的逻辑破坏信号：年化收入在年底季节性回落之外出现环比下降；再次融资或 2027 年现金消耗超过约 $600 亿；净收入留存率低于 150%；发生重大安全事件导致已部署模型下线。</li></ul></li><li><strong>提醒：</strong> 按 Fisher 的原则，股价上涨本身不是卖出理由。对 Anthropic 而言，估值是不<strong>买入</strong>的理由，这是另一个问题。</li></ul>
+<h2 id="section-10">主要风险与跟踪事项</h2>
+<ul class="bullets"><li><strong>Alphabet：</strong> 资本开支（2026 年 $1,950–2,050 亿，2027 年估计约 $2,570 亿）尚未通过自由现金流回本；AI 助手颠覆搜索；反垄断上诉（搜索案口头辩论在 2027 年初）；SpaceX/Anthropic 估值变动造成账面每股收益波动。</li><li><strong>Anthropic：</strong> $9,009 亿照付不议承诺对比 $810 亿年化收入；依赖模型迭代周期；锁定期解除后的抛售压力（有报道称锁定期即将结束，时间未经核实）；亚马逊票据和 $262 亿未确认股权激励带来的稀释；创始人 50.1% 投票权加上 LTBT 选举的董事会，限制了公众股东的影响力。</li><li><strong>共同风险：</strong> AI 支出暂停会同时打击两者，但 Anthropic 受损于收入，Alphabet 受损于云业务和持股。Alphabet 的核心广告业务提供了缓冲。</li></ul>
+<ol class="bullets"><li>Anthropic 首份 10-K / 2026 年第四季度财报（预计 2027 年 2 月）：年末年化收入对比 $1,000–1,100 亿的估计、算力 ÷ 收入、GAAP 营业利润率。</li><li>Alphabet 2026 年第四季度（2027 年 1 月底/2 月）：2027 年资本开支指引、云业务增速与利润率、Anthropic 重估金额。</li><li>Anthropic 锁定期到期，以及亚马逊或谷歌的任何减持。</li><li>Menlo Ventures / Ramp 企业份额更新：Gemini 是否重新夺回 API 份额？</li><li>谷歌搜索反垄断上诉日程（2027 年初）。</li></ol>
+<h2 id="vs">差异化观点 — 市场共识 vs. 我们的判断</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">争论点</th><th scope="col">市场共识 / 卖方观点</th><th scope="col">我们的判断</th></tr></thead><tbody><tr><td>Anthropic 是更值得持有的 AI 股票吗？</td><td>多数首次覆盖券商给出买入评级；目标价 $148–185（瑞银、美银、花旗、德银、奥本海默）；平均 $149.08（45 位分析师，Yahoo）</td><td>它是<strong>业务势头</strong>更好的公司，而非更好的<strong>股票</strong>。按 $2.08 万亿（稀释后 $2.32 万亿），5 年基准回报仅 <strong>+1.9%/年</strong>；要实现 10%/年，2031 年需要约 $6,600 亿收入和 25% 净利率。股价已高于分析师平均目标价</td></tr><tr><td>Alphabet 是 AI 输家吗？</td><td>因资本开支，股价较 5 月高点下跌 28%；Gemini 企业 API 份额降至约 9%（Menlo，2026 年 11 月）</td><td>无论哪家实验室领先，Alphabet 都是赢家：TPU 供应商、持有 Anthropic 13.4%（约 $2,790 亿，占其市值 7.7%），并拥有 Gemini。按 19.0 倍 FY2027E，基准回报为 <strong>+13.1%/年</strong></td></tr><tr><td>资金来源有多安全？</td><td>Anthropic 的 $9,009 亿承诺有需求支撑；Alphabet 的股权融资是顺势而为</td><td>第 13 点是两家的最弱项。Anthropic 的承诺约为年化收入的 11 倍，2027 年现金消耗约 $600 亿（花旗）。Alphabet 的承诺由过去 12 个月 $1,795.5 亿经营现金流覆盖</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance（2026 年 12 月）；Anthropic 424B4；Menlo Ventures（经二手来源，2026 年 11 月）；SEC EDGAR；我们的模型</p>
+<ul class="bullets"><li><strong>我们的优势判断：</strong> 市场直接为 Anthropic 支付约 26 倍年化收入，却只给 Alphabet 19 倍市盈率，而 Alphabet 持有 Anthropic 13.4% 的股份并向其出租芯片。更好的选择是通过 GOOGL 分享 Anthropic 的增长。</li></ul>
+<h2 id="section-11">资料来源</h2>
+<ul class="bullets"><li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic, PBC — 424B4 最终招股说明书（SEC，2026 年 11 月 19 日）</a> — 财务数据、年化收入、净收入留存率、股份类别、承诺支出、谷歌/亚马逊持股</li><li><a href="GOOGL/googl_fisher_analysis_20261028.html">Alphabet Fisher 报告，2026 年 10 月 28 日（本资料库）</a> — Alphabet 评分证据与来源</li><li>Alphabet 的 SEC EDGAR 公司财务数据（经 digest.py，2026 年第三季度）；Yahoo Finance 报价与估值倍数（2026 年 12 月 24 日）</li><li><a href="https://www.cbsnews.com/news/anthropic-ipo-nasdaq-debut-claude-ai/">CBS News — Anthropic 上市首日上涨 17%（2026 年 11 月）</a></li><li><a href="https://fortune.com/2026/11/19/anthropic-ipo-first-day-trading-nasdaq-record-valuation/">Fortune — Anthropic 市值冲上 $2 万亿（2026 年 11 月 19 日）</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/anthropic-wins-bullish-initiations-ubs-171700554.html">Yahoo Finance — 瑞银、美银给出看涨首次覆盖（2026 年 12 月）</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/anthropic-near-high-lockup-ends-135546239.html">Yahoo Finance — 锁定期结束之际接近高点；花旗看涨 52%（2026 年 12 月）</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/could-anthropic-actually-climb-21-125651305.html">Yahoo Finance — Anthropic 能否再涨 21%？（TIKR 一致预期，2026 年 12 月）</a></li><li><a href="https://finance.yahoo.com/technology/article/anthropics-ipo-banks-are-bullish-despite-a-60-billion-cash-burn-forecast-155328566.html">Yahoo Finance — 尽管预计现金消耗 $600 亿，IPO 承销行仍看涨（2026）</a></li><li><a href="https://www.proactiveinvestors.com/companies/news/1103487">Proactive Investors — 德银预测 2028 年收入 $2,730 亿（2026 年 12 月）</a></li><li><a href="https://valueaddvc.com/blog/anthropic-market-share-2026-40-percent-enterprise-llm-spend-openai">ValueAdd VC — Anthropic 企业 LLM 支出份额（Menlo 数据，2026）</a>；<a href="https://ai.blocksize.hr/blog/en/enterprise-llm-market-share-business-adoption-2026">Blocksize — Ramp AI 指数份额（2026）</a></li><li><a href="https://www.signalfire.com/blog/anthropic-talent-retention">SignalFire — Anthropic 人才留存（2025）</a></li><li><a href="https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/">TechCrunch — 谷歌将向 Anthropic 投资最多 $400 亿（2026 年 4 月 24 日）</a></li><li><a href="https://tickeron.com/blogs/alphabet-googl-holds-near-291-after-3-9-monthly-gain-amid-capex-and-ai-questions-53346/">Tickeron — Alphabet 在资本开支疑虑中徘徊于 $291 附近（2026 年 12 月）</a></li><li><strong>未经核实：</strong> Anthropic 锁定期到期时间；Menlo Ventures 百分比（经二手网站读取，且 Menlo 是 Anthropic 投资方）；SignalFire 留存数据为 2025 年。</li></ul>
+<footer class="disclaimer">This analysis was generated by AI with human instructions. It is provided for informational purposes only and does not constitute investment advice. Past performance is not indicative of future results. Always conduct your own research and consult a qualified financial advisor before making any investment decisions.</footer>
+</main>
+</div>
+<script>/* Interactive layer for the HTML reports (inlined by report_renderer.py). No dependencies. */
+(function () {
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---------- theme ----------
+  function storedTheme() { try { return localStorage.getItem("report-theme"); } catch (e) { return null; } }
+  function storeTheme(t) { try { localStorage.setItem("report-theme", t); } catch (e) { /* private mode */ } }
+  var initial = storedTheme();
+  if (initial) document.documentElement.setAttribute("data-theme", initial);
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function labelToggle(btn) { btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode"; }
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    labelToggle(btn);
+    btn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      storeTheme(next);
+      labelToggle(btn);
+      redrawAll();
+    });
+  });
+
+  // ---------- collapsible side panel ----------
+  // The "toc-collapsed" class lives on <html>; a tiny script in <head> restores it before first paint.
+  (function () {
+    var toc = document.querySelector(".shell:not(.wide) > .toc");
+    if (!toc) return;   // wide layout has no side panel
+    var root = document.documentElement;
+    function stored() { try { return localStorage.getItem("toc-collapsed") === "1"; } catch (e) { return false; } }
+    function store(v) { try { localStorage.setItem("toc-collapsed", v ? "1" : "0"); } catch (e) { /* private mode */ } }
+    var hide = document.createElement("button");
+    hide.type = "button"; hide.className = "toc-toggle"; hide.textContent = "‹ Hide panel";
+    hide.title = "Hide the side panel"; hide.setAttribute("aria-expanded", "true");
+    toc.insertBefore(hide, toc.firstChild);
+    var show = document.createElement("button");
+    show.type = "button"; show.className = "toc-expand"; show.textContent = "☰";
+    show.title = "Show the side panel"; show.setAttribute("aria-label", "Show the side panel");
+    show.setAttribute("aria-expanded", "false");
+    document.body.appendChild(show);
+    function set(collapsed, persist) {
+      root.classList.toggle("toc-collapsed", collapsed);
+      hide.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      show.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (persist) store(collapsed);
+    }
+    hide.addEventListener("click", function () { set(true, true); });
+    show.addEventListener("click", function () { set(false, true); });
+    set(stored(), false);
+  })();
+
+  // ---------- number formatting (mirrors doc_utils.fmt_value) ----------
+  function fmtUSD(v, compact) {
+    if (v === null || v === undefined) return "N/A";
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (compact) {
+      if (a >= 1e9) return s + "$" + trim(a / 1e9) + "B";
+      if (a >= 1e6) return s + "$" + trim(a / 1e6) + "M";
+      if (a >= 1e3) return s + "$" + trim(a / 1e3) + "K";
+      return s + "$" + trim(a);
+    }
+    if (a >= 1e9) return s + "$" + (a / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(1) + "M";
+    if (a >= 1e3) return s + "$" + (a / 1e3).toFixed(1) + "K";
+    return s + "$" + a.toFixed(2);
+  }
+  function trim(x) { return (Math.round(x * 10) / 10).toString(); }
+  function formatter(unit, compact) {
+    if (unit === "usd") return function (v) { return fmtUSD(v, compact); };
+    if (unit === "pct") return function (v) { return v === null ? "N/A" : (compact ? trim(v) : v.toFixed(1)) + "%"; };
+    if (unit === "x") return function (v) { return v === null ? "N/A" : v.toFixed(compact ? 1 : 2) + "x"; };
+    if (unit === "price") return function (v) { return v === null ? "N/A" : "$" + v.toFixed(2); };
+    return function (v) { return v === null ? "N/A" : (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : trim(v)); };
+  }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function catLabel(c, long) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c);
+    if (!m) return c;
+    return long ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : MONTHS[+m[2] - 1] + " '" + m[1].slice(2);
+  }
+
+  // ---------- svg helpers ----------
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, str, attrs) {
+    var t = el("text", Object.assign({ x: x, y: y }, attrs || {}), parent);
+    t.textContent = str;
+    return t;
+  }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function niceTicks(lo, hi, count) {
+    if (lo === hi) { hi = lo + 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / count)));
+    var err = (count * step) / span;
+    if (err <= 0.15) step *= 10; else if (err <= 0.35) step *= 5; else if (err <= 0.75) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, out = [];
+    for (var v = t0; v <= t1 + step / 2; v += step) out.push(Math.abs(v) < step / 1e6 ? 0 : v);
+    return out;
+  }
+  // A bar with a 4px rounded data-end, square at the baseline.
+  function barPath(x, w, yBase, yTip) {
+    var r = Math.min(4, w / 2, Math.abs(yBase - yTip));
+    if (yTip <= yBase) {
+      return "M" + x + "," + yBase + "V" + (yTip + r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+        "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip + r) + "V" + yBase + "Z";
+    }
+    return "M" + x + "," + yBase + "V" + (yTip - r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+      "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip - r) + "V" + yBase + "Z";
+  }
+
+  // A series can borrow another slot's color (`slot`, 1-based) and be drawn faded (`faded`, e.g. consensus).
+  function colorOf(s, i) { return "var(--series-" + (s.slot || i + 1) + ")"; }
+
+  // Date categories: label the first point of every k-th month so labels never crowd.
+  function dateTicks(cats, width) {
+    var idx = [], lastKey = null;
+    cats.forEach(function (c, i) {
+      var m = /^(\d{4})-(\d{2})/.exec(c);
+      if (!m) return;
+      var key = m[1] + m[2];
+      if (key !== lastKey) { idx.push(i); lastKey = key; }
+    });
+    var maxLabels = Math.max(2, Math.floor(width / 72)), k = 1;
+    while (idx.length / k > maxLabels) k++;
+    return idx.filter(function (_, j) { return j % k === 0; });
+  }
+
+  // ---------- tooltip ----------
+  function tooltip(canvas) {
+    var tip = document.createElement("div");
+    tip.className = "tooltip";
+    tip.setAttribute("role", "status");
+    canvas.appendChild(tip);
+    return {
+      show: function (head, rows, x, y) {
+        tip.replaceChildren();
+        var h = document.createElement("div"); h.className = "tt-head"; h.textContent = head; tip.appendChild(h);
+        rows.forEach(function (r) {
+          var row = document.createElement("div"); row.className = "tt-row";
+          if (r.color) { var k = document.createElement("span"); k.className = "tt-key"; k.style.background = r.color; row.appendChild(k); }
+          var v = document.createElement("span"); v.className = "tt-val"; v.textContent = r.value; row.appendChild(v);
+          var n = document.createElement("span"); n.className = "tt-name"; n.textContent = r.name; row.appendChild(n);
+          if (r.note) { var o = document.createElement("span"); o.className = "tt-note"; o.textContent = "· " + r.note; row.appendChild(o); }
+          tip.appendChild(row);
+        });
+        tip.classList.add("show");
+        var cw = canvas.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = x + 14; if (left + tw > cw) left = Math.max(0, x - tw - 14);
+        tip.style.left = left + "px";
+        tip.style.top = Math.max(0, y - th / 2) + "px";
+      },
+      hide: function () { tip.classList.remove("show"); }
+    };
+  }
+
+  // ---------- data table view ----------
+  function dataTable(fig, data) {
+    var det = document.createElement("details"); det.className = "viz-data";
+    var sum = document.createElement("summary"); sum.textContent = "Show data"; det.appendChild(sum);
+    var wrap = document.createElement("div"); wrap.className = "table-wrap";
+    var tbl = document.createElement("table"), thead = tbl.createTHead(), hr = thead.insertRow(), body = tbl.createTBody();
+    var f = formatter(data.unit, false);
+    function th(t, num) { var c = document.createElement("th"); c.textContent = t; if (num) c.className = "num"; hr.appendChild(c); }
+    if (data.kind === "waterfall") {
+      th("Step"); th("Value", true);
+      data.steps.forEach(function (s) {
+        var r = body.insertRow(); r.insertCell().textContent = s.label;
+        var c = r.insertCell(); c.className = "num"; c.textContent = f(s.value);
+      });
+    } else {
+      th("Period");
+      data.series.forEach(function (s) { th(s.name, true); });
+      if (data.overlay) th(data.overlay.name, true);
+      if (data.category_notes) th("Note");
+      var step = data.categories.length > 60 ? 5 : 1;   // daily series: every 5th session keeps the table readable
+      data.categories.forEach(function (cat, i) {
+        if (step > 1 && (data.categories.length - 1 - i) % step !== 0) return;
+        var r = body.insertRow(); r.insertCell().textContent = catLabel(cat, true);
+        data.series.forEach(function (s) {
+          var c = r.insertCell(); c.className = "num";
+          c.textContent = s.values[i] === null ? "—" : f(s.values[i]) + (s.notes && s.notes[i] ? " (" + s.notes[i] + ")" : "");
+        });
+        if (data.overlay) {
+          var oc = r.insertCell(), ovv = data.overlay.points[i]; oc.className = "num";
+          oc.textContent = ovv === null ? "—" : formatter(data.overlay.unit || "price", false)(ovv);
+        }
+        if (data.category_notes) r.insertCell().textContent = data.category_notes[i] || "";
+      });
+    }
+    wrap.appendChild(tbl); det.appendChild(wrap); fig.appendChild(det);
+  }
+
+  // ---------- legend ----------
+  function legend(cap, data, state, kind, redraw) {
+    var box = document.createElement("div"); box.className = "legend";
+    var f = formatter(data.unit, false);
+    data.series.forEach(function (s, i) {
+      var b = document.createElement("button"); b.type = "button";
+      b.setAttribute("aria-pressed", "true");
+      var sw = document.createElement("span"); sw.className = "swatch" + (kind === "line" ? " line" : "");
+      sw.style.background = colorOf(s, i); if (s.faded) sw.style.opacity = "0.45"; b.appendChild(sw);
+      var name = document.createElement("span"); name.textContent = s.name; b.appendChild(name);
+      var last = null;
+      for (var k = s.values.length - 1; k >= 0; k--) if (s.values[k] !== null) { last = s.values[k]; break; }
+      if (data.legend_latest !== false) { var lv = document.createElement("span"); lv.className = "latest"; lv.textContent = f(last); b.appendChild(lv); }
+      b.title = "Click to hide or show " + s.name;
+      b.addEventListener("click", function () {
+        var visibleCount = state.visible.filter(Boolean).length;
+        if (state.visible[i] && visibleCount === 1) return;   // keep at least one series
+        state.visible[i] = !state.visible[i];
+        b.setAttribute("aria-pressed", String(state.visible[i]));
+        redraw();
+      });
+      box.appendChild(b);
+    });
+    if (data.overlay) {
+      var ov = data.overlay, ob = document.createElement("button"); ob.type = "button"; ob.setAttribute("aria-pressed", "true");
+      var osw = document.createElement("span"); osw.className = "swatch line";
+      osw.style.background = "var(--series-" + (ov.slot || 7) + ")"; ob.appendChild(osw);
+      var on = document.createElement("span"); on.textContent = ov.name + " (right axis)"; ob.appendChild(on);
+      var olast = ov.daily ? ov.daily.y[ov.daily.y.length - 1] : null;
+      if (olast === null) for (var q = ov.points.length - 1; q >= 0; q--) if (ov.points[q] !== null) { olast = ov.points[q]; break; }
+      var olv = document.createElement("span"); olv.className = "latest"; olv.textContent = formatter(ov.unit || "price", false)(olast); ob.appendChild(olv);
+      ob.title = "Latest value; click to hide or show " + ov.name;
+      ob.addEventListener("click", function () {
+        state.overlay = !state.overlay;
+        ob.setAttribute("aria-pressed", String(state.overlay));
+        redraw();
+      });
+      box.appendChild(ob);
+    }
+    cap.appendChild(box);
+  }
+
+  // ---------- bar & line charts ----------
+  var CHAR_W = 6.3;   // approx. width of one point-label character (10.5px semibold)
+  function pointLabel(parent, x, y, str, attrs) {
+    return text(parent, x, y, str, Object.assign({ "text-anchor": "middle", class: "point-label" }, attrs || {}));
+  }
+  function drawSeriesChart(canvas, data, state, tip) {
+    var kind = data.kind;
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(420, Math.max(260, W * 0.44)));
+    var shown = data.series.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) { return state.visible[o.i]; });
+    var n = data.categories.length;
+    var ov = kind === "bar" && data.overlay && state.overlay ? data.overlay : null;
+    var fLabel = formatter(data.unit, true), fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    // line labels: every point when there is room; otherwise a thinned set (one series) or end labels (several)
+    var lineMode = null;
+    var m = { top: 16, right: 16, bottom: 34, left: 62 };
+    if (ov) m.right = 64;
+    if (data.category_dates) m.bottom += 14;   // second axis line: period-end date
+    if (kind === "line") {
+      lineMode = (W - m.left - m.right) / n >= 44 ? "all" : shown.length === 1 ? "thin" : "end";
+      if (lineMode === "end") {
+        var longest = 0;
+        shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) longest = Math.max(longest, fLabel(v).length); }); });
+        m.right = Math.max(m.right, longest * CHAR_W + 14);
+      }
+    }
+    var ih = H - m.top - m.bottom, iw = W - m.left - m.right, band = iw / n;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var vals = [];
+    shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) vals.push(v); }); });
+    var lo = Math.min.apply(null, vals.concat(kind === "bar" ? [0] : [])), hi = Math.max.apply(null, vals.concat(kind === "bar" ? [0] : []));
+    (data.refs || []).forEach(function (r) { lo = Math.min(lo, r.value); hi = Math.max(hi, r.value); });
+    if (kind === "line") { var pad = (hi - lo) * 0.06 || 1, floor0 = lo >= 0; lo -= pad; hi += pad; if (floor0 && lo < 0) lo = 0; }
+    var fixed = data.y_min != null && data.y_max != null;
+    if (data.y_min != null) lo = data.y_min;
+    if (data.y_max != null) hi = data.y_max;
+    var ticks = niceTicks(lo, hi, 5);
+    if (fixed) ticks = ticks.filter(function (t) { return t >= lo && t <= hi; });
+    else if (kind === "bar") { lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]); }
+    else { lo = ticks[0]; hi = ticks[ticks.length - 1]; }
+
+    // bar geometry, then the label room it needs (labels turn vertical when wider than a bar)
+    var k = shown.length, gap = 2, bw = 0, groupW = 0, rotate = false, padTop = 0, padBottom = 0;
+    if (kind === "bar") {
+      bw = Math.max(3, Math.min(24, (band * 0.72 - gap * (k - 1)) / k));
+      groupW = bw * k + gap * (k - 1);
+      var maxChars = 0, anyNeg = false, anyPos = false;
+      shown.forEach(function (o) { o.s.values.forEach(function (v) {
+        if (v === null) return;
+        maxChars = Math.max(maxChars, fLabel(v).length);
+        if (v < 0) anyNeg = true; else anyPos = true;
+      }); });
+      rotate = maxChars * CHAR_W > (k === 1 ? band * 0.9 : bw + gap + 2);   // room = distance to the neighbouring bar
+      var room = rotate ? maxChars * CHAR_W + 8 : 16;
+      padTop = anyPos ? room : 0; padBottom = anyNeg ? room : 0;
+    } else if (lineMode === "all") { padTop = 14; padBottom = 14; }
+    var ovBand = 0;
+    var yTop = m.top + ovBand + padTop, yBot = m.top + ih - padBottom;
+    function y(v) { return yBot - ((v - lo) / (hi - lo)) * (yBot - yTop); }
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      if (t < lo - 1e-9 || t > hi + 1e-9) return;
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 && kind === "bar" ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var labelIdx, isDates = n > 40 && /^\d{4}-\d{2}-\d{2}$/.test(data.categories[0]);
+    if (isDates) labelIdx = dateTicks(data.categories, iw);
+    else {
+      var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));
+      labelIdx = data.categories.map(function (_, i) { return i; }).filter(function (i) { return i % every === 0; });
+    }
+    labelIdx.forEach(function (i) {
+      text(g, m.left + band * (i + 0.5), m.top + ih + 18, catLabel(data.categories[i]), { "text-anchor": "middle" });
+      if (data.category_dates && data.category_dates[i]) text(g, m.left + band * (i + 0.5), m.top + ih + 33, "(" + data.category_dates[i] + ")", { "text-anchor": "middle" });
+    });
+    (data.refs || []).forEach(function (r) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(r.value), y2: y(r.value), class: "refline" }, g);
+      if (r.label) text(g, W - m.right - 4, y(r.value) - 5, r.label, { "text-anchor": "end", class: "ref-label" });
+    });
+    var marks = el("g", {}, svg), labels = el("g", {}, svg);
+    if (kind === "bar") {
+      shown.forEach(function (o, j) {
+        o.s.values.forEach(function (v, i) {
+          if (v === null) return;
+          var x = m.left + band * i + (band - groupW) / 2 + j * (bw + gap), cx = x + bw / 2, tipY = y(v);
+          el("path", { d: barPath(x, bw, y(0), tipY), fill: colorOf(o.s, o.i), "fill-opacity": o.s.faded ? 0.45 : 1 }, marks);
+          var neg = v < 0, ly = neg ? tipY + 4 : tipY - 4;
+          if (rotate) pointLabel(labels, cx, ly, fLabel(v), { "text-anchor": neg ? "end" : "start",
+            transform: "rotate(-90 " + cx + " " + ly + ")", dy: "0.35em" });
+          else pointLabel(labels, cx, neg ? tipY + 13 : tipY - 5, fLabel(v));
+        });
+      });
+    } else {
+      var ends = [];
+      shown.forEach(function (o) {
+        var d = "", pen = false, color = colorOf(o.s, o.i), last = -1;
+        o.s.values.forEach(function (v, i) {
+          if (v === null) { pen = false; return; }
+          d += (pen ? "L" : "M") + (m.left + band * (i + 0.5)) + "," + y(v); pen = true; last = i;
+        });
+        el("path", { d: d, fill: "none", stroke: color, "stroke-width": o.s.width || 2,
+          "stroke-opacity": o.s.faded ? 0.6 : 1, "stroke-dasharray": o.s.dashed ? "6 4" : "none",
+          "stroke-linejoin": "round", "stroke-linecap": "round" }, marks);
+        if (last < 0) return;
+        var pts;
+        if (lineMode === "all") pts = o.s.values.map(function (_, i) { return i; });
+        else if (lineMode === "thin") {
+          var minGap = Math.ceil(56 / band);
+          pts = (isDates ? labelIdx.slice() : o.s.values.map(function (_, i) { return i; }).filter(function (i) { return (last - i) % minGap === 0; }))
+            .filter(function (i) { return last - i >= minGap; });
+          pts.push(last);
+        } else pts = [last];
+        pts.forEach(function (i) {
+          var v = o.s.values[i];
+          if (v === null) return;
+          var px = m.left + band * (i + 0.5), py = y(v);
+          el("circle", { cx: px, cy: py, r: i === last ? 4 : 3, fill: color, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          if (lineMode === "end") { ends.push({ y: py, v: v, color: color }); return; }
+          // with several series, the highest value at a point labels above and the rest below
+          var below = false;
+          if (shown.length > 1) shown.forEach(function (p) { var w = p.s.values[i]; if (p !== o && w !== null && w > v) below = true; });
+          var ty = below ? py + 15 : Math.max(m.top + 8, py - 8);
+          pointLabel(labels, Math.min(W - m.right - 14, Math.max(m.left + 14, px)), ty, fLabel(v), { style: "fill:" + color });
+        });
+      });
+      // end labels in the right margin, nudged apart so they never collide
+      ends.sort(function (a, b) { return a.y - b.y; });
+      for (var e = 1; e < ends.length; e++) if (ends[e].y - ends[e - 1].y < 13) ends[e].y = ends[e - 1].y + 13;
+      ends.forEach(function (o) {
+        pointLabel(labels, W - m.right + 8, o.y + 4, fLabel(o.v), { "text-anchor": "start", style: "fill:" + o.color });
+      });
+    }
+    // overlay: its own right-hand axis in the band above the bars (the income trend's share price)
+    var y2 = null, fOv = null, color2 = null;
+    if (ov) {
+      fOv = formatter(ov.unit || "price", false);
+      color2 = "var(--series-" + (ov.slot || 7) + ")";
+      var pv = ov.points.filter(function (v) { return v !== null; }).concat(ov.daily ? ov.daily.y : []);
+      if (pv.length) {
+        var t2 = niceTicks(Math.min.apply(null, pv), Math.max.apply(null, pv), 3), lo2 = t2[0], hi2 = t2[t2.length - 1];
+        var top2 = yTop, bot2 = yBot;
+        y2 = function (v) { return bot2 - ((v - lo2) / (hi2 - lo2 || 1)) * (bot2 - top2); };
+        var fT2 = formatter(ov.unit || "price", true);
+        t2.forEach(function (t) {
+          text(g, W - m.right + 8, y2(t) + 4, (ov.unit || "price") === "price" ? "$" + trim(t) : fT2(t),
+            { "text-anchor": "start", class: "axis2", style: "fill:" + color2 });
+        });
+        el("line", { x1: W - m.right + 2, x2: W - m.right + 2, y1: y2(hi2), y2: y2(lo2), stroke: color2, "stroke-width": 1, "stroke-opacity": 0.5 }, g);
+        var ox = function (c) { return m.left + band * (c + 0.5); };
+        if (ov.daily && ov.daily.x.length) {
+          var d2 = "";
+          ov.daily.x.forEach(function (c, j) { d2 += (j ? "L" : "M") + ox(c).toFixed(1) + "," + y2(ov.daily.y[j]).toFixed(1); });
+          el("path", { d: d2, fill: "none", stroke: color2, "stroke-width": 1.4, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, marks);
+          var lx = ox(ov.daily.x[ov.daily.x.length - 1]), lyv = ov.daily.y[ov.daily.y.length - 1];
+          el("circle", { cx: lx, cy: y2(lyv), r: 4.5, fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          var lt = ov.daily.last_label || fOv(lyv);
+          // keep the tag clear of the price line: try above, higher, below, then left of the end point
+          var tw = lt.length * CHAR_W, tx = Math.min(W - m.right - tw / 2, lx), ty = y2(lyv) - 9;
+          var cands = [[0, -9], [0, -30], [0, 24], [-tw * 0.8, -9], [-tw * 0.8, 24], [-tw * 1.6, -30]], bestC = null;
+          for (var ci = 0; ci < cands.length; ci++) {
+            var cxx = tx + cands[ci][0], cyy = y2(lyv) + cands[ci][1], hits = 0;
+            ov.daily.x.forEach(function (c, j) {
+              var px_ = ox(c), py_ = y2(ov.daily.y[j]);
+              if (Math.abs(px_ - cxx) < tw / 2 + 4 && py_ > cyy - 14 && py_ < cyy + 6) hits++;
+            });
+            if (!bestC || hits < bestC.hits) bestC = { hits: hits, dx: cands[ci][0], dy: cands[ci][1] };
+            if (!hits) break;
+          }
+          pointLabel(labels, Math.max(m.left + tw / 2, tx + bestC.dx), y2(lyv) + bestC.dy, lt, { style: "fill:" + color2, class: "point-label price-tag" });
+        }
+        ov.points.forEach(function (v, i) {
+          if (v === null) return;
+          var cx = ox(i), cy = y2(v), s = 5;
+          el("path", { d: "M" + cx + "," + (cy - s) + "L" + (cx + s) + "," + cy + "L" + cx + "," + (cy + s) + "L" + (cx - s) + "," + cy + "Z",
+            fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+        });
+      }
+    }
+    // hover layer
+    var hover = el("g", {}, svg), hl = null, cross = null, active = -1;
+    if (kind === "bar") hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    else cross = el("line", { class: "crosshair", y1: m.top, y2: m.top + ih, visibility: "hidden" }, hover);
+    if (hl) marks.parentNode.insertBefore(hover, marks);
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i;
+      var cx = m.left + band * (i + 0.5);
+      if (hl) { hl.setAttribute("x", m.left + band * i); hl.classList.add("active"); }
+      if (cross) { cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible"); }
+      var rows = shown.map(function (o) {
+        return { color: colorOf(o.s, o.i), value: fVal(o.s.values[i]), name: o.s.name,
+          note: o.s.notes ? o.s.notes[i] : null };
+      });
+      if (y2 && ov.points[i] !== null) rows.push({ color: color2, value: fOv(ov.points[i]), name: ov.name + " (period-end close)" });
+      var scale = canvas.clientWidth / W;
+      rows = rows.filter(function (r) { return r.value !== "N/A"; });
+      var head = catLabel(data.categories[i], true) + (data.category_notes && data.category_notes[i] ? " · " + data.category_notes[i] : "");
+      tip.show(head, rows, cx * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; if (hl) hl.classList.remove("active"); if (cross) cross.setAttribute("visibility", "hidden"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width);
+      var i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- waterfall ----------
+  function drawWaterfall(canvas, data, state, tip) {
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.36)));
+    var m = { top: 26, right: 16, bottom: 34, left: 62 };
+    var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var run = 0, bars = data.steps.map(function (s) {
+      var from = s.total ? 0 : run, to = s.total ? s.value : run + s.value;
+      run = to;
+      return { s: s, from: from, to: to };
+    });
+    var pts = [0];
+    bars.forEach(function (b) { pts.push(b.from, b.to); });
+    var ticks = niceTicks(Math.min.apply(null, pts), Math.max.apply(null, pts), 5);
+    var lo = ticks[0], hi = ticks[ticks.length - 1];
+    function y(v) { return m.top + ih - ((v - lo) / (hi - lo)) * ih; }
+    var fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var n = bars.length, band = iw / n, bw = Math.min(64, band * 0.5);
+    var hover = el("g", {}, svg), hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    var marks = el("g", {}, svg);
+    bars.forEach(function (b, i) {
+      var x = m.left + band * i + (band - bw) / 2;
+      var up = b.to >= b.from, color = b.s.total ? (b.to >= 0 ? "var(--pos)" : "var(--neg)") : (up ? "var(--pos)" : "var(--neg)");
+      var top = Math.min(y(b.from), y(b.to)), h = Math.max(1, Math.abs(y(b.from) - y(b.to)));
+      if (b.s.total) el("path", { d: barPath(x, bw, y(0), y(b.to)), fill: color }, marks);
+      else el("rect", { x: x, y: top, width: bw, height: h, rx: 3, fill: color, "fill-opacity": 0.75 }, marks);
+      if (i < n - 1) {
+        var nx = m.left + band * (i + 1) + (band - bw) / 2;
+        el("line", { x1: x + bw, x2: nx, y1: y(b.to), y2: y(b.to), class: "connector" }, marks);
+      }
+      var ly = (b.to >= b.from ? Math.min(y(b.to), y(b.from)) - 8 : Math.max(y(b.to), y(b.from)) + 16);
+      text(marks, x + bw / 2, b.s.total ? (b.to >= 0 ? y(b.to) - 8 : y(b.to) + 16) : ly,
+        (b.s.total || b.s.value < 0 ? "" : "+") + fVal(b.s.total ? b.to : b.s.value), { "text-anchor": "middle", class: "value-label" });
+      text(g, m.left + band * (i + 0.5), H - m.bottom + 18, b.s.label, { "text-anchor": "middle" });
+    });
+    var active = -1;
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i; hl.setAttribute("x", m.left + band * i); hl.classList.add("active");
+      var b = bars[i], scale = canvas.clientWidth / W;
+      var rows = [{ value: fVal(b.s.total ? b.to : b.s.value), name: b.s.total ? "total" : "change" }];
+      if (!b.s.total) rows.push({ value: fVal(b.to), name: "running total" });
+      tip.show(b.s.label, rows, (m.left + band * (i + 0.5)) * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; hl.classList.remove("active"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width), i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- chart bootstrap ----------
+  var charts = [];
+  function redrawAll() { charts.forEach(function (c) { c.draw(); }); }
+  document.querySelectorAll("figure.viz[data-chart]").forEach(function (fig) {
+    var data;
+    try { data = JSON.parse(fig.querySelector("script.chart-data").textContent); } catch (e) { return; }
+    var cap = fig.querySelector("figcaption");
+    var canvas = document.createElement("div"); canvas.className = "viz-canvas";
+    fig.insertBefore(canvas, cap.nextSibling);
+    var state = { visible: (data.series || []).map(function () { return true; }), overlay: true };
+    var tip = tooltip(canvas), svg = null;
+    function draw() {
+      var next = data.kind === "waterfall" ? drawWaterfall(canvas, data, state, tip) : drawSeriesChart(canvas, data, state, tip);
+      if (svg) canvas.replaceChild(next, svg); else canvas.insertBefore(next, canvas.firstChild);
+      svg = next;
+    }
+    if (data.series && (data.series.length > 1 || data.overlay)) legend(cap, data, state, data.kind, draw);
+    dataTable(fig, data);
+    var src = fig.querySelector(".source");
+    if (src) fig.appendChild(src);
+    charts.push({ draw: draw });
+    draw();
+    if (window.ResizeObserver) {
+      var lastW = canvas.clientWidth;
+      new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - lastW) > 4) { lastW = canvas.clientWidth; draw(); } }).observe(canvas);
+    }
+  });
+
+  // ---------- sortable tables ----------
+  function parseCell(t) {
+    var s = t.replace(/[−–]/g, "-").replace(/,/g, "");
+    var mm = /(-)?\s*\$?\s*(\d*\.?\d+)\s*([BMK%x×])?/.exec(s);
+    if (!mm) return null;
+    var v = parseFloat(mm[2]);
+    if (mm[1] || /^\s*\(.*\)\s*$/.test(s)) v = -v;
+    var mult = { B: 1e9, M: 1e6, K: 1e3 }[mm[3]];
+    return mult ? v * mult : v;
+  }
+  document.querySelectorAll("table.sortable").forEach(function (tbl) {
+    var heads = tbl.tHead ? tbl.tHead.rows[0].cells : [];
+    Array.prototype.forEach.call(heads, function (th, col) {
+      th.classList.add("sortable");
+      th.tabIndex = 0;
+      function sort() {
+        var dir = th.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+        Array.prototype.forEach.call(heads, function (h) { h.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", dir);
+        var body = tbl.tBodies[0], rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = a.cells[col] ? a.cells[col].textContent : "", y2 = b.cells[col] ? b.cells[col].textContent : "";
+          var nx = parseCell(x), ny = parseCell(y2), r;
+          if (nx !== null && ny !== null) r = nx - ny;
+          else if (nx !== null) r = -1; else if (ny !== null) r = 1;
+          else r = x.localeCompare(y2);
+          return dir === "ascending" ? r : -r;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      }
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+    });
+  });
+
+  // ---------- table of contents scroll-spy ----------
+  var links = document.querySelectorAll(".toc a[href^='#']");
+  if (links.length && window.IntersectionObserver) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var a = byId[en.target.id]; if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Object.keys(byId).forEach(function (id) { var h = document.getElementById(id); if (h) obs.observe(h); });
+  }
+
+  // ---------- library search ----------
+  var search = document.getElementById("library-search");
+  if (search) {
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(function (c) {
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.style.display = hit ? "" : "none";
+        var det = c.querySelector("details");
+        if (det && q && hit) det.open = true;
+      });
+      document.querySelectorAll(".stage").forEach(function (st) {
+        var any = st.querySelector(".card:not([style*='none'])");
+        st.style.display = !q || any || !st.querySelector(".card") ? "" : "none";
+      });
+    });
+  }
+
+  // ---------- floating back button: click = previous page (or the library), drag = move ----------
+  var fab = document.querySelector(".back-fab");
+  if (fab) {
+    try {
+      var pos = JSON.parse(localStorage.getItem("back-fab-pos") || "null");
+      if (pos) { fab.style.left = pos.x + "px"; fab.style.top = pos.y + "px"; fab.style.bottom = "auto"; }
+    } catch (e) {}
+    var drag = null;
+    fab.addEventListener("pointerdown", function (e) {
+      var r = fab.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 4) drag.moved = true;
+      if (!drag.moved) return;
+      var x = Math.min(Math.max(0, e.clientX - drag.dx), window.innerWidth - fab.offsetWidth);
+      var y = Math.min(Math.max(0, e.clientY - drag.dy), window.innerHeight - fab.offsetHeight);
+      fab.style.left = x + "px"; fab.style.top = y + "px"; fab.style.bottom = "auto";
+    });
+    fab.addEventListener("pointerup", function () {
+      if (drag && drag.moved) {
+        try { localStorage.setItem("back-fab-pos", JSON.stringify({ x: parseFloat(fab.style.left), y: parseFloat(fab.style.top) })); } catch (e) {}
+      }
+    });
+    fab.addEventListener("click", function (e) {
+      if (drag && drag.moved) { e.preventDefault(); drag = null; return; }
+      if (window.history.length > 1 && document.referrer) { e.preventDefault(); window.history.back(); }
+    });
+  }
+
+  // ---------- library cards: open the target card from a nav link / hash; open matches while filtering ----------
+  function openCardFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    var d = t && t.querySelector && t.querySelector("details");
+    if (d) d.open = true;
+  }
+  window.addEventListener("hashchange", openCardFromHash);
+  openCardFromHash();
+})();
+</script>
+</body>
+</html>

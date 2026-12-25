@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-meta" content="{&quot;ticker&quot;: &quot;MA&quot;, &quot;skill&quot;: &quot;technical&quot;, &quot;title&quot;: &quot;MA — Technical Analysis&quot;, &quot;signal&quot;: &quot;PASS&quot;, &quot;conviction&quot;: 4, &quot;as_of&quot;: &quot;December 23, 2026&quot;, &quot;rendered&quot;: &quot;2026-12-23&quot;, &quot;rendered_at&quot;: &quot;2026-12-23T11:04:38&quot;, &quot;company&quot;: &quot;Mastercard Incorporated&quot;}">
+<title>MA — Technical Analysis</title>
+<style>/* font-scale 1.15 */
+/* House style for the interactive HTML reports (inlined by report_renderer.py). */
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --surface-2: #f3f2ee;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #1f3864;          /* house dark blue (Word table headers) */
+  --accent-ink: #ffffff;
+  --head-bg: #1f3864;
+  --link: #256abf;
+  --wash: rgba(42, 120, 214, 0.08);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #4a3aa7;
+  --series-8: #e34948;
+  --pos: #2a78d6;             /* diverging poles: inflow / outflow */
+  --neg: #e34948;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+  --fill-good: #e3f4e3;
+  --fill-warn: #fff3d6;
+  --fill-bad: #fbe3e3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+    --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+    --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+    --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --surface-2: #232321;
+  --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781; --grid: #2c2c2a; --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10); --accent: #86b6ef; --accent-ink: #0b0b0b; --head-bg: #22324f;
+  --link: #86b6ef; --wash: rgba(57, 135, 229, 0.12);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --pos: #3987e5; --neg: #e66767; --good-ink: #0ca30c;
+  --fill-good: #16301a; --fill-warn: #3a2f12; --fill-bad: #3a1a1a;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); }
+strong { font-weight: 650; }
+
+/* ---------- layout ---------- */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; max-width: 1320px; margin: 0 auto; padding: 28px 24px 64px; }
+.toc { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; font-size: 15px; }
+.toc .toc-home { display: block; color: var(--muted); text-decoration: none; margin-bottom: 14px; font-size: 14px; letter-spacing: .02em; }
+.toc .toc-home:hover { color: var(--ink); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--grid); }
+.toc li a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
+.toc li a:hover { color: var(--ink); }
+.toc li a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+main { min-width: 0; }
+/* wide layout (quick_stock_metrics): full-width page, no sidebar, tables fit the frame with no scrolling */
+.shell.wide { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 0; padding: 20px 16px 48px; }
+.shell.wide .toc { display: none; }
+.shell.wide .table-wrap { overflow-x: visible; }
+.shell.wide table { font-size: clamp(12.5px, 0.9vw, 16px); }
+.shell.wide thead th { white-space: nowrap; padding: 8px 5px; }
+.shell.wide thead th.sortable::after { margin-left: 3px; }
+.shell.wide td { padding: 6px 5px; }
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 48px; gap: 0; }
+  .toc { display: none; }
+}
+
+/* ---------- collapsible side panel (buttons are added by report.js; the class is set on <html>) ---------- */
+.toc-toggle { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 0 12px auto; padding: 3px 10px; font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--grid); border-radius: 999px; cursor: pointer; }
+.toc-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.toc-expand { display: none; position: fixed; top: 12px; left: 12px; z-index: 40; width: 34px; height: 34px; align-items: center; justify-content: center; padding: 0; font-size: 19.5px; line-height: 1; color: var(--ink-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); cursor: pointer; }
+.toc-expand:hover { color: var(--ink); border-color: var(--muted); }
+@media (min-width: 961px) {
+  .toc-collapsed .shell:not(.wide) { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 64px; }
+  .toc-collapsed .shell:not(.wide) > .toc { display: none; }
+  .toc-collapsed .toc-expand { display: inline-flex; }
+}
+@media (max-width: 960px) { .toc-toggle, .toc-expand { display: none; } }
+
+/* ---------- header ---------- */
+.report-head { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; box-shadow: var(--shadow); margin-bottom: 28px; }
+.report-head .eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.report-head h1 { margin: 6px 0 4px; font-size: 34.5px; line-height: 1.2; letter-spacing: -0.01em; }
+.report-head .subtitle { margin: 0; color: var(--ink-2); }
+.theme-toggle { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink); background: var(--surface-2); }
+.call-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; flex: 1 1 140px; max-width: 280px; }
+.stat .label { color: var(--muted); font-size: 14px; }
+.stat .value { font-size: 23px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.stat .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.meter { height: 6px; border-radius: 3px; background: var(--grid); margin-top: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+/* ---------- sections ---------- */
+h2 { font-size: 24px; margin: 40px 0 12px; padding-top: 4px; letter-spacing: -0.005em; }
+h3 { font-size: 19.5px; margin: 28px 0 10px; }
+h4 { font-size: 17px; margin: 22px 0 8px; }
+main > h2:first-of-type { margin-top: 8px; }
+p { margin: 10px 0; }
+ul.bullets, ol.bullets { margin: 10px 0; padding-left: 22px; }
+.bullets li { margin: 6px 0; }
+.bullets li::marker { color: var(--muted); }
+.source { color: var(--muted); font-size: 14.5px; font-style: italic; margin: 6px 0 16px; }
+hr.page-break { border: 0; border-top: 1px dashed var(--grid); margin: 32px 0; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin: 12px 0 4px; }
+table { --cell-line: color-mix(in srgb, var(--ink) 55%, transparent); border-collapse: collapse; width: 100%; font-size: 16px; }
+thead th { position: sticky; top: 0; background: var(--head-bg); color: #ffffff; font-weight: 600; text-align: left; padding: 9px 10px; }
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th.sortable::after { content: "↕"; opacity: .45; margin-left: 6px; font-size: 12.5px; }
+thead th[aria-sort="ascending"]::after { content: "↑"; opacity: 1; }
+thead th[aria-sort="descending"]::after { content: "↓"; opacity: 1; }
+thead th:first-child { border-top-left-radius: 11px; }
+thead th:last-child { border-top-right-radius: 11px; }
+tbody td { padding: 8px 10px; vertical-align: top; }
+/* visible solid grid on every cell (theme-aware) */
+table { border: 1px solid var(--cell-line); }
+th, td { overflow-wrap: break-word; }
+th, td { border: 1px solid var(--cell-line); }
+tbody tr:hover td { background: var(--wash); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
+tr.bold td { font-weight: 650; }
+td.fill-good { background: var(--fill-good); }
+td.fill-warn { background: var(--fill-warn); }
+td.fill-bad { background: var(--fill-bad); }
+td.fill-muted { background: var(--surface-2); }
+
+/* ---------- callouts ---------- */
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--muted); border-radius: 12px; padding: 16px 20px; box-shadow: var(--shadow); margin: 12px 0; }
+.callout.bullish { border-left-color: var(--good); }
+.callout.bearish { border-left-color: var(--critical); }
+.callout .signal { display: flex; align-items: center; gap: 10px; font-size: 20.5px; font-weight: 650; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 650; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.badge.bullish .dot { background: var(--good); }
+.badge.bearish .dot { background: var(--critical); }
+.callout.verdict .call-strip { margin-top: 12px; }
+/* verdict tiles hold sentences, not just numbers: smaller, normal flow (flex split "$225.00" from its text) */
+.callout.verdict .stat { flex: 1 1 170px; max-width: none; }
+.callout.verdict .stat .value { display: block; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.report-head .stat .value { font-size: 20.5px; }
+.callout.verdict .signal { font-size: 25.5px; }
+.callout .scale { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+.call-line { font-size: 19.5px; padding-left: 12px; border-left: 4px solid var(--muted); }
+.call-line.good { border-left-color: var(--good); } .call-line.good strong { color: var(--good-ink); }
+.call-line.bad { border-left-color: var(--critical); } .call-line.bad strong { color: var(--critical); }
+.call-line.warn { border-left-color: var(--warning); }
+.call-line.serious { border-left-color: #ec835a; }
+.edge { background: var(--surface-2); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+
+/* ---------- charts ---------- */
+figure.viz { margin: 16px 0 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 10px; box-shadow: var(--shadow); position: relative; }
+figure.viz figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+figure.viz .viz-title { font-weight: 650; font-size: 17px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend button { font: inherit; font-size: 14.5px; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.legend button[aria-pressed="false"] { opacity: .45; }
+.legend button:hover { background: var(--surface-2); }
+.legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+.legend .swatch.line { height: 2px; width: 14px; border-radius: 1px; }
+.legend .latest { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.viz-canvas { position: relative; width: 100%; }
+.viz-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz-canvas svg:focus { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.viz text { fill: var(--muted); font-size: 13px; font-family: inherit; }
+.viz text.value-label { fill: var(--ink); font-weight: 600; font-size: 14px; }
+.viz text.point-label { fill: var(--ink-2); font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.viz text.axis2 { font-variant-numeric: tabular-nums; }
+.viz .gridline { stroke: var(--grid); stroke-width: 1; }
+.viz .baseline { stroke: var(--axis); stroke-width: 1; }
+.viz .connector { stroke: var(--axis); stroke-width: 1; }
+.viz .band-hit { fill: transparent; }
+.viz .band-hit.active { fill: var(--wash); }
+.viz .refline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.viz text.ref-label { fill: var(--muted); font-size: 12.5px; }
+.viz .crosshair { stroke: var(--axis); stroke-width: 1; }
+.tooltip { position: absolute; pointer-events: none; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, .14); padding: 8px 10px; font-size: 14.5px; min-width: 150px; opacity: 0; transition: opacity .08s; }
+.tooltip.show { opacity: 1; }
+.tooltip .tt-head { color: var(--muted); margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tooltip .tt-key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tooltip .tt-val { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tooltip .tt-name { color: var(--ink-2); }
+.tooltip .tt-note { color: var(--muted); }
+details.viz-data { margin-top: 6px; font-size: 15px; }
+details.viz-data summary { cursor: pointer; color: var(--muted); }
+details.viz-data .table-wrap { box-shadow: none; max-height: 420px; overflow: auto; }
+img.static-chart { width: 100%; height: auto; border-radius: 8px; background: #ffffff; }
+
+/* ---------- footer ---------- */
+.disclaimer { color: var(--muted); font-size: 14px; font-style: italic; border-top: 1px solid var(--grid); margin-top: 48px; padding-top: 16px; }
+
+/* ---------- index page ---------- */
+.shell.library { max-width: 1480px; }
+.toc li a .count { float: right; margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.toc ol.sub { border-left: 0; margin: 0 0 6px 12px; }
+.toc ol.sub li a { padding: 2px 0 2px 12px; font-size: 14.5px; color: var(--muted); }
+.stage { margin-bottom: 36px; scroll-margin-top: 16px; }
+.stage-title { margin: 0 0 2px; font-size: 25.5px; }
+.stage-title .stage-no { color: var(--accent); }
+.stage-desc { margin: 0 0 14px; color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; margin: 0; }
+.card { scroll-margin-top: 16px; }
+/* floating back button (draggable; position remembered) */
+.back-fab { position: fixed; left: 16px; bottom: 20px; z-index: 50; display: inline-flex; gap: 6px; align-items: center; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.25); cursor: grab; touch-action: none; user-select: none; }
+.back-fab:active { cursor: grabbing; }
+.library-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.library-head h1 { margin: 0; font-size: 34.5px; }
+.library-head input { font: inherit; padding: 8px 14px; min-width: 260px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 8px; font-size: 20.5px; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card .last-run { color: var(--muted); font-size: 14.5px; }
+.card details > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.card details > summary::-webkit-details-marker { display: none; }
+.card .card-head { display: flex; align-items: baseline; gap: 10px; }
+.card .card-head::before { content: "▸"; color: var(--muted); font-size: 15px; display: inline-block; width: 12px; transition: transform .12s; }
+.card details[open] .card-head::before { transform: rotate(90deg); }
+.card .card-head h2 { margin: 0; }
+.card .card-head .count { color: var(--muted); font-size: 14px; }
+.card .card-meta { display: flex; align-items: center; gap: 10px; }
+.card details[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--grid); }
+.card .last-run time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.card li { padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; }
+.card li .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card .new-tag { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--good); color: #fff; font-size: 12.5px; font-weight: 650; vertical-align: 1px; }
+.toc ol.sub li a::before { content: "• "; }
+.card ul.sub { list-style: disc; margin: 6px 0 0; padding-left: 20px; }
+.card ul.sub li { border-top: 0; padding: 3px 0; font-size: 15px; }
+.card ul.sub li::marker { color: var(--muted); }
+.card li a { text-decoration: none; }
+.card li a:hover { text-decoration: underline; }
+.card .meta { color: var(--muted); font-size: 14px; white-space: nowrap; }
+@media (max-width: 640px) { .shell.library { padding: 16px 16px 48px; } .library-head input { min-width: 0; width: 100%; } }
+
+/* ---------- print ---------- */
+@media print {
+  :root { color-scheme: light; }
+  body { background: #ffffff; font-size: 11pt; }
+  .toc, .back-fab, .theme-toggle, .toc-toggle, .toc-expand, details.viz-data summary { display: none; }
+  .shell { display: block; padding: 0; }
+  figure.viz, .table-wrap, .callout { box-shadow: none; break-inside: avoid; }
+  hr.page-break { break-after: page; border: 0; }
+}
+
+.file-chip { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--grid); border-radius: 999px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--muted); vertical-align: 1px; }
+.file-chip:hover { color: var(--ink); border-color: var(--muted); }
+</style>
+<script>try{if(localStorage.getItem("toc-collapsed")==="1")document.documentElement.classList.add("toc-collapsed")}catch(e){}</script>
+</head>
+<body><div style="background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e0c870;padding:8px 16px;font:13px/1.4 system-ui,sans-serif;text-align:center">AI-generated research for information only. Not investment advice, not a recommendation to buy or sell any security. Figures come from SEC EDGAR, Yahoo Finance and web sources and may be incomplete or out of date.</div>
+<a class="back-fab" href="ma_stock_deep_research_notes_20261223.html" title="Back to the previous page (drag to move)"><span aria-hidden="true">←</span> Back</a>
+<div class="shell">
+<nav class="toc" aria-label="Contents"><a class="toc-home" href="../index.html">← Investment Research Library</a><ol><li><a href="#at-a-glance">At a Glance</a></li><li><a href="#buy-signal-scorecard">Buy Signal Scorecard</a></li><li><a href="#moving-averages-distance-from-spot">Moving Averages — Distance from Spot</a></li><li><a href="#price-momentum-near-term-vs-mid-term">Price Momentum — Near-Term vs Mid-Term</a></li><li><a href="#trend-pullback">Trend &amp; Pullback</a></li><li><a href="#momentum-sentiment">Momentum &amp; Sentiment</a></li><li><a href="#staged-accumulation-framework">Staged Accumulation Framework</a></li><li><a href="#what-could-go-wrong">What Could Go Wrong</a></li><li><a href="#variant-view-consensus-vs-our-read">Variant View — Consensus vs. Our Read</a></li><li><a href="#verdict">Verdict</a></li></ol></nav>
+<main>
+<header class="report-head"><div class="eyebrow"><span>MA · Technical</span><button type="button" class="theme-toggle">Dark mode</button></div><h1>MA — Technical Analysis</h1><p class="subtitle">Buy-side timing overlay · December 23, 2026 · Data as of: December 23, 2026 (latest price-history entry $674.13 = Yahoo quote used by valuation; facts-file earlier quote $672.72)</p><div class="call-strip"><div class="stat"><div class="label">Signal</div><div class="value"><span class="badge neutral"><span class="dot"></span>PASS</span></div></div><div class="stat"><div class="label">Conviction</div><div class="value">4 / 10</div><div class="meter"><span style="width:40%"></span></div></div><div class="stat"><div class="label">Thesis bias</div><div class="value">PASS</div></div><div class="stat" title="Source: Yahoo Finance price history (computed)"><div class="label">Spot vs 200-DMA</div><div class="value">+20.9%</div><div class="sub">($557.76, rising)</div></div><div class="stat" title="Source: Yahoo Finance price history (computed)"><div class="label">RSI (14)</div><div class="value">60.5</div><div class="sub">(↑)</div></div><div class="stat" title="Source: Computed"><div class="label">Setup Score</div><div class="value">1/5</div><div class="sub">(Wait)</div></div></div></header>
+<p class="call-line warn"><strong>PASS on timing at $674 (Conviction 4/10) — the uptrend is real and leading the market, but price sits 0.5% under its closing high, +20.9% over the 200-Day Moving Average (200-DMA) and already at the $710 fair value. Buy the pullback at $600–$630, not the breakout.</strong></p>
+<ul class="bullets"><li><strong>Tape:</strong> bullish Moving Average (MA) stack (20 &gt; 50 &gt; 100 &gt; 200, all rising), +25.3 pts relative to the S&amp;P 500 over 3 months and +36.8 pts over 6 months — Mastercard is a market leader while the S&amp;P 500 (SPY) sits just under its own 200-DMA.</li><li><strong>Problem:</strong> extension, not trend. Spot is +20.9% over the 200-DMA (stretch flag ⚠️), Relative Strength Index (RSI) 60.5 jumped from 42.7 in five sessions, and the stock gives only +5.3% to the valuation component&#x27;s $710 target — a 0.43 : 1 risk/reward at spot against the $590 stop.</li><li><strong>Reconciliation with fundamentals:</strong> valuation says start below ~$600 (~26x FY2027E $23.19). The tape&#x27;s nearest real support cluster is $609–$626 (100-DMA $608.98, Oct 27 low $609.85, Nov 20 low $625.59) — so the technical add zone is <strong>$600–$630</strong>, core at $600–$610 where tape and valuation agree; stop <strong>$590</strong> (2-week close), identical to the valuation stop.</li><li><strong>Basis note:</strong> closes are dividend-adjusted (yfinance auto_adjust=True); MA&#x27;s ~0.6% yield makes the adjustment immaterial, so no unadjusted recompute was needed.</li></ul>
+<h2 id="at-a-glance">At a Glance</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Signal</th></tr></thead><tbody><tr><td>Current Price</td><td>$674.13 (Dec 23, 2026)</td><td>—</td></tr><tr><td>Trend (vs 200-DMA)</td><td>Up — +20.9% above a rising 200-DMA ($557.76)</td><td class="fill-good">✅</td></tr><tr><td>Spot vs 20 / 50 / 100 / 200-DMA</td><td>+1.9% / +4.3% / +10.7% / +20.9%</td><td class="fill-warn">MA stack Bullish (⚠️ stretched vs 200-DMA)</td></tr><tr><td>Momentum (Near-term / Mid-term)</td><td>Pos · Pos</td><td class="fill-good">Aligned bullish</td></tr><tr><td>Drawdown from 52-wk High</td><td>−0.5% (closing high $677.43)</td><td>✅ Shallow &lt;10 — but no pullback to buy</td></tr><tr><td>RSI (14-day)</td><td>60.5 (↑ from 42.7 five sessions ago)</td><td class="fill-warn">⚠️ 55–70</td></tr><tr><td>Market Regime (VIX, S&amp;P)</td><td>Cautious — VIX 17.39; S&amp;P 500 (SPY) −0.4% vs its 200-DMA</td><td class="fill-warn">—</td></tr><tr><td>Investor Sentiment</td><td>Neutral-to-Fear — CNN Fear &amp; Greed 40; AAII bulls 42.7%</td><td class="fill-warn">⚠️</td></tr><tr><td><strong>Setup Score</strong></td><td><strong>1 / 5</strong></td><td>—</td></tr><tr><td><strong>Thesis Bias</strong></td><td><strong>PASS (timing) — trend is long-side; wait for price</strong></td><td>—</td></tr><tr><td><strong>Conviction (Timing)</strong></td><td><strong>4 / 10</strong></td><td>—</td></tr><tr><td><strong>What to Do</strong></td><td><strong>Wait</strong> (starter only on a $625–$630 test)</td><td>—</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history (computed via digest.py); VIX (CBOE Volatility Index) &amp; CNN Fear &amp; Greed: aktiencheck.de, Dec 21, 2026 (Dec 18 close); AAII: AAII Sentiment Survey, week ending Dec 2, 2026; SPY 200-DMA computed from Yahoo Finance (same-day sibling runs)</p>
+<h2 id="buy-signal-scorecard">Buy Signal Scorecard</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">#</th><th scope="col">Factor</th><th scope="col">Status</th><th scope="col" class=num>Pts</th></tr></thead><tbody><tr><td>1</td><td>Stock above rising 200-DMA ($557.76, ↑)</td><td class="fill-good">✅</td><td class="num">1</td></tr><tr><td>2</td><td>Meaningful pullback to support (10–20%, near key MA) — 0.5% off the closing high</td><td class="fill-bad">❌</td><td class="num">0</td></tr><tr><td>3</td><td>Sentiment shows fear (F&amp;G &lt;40, AAII bulls &lt;35%) — F&amp;G 40 (borderline), AAII bulls 42.7%</td><td class="fill-bad">❌</td><td class="num">0</td></tr><tr><td>4</td><td>Momentum stabilizing (RSI 35–55 and rising) — RSI 60.5, through the sweet spot</td><td class="fill-bad">❌</td><td class="num">0</td></tr><tr><td>5</td><td>Market not in freefall (VIX &lt;30 ✅, S&amp;P above 200-DMA ❌ at −0.4%)</td><td class="fill-warn">❌ (borderline)</td><td class="num">0</td></tr><tr class=bold><td></td><td><strong>Total</strong></td><td>—</td><td class="num"><strong>1 / 5</strong></td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history (computed); aktiencheck.de Dec 21, 2026; AAII Dec 2026</p>
+<ul class="bullets"><li><strong>Interpretation:</strong> 4–5 = Strong Buy Signal · 2–3 = Moderate (start small) · 0–1 = Wait. <strong>MA scores 1/5 = Wait.</strong> Five sessions ago (Dec 15 close $639.88, RSI 42.7, 50-DMA test) it would have scored 2/5 — that was the window; it has closed.</li></ul>
+<h2 id="moving-averages-distance-from-spot">Moving Averages — Distance from Spot</h2>
+<figure class="viz" data-chart><figcaption><span class="viz-title">MA Price &amp; Moving Averages</span></figcaption><script type="application/json" class="chart-data">{"kind": "line", "title": "MA Price & Moving Averages", "unit": "price", "categories": ["2025-06-23", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-03", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-21", "2025-07-22", "2025-07-23", "2025-07-24", "2025-07-25", "2025-07-28", "2025-07-29", "2025-07-30", "2025-07-31", "2025-08-01", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-07", "2025-08-08", "2025-08-11", "2025-08-12", "2025-08-13", "2025-08-14", "2025-08-15", "2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-25", "2025-08-26", "2025-08-27", "2025-08-28", "2025-08-29", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-23", "2025-10-24", "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-26", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-01", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-23"], "series": [{"name": "Price", "values": [537.45, 552.49, 544.73, 540.88, 545.35, 556.86, 559.51, 556.44, 564.1, 560.01, 557.36, 560.76, 559.18, 545.95, 548.76, 546.12, 551.24, 551.33, 548.41, 550.38, 554.46, 557.76, 559.16, 563.85, 563.91, 558.98, 554.81, 562.11, 555.58, 565.42, 561.68, 564.75, 556.9, 569.9, 569.17, 569.76, 573.45, 579.27, 577.22, 579.64, 581.0, 588.12, 587.36, 594.35, 588.64, 587.06, 586.11, 585.93, 590.71, 587.31, 588.71, 591.06, 579.72, 582.08, 579.5, 574.92, 584.2, 575.94, 578.47, 581.91, 594.02, 581.54, 579.66, 579.99, 565.58, 564.43, 562.93, 560.78, 563.77, 564.43, 569.35, 572.89, 575.98, 574.35, 575.38, 572.0, 560.94, 553.92, 555.67, 564.29, 559.22, 546.37, 557.39, 562.74, 568.38, 567.71, 570.11, 570.01, 568.7, 562.32, 551.04, 550.14, 548.46, 540.59, 549.22, 549.78, 549.75, 548.44, 549.43, 554.78, 557.65, 552.02, 542.24, 533.42, 524.21, 526.97, 524.51, 536.95, 534.41, 542.98, 541.45, 547.01, 540.5, 542.42, 550.19, 538.85, 542.04, 536.99, 534.12, 535.42, 559.77, 568.28, 565.49, 562.4, 561.86, 562.59, 568.58, 572.02, 572.67, 575.75, 575.9, 574.21, 573.73, 567.23, 559.53, 564.94, 576.63, 576.22, 576.37, 572.72, 563.51, 542.32, 544.14, 539.99, 536.85, 529.14, 524.99, 530.25, 522.17, 524.78, 517.86, 518.82, 541.07, 536.15, 552.65, 548.02, 550.81, 549.19, 546.05, 532.71, 537.74, 534.83, 524.88, 515.82, 519.38, 525.4, 517.71, 523.83, 493.6, 495.56, 506.9, 512.25, 514.68, 518.45, 521.75, 520.36, 522.09, 519.78, 515.19, 512.2, 501.53, 494.88, 495.55, 506.01, 504.1, 486.08, 488.74, 493.89, 497.93, 496.49, 500.3, 498.3, 481.87, 491.58, 497.21, 489.24, 491.02, 499.05, 495.84, 504.64, 501.97, 497.07, 506.96, 511.53, 518.3, 516.89, 519.64, 515.0, 509.72, 508.54, 500.78, 502.56, 504.82, 506.0, 523.56, 501.32, 493.88, 503.13, 495.5, 490.32, 499.34, 493.9, 496.22, 498.22, 489.08, 488.38, 492.63, 504.18, 498.11, 496.45, 498.03, 496.95, 491.44, 493.46, 492.18, 492.41, 493.67, 476.16, 470.05, 480.23, 489.52, 484.12, 493.66, 487.52, 484.96, 488.42, 489.08, 499.73, 491.42, 488.23, 482.55, 486.52, 492.84, 487.36, 497.43, 508.02, 511.96, 520.78, 537.67, 531.4, 529.93, 518.2, 522.41, 525.94, 536.89, 537.21, 534.4, 550.71, 542.78, 546.61, 537.49, 531.17, 529.49, 538.84, 550.87, 561.9, 562.47, 576.48, 572.23, 570.11, 570.24, 569.62, 575.08, 562.1, 562.32, 560.59, 558.88, 566.18, 568.43, 561.41, 573.44, 572.85, 572.98, 579.75, 598.95, 598.46, 597.56, 590.83, 594.4, 588.42, 580.22, 587.25, 584.82, 578.33, 570.03, 566.64, 564.51, 568.33, 573.55, 572.4, 566.89, 564.87, 564.38, 566.79, 555.05, 559.07, 565.22, 566.79, 567.4, 562.73, 550.64, 549.17, 551.42, 563.74, 565.72, 569.2, 573.89, 589.14, 595.09, 604.8, 603.24, 616.32, 617.42, 616.4, 620.42, 622.62, 633.21, 623.6, 613.5, 609.85, 610.31, 635.7, 638.01, 658.1, 647.18, 672.68, 655.92, 652.7, 655.81, 658.84, 660.73, 652.6, 661.19, 661.71, 645.73, 643.37, 626.5, 625.59, 635.48, 647.44, 659.97, 666.96, 663.77, 661.42, 672.19, 666.83, 668.06, 674.55, 677.43, 676.7, 663.34, 661.33, 656.65, 639.88, 642.64, 645.77, 654.8, 658.99, 674.13], "width": 2.5}, {"name": "20-DMA", "values": [568.24, 567.94, 566.71, 565.21, 563.85, 562.68, 561.86, 560.85, 560.11, 559.1, 557.73, 556.81, 555.56, 553.59, 551.83, 551.29, 550.68, 550.03, 550.75, 551.87, 552.72, 552.98, 553.7, 554.85, 555.78, 555.88, 555.65, 555.93, 555.51, 555.78, 555.99, 556.19, 556.08, 557.28, 558.3, 559.48, 560.59, 561.99, 563.43, 564.89, 566.22, 567.73, 569.14, 570.67, 571.91, 573.31, 574.88, 576.07, 577.82, 578.92, 580.27, 581.58, 582.73, 583.34, 583.85, 584.11, 584.65, 584.48, 584.54, 584.66, 585.31, 584.98, 584.59, 583.88, 582.72, 581.59, 580.43, 579.17, 577.83, 576.68, 575.72, 574.81, 574.62, 574.23, 574.03, 573.88, 572.72, 571.62, 570.48, 569.6, 567.86, 566.1, 564.98, 564.12, 564.26, 564.42, 564.78, 565.24, 565.49, 565.39, 564.47, 563.33, 561.96, 560.27, 558.96, 557.85, 557.29, 557.02, 556.7, 556.23, 556.15, 556.43, 555.68, 554.21, 552.0, 549.96, 547.68, 546.03, 544.32, 543.35, 542.87, 542.71, 542.32, 542.41, 542.46, 541.91, 541.52, 540.95, 540.19, 539.22, 539.32, 540.14, 541.3, 542.75, 544.63, 546.41, 548.61, 550.37, 552.28, 553.92, 555.64, 557.0, 558.66, 559.9, 560.37, 561.68, 563.41, 565.37, 567.48, 569.34, 569.53, 568.23, 567.17, 566.05, 564.8, 563.12, 560.94, 558.85, 556.33, 553.78, 550.88, 548.11, 546.48, 544.92, 544.58, 543.73, 542.44, 541.09, 539.57, 537.57, 536.29, 535.91, 534.95, 533.74, 532.87, 532.68, 532.32, 531.99, 530.57, 529.1, 528.56, 528.23, 526.91, 526.02, 524.48, 523.1, 521.66, 520.19, 518.65, 517.62, 515.81, 513.81, 512.35, 511.86, 511.09, 509.13, 507.68, 506.18, 506.4, 506.44, 506.11, 505.41, 503.77, 502.43, 501.2, 499.65, 498.09, 497.06, 496.09, 495.71, 495.73, 495.84, 496.41, 496.69, 497.4, 498.94, 500.49, 501.54, 502.13, 502.73, 502.76, 502.97, 504.12, 504.84, 506.16, 506.76, 506.9, 507.11, 507.09, 506.37, 506.24, 506.09, 505.55, 504.88, 503.42, 502.0, 500.65, 500.1, 499.52, 498.92, 498.78, 498.5, 497.83, 497.21, 495.64, 495.19, 495.18, 493.83, 492.56, 492.05, 491.56, 491.07, 490.95, 490.41, 490.21, 490.21, 490.03, 489.81, 489.47, 489.06, 488.29, 487.77, 487.84, 487.53, 487.79, 488.57, 489.49, 491.72, 495.1, 497.66, 499.68, 501.38, 502.82, 504.74, 507.34, 509.78, 512.04, 514.59, 517.16, 520.08, 522.83, 525.06, 526.89, 529.47, 532.14, 534.83, 537.36, 540.14, 541.87, 543.81, 545.82, 548.39, 551.03, 552.83, 554.1, 555.27, 556.5, 557.27, 558.55, 559.29, 561.09, 563.18, 565.35, 567.4, 569.8, 571.63, 573.38, 574.1, 575.21, 576.12, 576.62, 577.51, 577.99, 578.8, 579.19, 579.49, 579.77, 579.88, 580.14, 580.69, 580.36, 579.96, 579.53, 578.88, 576.69, 574.72, 573.1, 571.9, 570.55, 569.26, 567.79, 565.88, 564.21, 563.48, 563.27, 563.39, 563.86, 564.9, 565.98, 567.6, 569.42, 571.99, 574.64, 577.12, 580.39, 583.57, 586.97, 589.81, 592.11, 594.47, 597.45, 601.78, 606.11, 610.83, 614.9, 620.07, 624.18, 627.35, 630.39, 633.09, 635.97, 637.78, 639.97, 642.23, 643.5, 644.54, 644.2, 644.3, 645.4, 647.28, 649.76, 651.33, 652.61, 652.78, 654.03, 653.74, 654.34, 655.44, 656.52, 657.41, 657.54, 657.98, 657.75, 656.66, 656.5, 656.62, 658.04, 659.71, 661.64], "width": 1.5}, {"name": "50-DMA", "values": [553.45, 554.6, 555.4, 556.06, 556.71, 557.67, 558.61, 559.64, 560.47, 561.17, 561.7, 562.35, 562.94, 563.16, 563.27, 563.36, 563.3, 563.21, 563.09, 562.88, 562.73, 562.61, 562.34, 562.18, 562.1, 561.74, 561.28, 560.9, 560.49, 560.51, 560.45, 560.57, 560.32, 560.31, 560.24, 560.03, 559.98, 560.03, 560.0, 559.99, 559.91, 560.09, 560.15, 560.33, 560.43, 561.03, 561.48, 561.91, 563.05, 564.23, 565.26, 566.03, 566.73, 567.55, 568.24, 568.6, 569.09, 569.48, 569.77, 570.21, 570.94, 571.36, 571.77, 572.45, 572.78, 573.15, 573.38, 573.57, 573.88, 574.16, 574.46, 574.76, 575.1, 575.31, 575.54, 575.8, 575.92, 575.76, 575.76, 575.74, 575.69, 575.32, 575.33, 575.19, 575.17, 575.13, 575.06, 574.88, 574.71, 574.36, 573.76, 573.0, 572.22, 571.15, 570.36, 569.61, 568.89, 568.14, 567.31, 566.66, 566.04, 565.26, 564.51, 563.54, 562.43, 561.47, 560.28, 559.5, 558.62, 557.84, 556.79, 556.1, 555.31, 554.56, 554.25, 553.74, 553.32, 552.85, 552.25, 551.67, 551.48, 551.39, 551.18, 550.94, 550.67, 550.48, 550.64, 551.0, 551.34, 551.57, 551.9, 552.46, 552.78, 552.87, 552.7, 552.64, 552.77, 552.9, 553.05, 553.26, 553.51, 553.35, 553.26, 553.25, 553.0, 552.59, 552.1, 551.73, 551.19, 550.59, 549.79, 549.13, 549.1, 549.16, 549.73, 550.15, 550.68, 550.92, 551.15, 550.95, 550.87, 550.63, 550.32, 549.79, 549.17, 548.9, 548.41, 548.15, 547.34, 546.54, 545.49, 544.36, 543.35, 542.47, 541.67, 540.82, 539.89, 538.85, 537.7, 536.43, 534.94, 533.35, 531.79, 530.57, 529.46, 527.88, 526.12, 524.48, 522.91, 521.38, 520.12, 519.24, 517.99, 517.02, 516.23, 515.43, 514.75, 514.13, 513.6, 513.2, 512.88, 512.45, 511.77, 511.27, 510.59, 509.96, 509.34, 508.66, 507.93, 507.45, 506.71, 506.06, 505.66, 505.46, 505.55, 505.07, 504.59, 504.17, 504.21, 504.11, 503.96, 503.59, 503.22, 502.82, 502.16, 501.52, 500.93, 500.62, 500.28, 499.97, 499.9, 499.94, 499.85, 499.6, 499.37, 499.49, 499.59, 499.24, 498.68, 498.35, 498.14, 497.85, 498.09, 498.01, 497.76, 497.75, 497.71, 497.72, 497.63, 497.3, 496.92, 496.71, 496.42, 495.94, 495.52, 495.34, 495.19, 495.31, 495.87, 496.32, 496.91, 497.22, 497.57, 497.97, 498.24, 498.95, 499.76, 500.72, 501.66, 502.79, 503.55, 504.3, 504.96, 505.77, 507.01, 508.48, 509.88, 511.32, 512.8, 514.28, 515.72, 517.17, 518.85, 520.22, 521.62, 522.99, 524.29, 526.09, 528.06, 529.68, 531.36, 533.14, 534.72, 536.57, 538.85, 541.05, 543.22, 545.04, 547.1, 549.1, 551.06, 553.07, 554.91, 556.73, 558.18, 559.35, 560.41, 561.36, 562.07, 562.89, 563.63, 564.57, 565.41, 566.22, 566.59, 567.02, 567.64, 567.96, 568.45, 568.78, 569.04, 569.4, 569.84, 570.34, 570.63, 570.78, 571.01, 571.26, 571.72, 572.41, 573.07, 574.01, 574.85, 575.94, 577.1, 578.34, 579.83, 580.98, 581.88, 582.85, 583.58, 584.84, 586.14, 587.71, 588.67, 590.16, 591.32, 592.56, 593.79, 595.2, 596.81, 598.12, 599.64, 601.31, 602.82, 604.36, 605.6, 606.74, 607.98, 609.48, 611.35, 613.39, 615.37, 617.27, 619.61, 621.77, 623.82, 625.98, 628.18, 630.46, 632.71, 634.95, 637.06, 638.58, 640.12, 641.65, 643.27, 644.67, 646.25]}, {"name": "100-DMA", "values": [547.53, 547.63, 547.48, 547.39, 547.26, 547.3, 547.29, 547.24, 547.32, 547.32, 547.31, 547.33, 547.32, 547.19, 547.05, 546.89, 546.83, 546.83, 546.78, 546.7, 546.69, 546.68, 546.57, 546.52, 546.67, 546.74, 546.85, 547.06, 547.3, 547.75, 548.18, 548.68, 549.03, 549.46, 549.91, 550.3, 550.73, 551.22, 551.62, 552.02, 552.4, 552.76, 553.29, 553.81, 554.27, 554.72, 555.33, 556.35, 557.45, 558.58, 559.36, 560.32, 561.06, 561.81, 562.47, 563.14, 563.85, 564.56, 565.12, 565.69, 566.32, 566.85, 567.35, 567.8, 568.03, 568.26, 568.34, 568.39, 568.49, 568.52, 568.59, 568.69, 568.72, 568.75, 568.82, 568.77, 568.6, 568.33, 568.13, 568.12, 568.07, 567.95, 567.83, 567.75, 567.7, 567.58, 567.52, 567.45, 567.35, 567.17, 566.84, 566.55, 566.19, 565.74, 565.39, 565.32, 565.18, 565.03, 565.18, 565.45, 565.65, 565.64, 565.62, 565.55, 565.33, 565.03, 564.68, 564.49, 564.19, 564.02, 563.86, 563.73, 563.54, 563.5, 563.52, 563.45, 563.35, 563.21, 563.07, 562.92, 562.97, 563.08, 563.14, 563.12, 563.1, 563.14, 563.28, 563.38, 563.55, 563.65, 563.79, 563.89, 564.06, 564.03, 563.93, 563.89, 563.92, 563.89, 563.88, 563.81, 563.63, 563.18, 562.74, 562.2, 561.68, 561.1, 560.49, 559.93, 559.25, 558.62, 557.92, 557.19, 556.81, 556.35, 556.08, 555.81, 555.48, 555.21, 554.88, 554.39, 553.83, 553.36, 552.81, 552.17, 551.71, 551.32, 550.87, 550.5, 549.8, 549.11, 548.48, 547.88, 547.26, 546.71, 546.17, 545.65, 545.26, 544.92, 544.52, 544.0, 543.42, 542.91, 542.29, 541.72, 541.08, 540.26, 539.45, 538.69, 537.98, 537.32, 536.81, 536.29, 535.63, 535.14, 534.62, 534.01, 533.43, 532.93, 532.4, 531.89, 531.34, 530.79, 530.43, 530.22, 530.16, 530.06, 530.01, 529.79, 529.54, 529.2, 528.79, 528.35, 527.99, 527.62, 527.36, 526.98, 526.5, 526.16, 525.78, 525.33, 524.72, 523.98, 523.28, 522.64, 521.91, 521.17, 520.41, 519.73, 518.99, 518.2, 517.42, 516.65, 515.82, 515.08, 514.41, 513.69, 512.86, 511.86, 510.79, 509.87, 509.13, 508.55, 508.04, 507.52, 507.0, 506.59, 506.23, 505.93, 505.62, 505.25, 504.9, 504.58, 504.09, 503.61, 503.05, 502.65, 502.27, 501.98, 501.9, 501.88, 501.81, 501.64, 501.62, 501.72, 501.89, 502.01, 502.18, 502.45, 502.94, 503.45, 503.75, 503.94, 504.09, 504.29, 504.59, 505.0, 505.4, 505.97, 506.54, 507.12, 507.81, 508.56, 509.35, 509.91, 510.49, 511.24, 511.94, 512.66, 513.37, 514.02, 514.75, 515.49, 516.41, 517.29, 518.3, 519.4, 520.46, 521.38, 522.37, 523.2, 523.99, 524.89, 525.67, 526.33, 526.85, 527.35, 527.8, 528.33, 528.97, 529.61, 530.27, 530.89, 531.49, 532.1, 532.41, 532.99, 533.7, 534.34, 535.06, 535.78, 536.29, 536.85, 537.4, 538.05, 538.82, 539.63, 540.44, 541.29, 542.26, 543.34, 544.4, 545.59, 546.85, 548.08, 549.36, 550.66, 552.06, 553.53, 554.97, 556.26, 557.47, 558.99, 560.43, 562.14, 563.76, 565.6, 567.27, 568.8, 570.44, 572.15, 573.93, 575.59, 577.28, 579.02, 580.5, 581.86, 583.0, 584.05, 585.03, 586.19, 587.49, 588.98, 590.39, 591.75, 593.1, 594.39, 595.73, 596.97, 598.32, 599.62, 600.88, 602.18, 603.45, 604.46, 605.38, 606.22, 607.14, 607.96, 608.98]}, {"name": "200-DMA", "values": [527.34, 527.72, 528.08, 528.44, 528.76, 529.14, 529.53, 529.88, 530.27, 530.62, 530.93, 531.29, 531.66, 531.96, 532.25, 532.57, 532.92, 533.25, 533.56, 533.87, 534.2, 534.54, 534.89, 535.26, 535.65, 536.0, 536.3, 536.65, 536.95, 537.27, 537.58, 537.86, 538.11, 538.41, 538.71, 539.02, 539.35, 539.73, 540.11, 540.49, 540.9, 541.3, 541.77, 542.23, 542.68, 543.12, 543.47, 543.84, 544.2, 544.52, 544.85, 545.23, 545.56, 545.89, 546.21, 546.52, 546.91, 547.24, 547.56, 547.87, 548.23, 548.51, 548.78, 549.05, 549.28, 549.53, 549.75, 549.94, 550.18, 550.39, 550.59, 550.83, 551.1, 551.35, 551.6, 551.89, 552.11, 552.27, 552.44, 552.62, 552.76, 552.87, 553.06, 553.27, 553.53, 553.79, 554.12, 554.44, 554.73, 555.05, 555.3, 555.54, 555.7, 555.81, 555.96, 556.1, 556.24, 556.34, 556.45, 556.51, 556.59, 556.64, 556.55, 556.47, 556.3, 556.17, 555.99, 555.87, 555.76, 555.67, 555.59, 555.53, 555.43, 555.35, 555.29, 555.17, 555.09, 555.02, 554.92, 554.81, 554.83, 554.88, 554.86, 554.82, 554.89, 554.94, 555.06, 555.22, 555.42, 555.7, 555.98, 556.28, 556.54, 556.75, 556.92, 557.09, 557.32, 557.56, 557.75, 557.91, 558.02, 557.97, 558.02, 558.0, 557.97, 557.91, 557.91, 558.14, 558.35, 558.6, 558.64, 558.76, 558.94, 559.08, 559.28, 559.47, 559.66, 559.89, 560.0, 560.04, 560.08, 560.11, 560.08, 559.99, 559.87, 559.79, 559.61, 559.44, 559.14, 558.81, 558.54, 558.28, 557.99, 557.73, 557.49, 557.21, 556.93, 556.63, 556.32, 556.06, 555.74, 555.43, 555.06, 554.73, 554.39, 553.92, 553.48, 553.07, 552.66, 552.25, 551.82, 551.42, 550.91, 550.44, 550.01, 549.67, 549.3, 548.98, 548.79, 548.67, 548.49, 548.22, 548.03, 547.88, 547.75, 547.55, 547.35, 547.14, 546.87, 546.61, 546.33, 546.04, 545.76, 545.56, 545.44, 545.21, 544.93, 544.69, 544.42, 544.12, 543.85, 543.53, 543.21, 542.88, 542.51, 542.16, 541.85, 541.56, 541.27, 540.92, 540.61, 540.27, 539.94, 539.56, 539.17, 538.79, 538.39, 537.87, 537.34, 536.84, 536.38, 535.86, 535.39, 534.86, 534.34, 533.85, 533.36, 532.93, 532.43, 531.94, 531.41, 530.88, 530.45, 529.98, 529.57, 529.23, 528.87, 528.59, 528.39, 528.14, 527.82, 527.5, 527.21, 526.94, 526.8, 526.66, 526.52, 526.47, 526.37, 526.28, 526.12, 525.91, 525.68, 525.5, 525.38, 525.33, 525.33, 525.45, 525.53, 525.56, 525.61, 525.73, 525.82, 525.82, 525.79, 525.75, 525.69, 525.67, 525.67, 525.67, 525.78, 525.89, 526.02, 526.21, 526.46, 526.7, 526.94, 527.16, 527.38, 527.55, 527.66, 527.84, 528.05, 528.28, 528.5, 528.7, 528.9, 529.06, 529.26, 529.4, 529.53, 529.62, 529.74, 529.86, 529.88, 529.99, 530.1, 530.25, 530.42, 530.55, 530.51, 530.41, 530.34, 530.35, 530.37, 530.4, 530.43, 530.51, 530.63, 530.77, 530.91, 531.12, 531.34, 531.58, 531.89, 532.17, 532.46, 532.69, 532.88, 533.07, 533.3, 533.77, 534.24, 534.83, 535.38, 536.1, 536.75, 537.36, 538.03, 538.7, 539.42, 540.08, 540.69, 541.31, 541.78, 542.26, 542.63, 543.02, 543.46, 544.04, 544.65, 545.31, 546.0, 546.73, 547.49, 548.2, 548.95, 549.71, 550.63, 551.53, 552.31, 553.06, 553.77, 554.38, 554.98, 555.61, 556.27, 556.97, 557.76]}]}</script><p class="source">Source: Yahoo Finance price history (computed)</p></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Moving Average</th><th scope="col" class=num>Level</th><th scope="col" class=num>Spot vs MA</th><th scope="col">Position</th><th scope="col">Slope (vs 10 days ago)</th></tr></thead><tbody><tr><td>20-DMA</td><td class="num">$661.64</td><td class="num">+1.9%</td><td class="fill-good">✅ Above</td><td>↑</td></tr><tr><td>50-DMA</td><td class="num">$646.25</td><td class="num">+4.3%</td><td class="fill-good">✅ Above</td><td>↑</td></tr><tr><td>100-DMA</td><td class="num">$608.98</td><td class="num">+10.7%</td><td class="fill-good">✅ Above</td><td>↑</td></tr><tr><td>200-DMA</td><td class="num">$557.76</td><td class="num">+20.9%</td><td class="fill-good">✅ Above</td><td>↑</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history (computed via digest.py)</p>
+<ul class="bullets"><li><strong>MA stack:</strong> Bullish (20 &gt; 50 &gt; 100 &gt; 200, every slope rising) — a clean primary uptrend since the Oct 3 low ($549.17 close).</li><li><strong>Nearest support / resistance:</strong> support 20-DMA $661.64 (−1.9%), then 50-DMA $646.25 (−4.1%) and the Dec 15 low $639.88; resistance is the closing high $677.43 (+0.5%) / Yahoo intraday high $682.16 (+1.2%) — price-discovery above that.</li><li><strong>Stretch flag:</strong> ⚠️ spot is +20.9% over the 200-DMA (&gt;20% = extended); +4.3% over the 50-DMA is fine. Mean reversion to the 100-DMA ($608.98) would be −9.7%.</li><li><strong>Recent crosses:</strong> none in the last 60 sessions (the 50-DMA has been above the 200-DMA throughout).</li></ul>
+<h2 id="price-momentum-near-term-vs-mid-term">Price Momentum — Near-Term vs Mid-Term</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Horizon</th><th scope="col">Window</th><th scope="col" class=num>Stock Return</th><th scope="col" class=num>S&amp;P 500</th><th scope="col" class=num>Relative</th><th scope="col">Signal</th></tr></thead><tbody><tr><td>Near-term</td><td>1 week</td><td class="num">+5.4%</td><td class="num">+6.2%</td><td class="num">−0.8 pts</td><td class="fill-warn">⚠️</td></tr><tr><td>Near-term</td><td>1 month</td><td class="num">+7.8%</td><td class="num">+6.0%</td><td class="num">+1.8 pts</td><td class="fill-good">✅</td></tr><tr><td>Mid-term</td><td>3 months</td><td class="num">+20.6%</td><td class="num">−4.7%</td><td class="num">+25.3 pts</td><td class="fill-good">✅</td></tr><tr><td>Mid-term</td><td>6 months</td><td class="num">+36.8%</td><td class="num">0.0%</td><td class="num">+36.8 pts</td><td class="fill-good">✅</td></tr><tr><td>Mid-term</td><td>12 months (ex-last month)</td><td class="num">+10.0%</td><td class="num">+2.1%</td><td class="num">+7.9 pts</td><td class="fill-good">✅</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history, MA and SPY (computed via digest.py); 12M total: MA +18.6% vs SPY +8.3% (+10.3 pts)</p>
+<ul class="bullets"><li><strong>Near-term momentum (≤1M):</strong> Positive — spot above a rising 20-DMA, +7.8% over 1 month, RSI turning up from 42.7 to 60.5; the last week merely kept pace with a market bounce (−0.8 pts).</li><li><strong>Mid-term momentum (3–12M):</strong> Positive — above all of the 50/100/200-DMA with +25.3 / +36.8 pts of 3M / 6M outperformance while the S&amp;P 500 went nowhere: genuine leadership.</li><li><strong>Momentum alignment:</strong> Aligned bullish — no divergence to exploit. The Dec 15 dip to the 50-DMA was the pullback-buy candidate inside the uptrend; it bounced +5.4% in a week, so the trade now is waiting for the next one, not chasing.</li></ul>
+<h2 id="trend-pullback">Trend &amp; Pullback</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Signal</th><th scope="col">Value</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Price vs 50-DMA</td><td>$674.13 vs $646.25</td><td class="fill-good">Above</td></tr><tr><td>Price vs 200-DMA</td><td>$674.13 vs $557.76</td><td class="fill-good">Above</td></tr><tr><td>200-DMA slope</td><td>Rising</td><td class="fill-good">Trend strengthening</td></tr><tr><td>52-wk High → Now</td><td>−0.5% (closing high $677.43; intraday $682.16)</td><td class="fill-warn">Shallow — no pullback</td></tr><tr><td>52-wk Low → Now</td><td>+43.4% (closing low $470.05; intraday $464.52)</td><td>—</td></tr><tr><td>52-wk Return</td><td>+18.6%</td><td>vs S&amp;P 500 +8.3%</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history (computed via digest.py); intraday range from Yahoo Finance quick metrics (reconciles with the facts file&#x27;s $464.52–$682.16)</p>
+<h2 id="momentum-sentiment">Momentum &amp; Sentiment</h2>
+<figure class="viz" data-chart><figcaption><span class="viz-title">MA RSI (14)</span></figcaption><script type="application/json" class="chart-data">{"kind": "line", "title": "MA RSI (14)", "unit": "num", "y_min": 0, "y_max": 100, "refs": [{"value": 70, "label": "Overbought 70"}, {"value": 30, "label": "Oversold 30"}], "categories": ["2025-06-23", "2025-06-24", "2025-06-25", "2025-06-26", "2025-06-27", "2025-06-30", "2025-07-01", "2025-07-02", "2025-07-03", "2025-07-07", "2025-07-08", "2025-07-09", "2025-07-10", "2025-07-11", "2025-07-14", "2025-07-15", "2025-07-16", "2025-07-17", "2025-07-18", "2025-07-21", "2025-07-22", "2025-07-23", "2025-07-24", "2025-07-25", "2025-07-28", "2025-07-29", "2025-07-30", "2025-07-31", "2025-08-01", "2025-08-04", "2025-08-05", "2025-08-06", "2025-08-07", "2025-08-08", "2025-08-11", "2025-08-12", "2025-08-13", "2025-08-14", "2025-08-15", "2025-08-18", "2025-08-19", "2025-08-20", "2025-08-21", "2025-08-22", "2025-08-25", "2025-08-26", "2025-08-27", "2025-08-28", "2025-08-29", "2025-09-02", "2025-09-03", "2025-09-04", "2025-09-05", "2025-09-08", "2025-09-09", "2025-09-10", "2025-09-11", "2025-09-12", "2025-09-15", "2025-09-16", "2025-09-17", "2025-09-18", "2025-09-19", "2025-09-22", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-29", "2025-09-30", "2025-10-01", "2025-10-02", "2025-10-03", "2025-10-06", "2025-10-07", "2025-10-08", "2025-10-09", "2025-10-10", "2025-10-13", "2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-20", "2025-10-21", "2025-10-22", "2025-10-23", "2025-10-24", "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-28", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-26", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-17", "2026-02-18", "2026-02-19", "2026-02-20", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30", "2026-05-01", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-23"], "series": [{"name": "RSI (14)", "values": [37.46, 45.95, 42.73, 41.18, 43.72, 49.74, 51.04, 49.45, 53.36, 51.09, 49.61, 51.54, 50.57, 43.23, 45.06, 43.64, 47.12, 47.18, 45.33, 46.84, 49.93, 52.35, 53.37, 56.73, 56.77, 52.2, 48.61, 54.49, 49.09, 56.15, 53.13, 55.26, 49.12, 57.53, 56.97, 57.33, 59.65, 63.06, 61.11, 62.59, 63.43, 67.54, 66.68, 70.42, 64.1, 62.41, 61.39, 61.18, 64.6, 60.52, 61.59, 63.39, 50.95, 53.02, 50.52, 46.32, 54.54, 47.56, 49.69, 52.5, 60.83, 50.92, 49.62, 49.86, 40.62, 39.98, 39.12, 37.86, 40.71, 41.36, 46.05, 49.19, 51.83, 50.35, 51.29, 48.05, 39.28, 34.92, 36.8, 45.21, 41.69, 34.4, 43.52, 47.36, 51.11, 50.65, 52.32, 52.24, 51.15, 46.09, 38.8, 38.28, 37.27, 32.91, 41.05, 41.55, 41.53, 40.61, 41.66, 47.15, 49.87, 44.97, 38.0, 33.02, 28.78, 31.61, 30.45, 42.06, 40.57, 47.34, 46.32, 50.48, 45.99, 47.48, 53.09, 45.45, 47.73, 44.56, 42.82, 43.89, 59.26, 63.07, 61.06, 58.82, 58.41, 58.82, 62.13, 63.93, 64.27, 65.93, 66.01, 64.12, 63.57, 56.42, 49.35, 53.73, 61.5, 61.11, 61.2, 57.48, 49.31, 36.48, 37.97, 35.9, 34.37, 30.89, 29.18, 34.16, 30.6, 33.03, 30.03, 30.96, 48.25, 45.54, 54.74, 52.08, 53.54, 52.54, 50.56, 43.13, 46.33, 44.76, 39.79, 35.89, 38.44, 42.61, 38.98, 43.13, 31.67, 32.91, 39.75, 42.72, 44.07, 46.18, 48.04, 47.3, 48.36, 47.0, 44.32, 42.62, 37.14, 34.18, 34.75, 42.95, 41.91, 33.67, 35.68, 39.5, 42.4, 41.63, 44.49, 43.29, 34.97, 42.06, 45.75, 41.7, 42.92, 48.16, 46.33, 51.75, 50.1, 47.12, 53.17, 55.69, 59.2, 58.17, 59.65, 56.05, 52.19, 51.34, 46.03, 47.37, 49.1, 50.03, 61.31, 46.88, 43.21, 48.6, 44.82, 42.41, 47.69, 45.01, 46.39, 47.61, 42.81, 42.46, 45.4, 52.51, 48.91, 47.94, 48.97, 48.27, 44.72, 46.28, 45.4, 45.6, 46.75, 35.55, 32.62, 41.31, 47.91, 44.76, 50.91, 47.26, 45.79, 48.14, 48.6, 55.44, 49.86, 47.87, 44.47, 47.29, 51.51, 47.93, 54.23, 59.75, 61.61, 65.44, 71.35, 66.79, 65.72, 57.83, 59.7, 61.25, 65.67, 65.79, 63.64, 69.82, 64.12, 65.58, 59.37, 55.46, 54.43, 58.99, 63.98, 67.84, 68.03, 72.37, 69.3, 67.75, 67.8, 67.29, 69.46, 59.37, 59.48, 58.18, 56.86, 60.95, 62.14, 56.36, 62.75, 62.27, 62.34, 65.82, 73.35, 72.91, 72.06, 65.82, 67.43, 62.14, 55.7, 59.57, 57.7, 52.91, 47.47, 45.42, 44.13, 47.03, 50.8, 49.96, 46.02, 44.63, 44.28, 46.5, 38.46, 42.15, 47.35, 48.61, 49.13, 45.39, 37.45, 36.61, 38.88, 49.47, 50.95, 53.51, 56.79, 65.35, 68.01, 71.82, 70.37, 74.93, 75.28, 74.26, 75.66, 76.41, 79.68, 70.17, 61.82, 59.08, 59.33, 69.98, 70.74, 76.29, 68.66, 74.96, 65.62, 63.97, 64.89, 65.81, 66.39, 61.5, 64.48, 64.66, 55.44, 54.22, 46.32, 45.93, 50.76, 55.9, 60.55, 62.89, 61.11, 59.76, 63.71, 60.53, 61.01, 63.53, 64.63, 64.1, 55.25, 54.04, 51.22, 42.66, 44.31, 46.2, 51.33, 53.55, 60.54]}]}</script><p class="source">Source: Yahoo Finance price history (computed)</p></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Indicator</th><th scope="col">Value</th><th scope="col">Signal</th></tr></thead><tbody><tr><td>RSI (14-day)</td><td>60.5</td><td class="fill-warn">⚠️ 55–70</td></tr><tr><td>RSI direction</td><td>↑ (42.7 five sessions ago)</td><td>Recovering — already through the sweet spot</td></tr><tr><td>Higher lows in price?</td><td>Yes (last 20 vs prior 20 sessions; Nov 20 $625.59 → Dec 15 $639.88)</td><td>Stabilizing / trending</td></tr><tr><td>Price back above 50-DMA?</td><td>Yes (+4.3%)</td><td>Confirmed</td></tr><tr><td>MACD (daily, 12/26/9)</td><td>3.84 vs signal 5.15 — below signal but turning up (from 2.48 on Dec 18)</td><td>Flattening → bullish cross pending</td></tr><tr><td>VIX</td><td>17.39 (Dec 18 close; ~26 on Dec 10)</td><td class="fill-good">✅ &lt;20</td></tr><tr><td>S&amp;P 500 vs 200-DMA</td><td>SPY −0.4% vs a rising 200-DMA</td><td class="fill-warn">Correction edge — on the line</td></tr><tr><td>CNN Fear &amp; Greed</td><td>40/100 (Dec 18)</td><td class="fill-warn">⚠️ 40–60 (edge of Fear)</td></tr><tr><td>AAII Bulls / Bears</td><td>42.7% / 34.7% (week ending Dec 2)</td><td class="fill-warn">⚠️ not fearful</td></tr><tr><td>Put/Call Ratio</td><td>N/A — no current reading sourced</td><td>—</td></tr></tbody></table></div><p class="source">Source: RSI / MACD (Moving Average Convergence Divergence) computed from Yahoo Finance price history; SPY 200-DMA computed from Yahoo Finance; VIX &amp; CNN F&amp;G: aktiencheck.de Dec 21, 2026; AAII Sentiment Survey Dec 2026 (market readings shared with same-day V/AXP technical runs)</p>
+<p class="source">Source: Sources: <a href="https://aktiencheck.de/en/artikel/angst-und-gier-index-heute-21-12-2026">aktiencheck.de — Fear &amp; Greed Dec 21, 2026</a> · <a href="https://www.aaii.com/latest/article/580226-aaii-sentiment-survey-optimism-lags">AAII Sentiment Survey</a> · <a href="https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/">247wallst VIX Dec 11, 2026</a></p>
+<h2 id="staged-accumulation-framework">Staged Accumulation Framework</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">When</th><th scope="col">Trigger</th><th scope="col">Suggested Sizing</th></tr></thead><tbody><tr><td><strong>Tranche 1</strong></td><td>Pullback to $625–$630 (Nov 20 low; 50-DMA will have risen toward it) with RSI 40–50, or Setup Score ≥3</td><td>25% of intended position</td></tr><tr><td><strong>Tranche 2</strong></td><td>Core zone $600–$610 (100-DMA $608.98, Oct 27 low $609.85, valuation&#x27;s &quot;below ~$600&quot; / ~26x FY2027E) holding on a closing basis; RSI back above 50</td><td>Another 40%</td></tr><tr><td><strong>Tranche 3</strong></td><td>Shelf holds for 2+ weeks and price reclaims the 50-DMA with the S&amp;P 500 back above its 200-DMA; or a based breakout above $682 after a ≥4-week consolidation</td><td>Remaining 35%</td></tr></tbody></table></div><p class="source">Source: Levels: Yahoo Finance price history (computed); valuation thresholds from component 7 (Dec 23, 2026)</p>
+<ul class="bullets"><li>If the stock advances 15%+ (to ~$775) before Tranche 1 triggers, stand down — that is ~33x FY2027E, above the $710 target and the DCF bull-path pricing.</li><li>Blended entry ~$615 vs stop $590 and target $710 = 3.8 : 1 risk/reward; at spot it is 0.43 : 1.</li></ul>
+<h2 id="what-could-go-wrong">What Could Go Wrong</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Risk</th><th scope="col">Watch For</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Trend break</td><td>Closes below $590 for 2+ weeks (under the 100-DMA $608.98 and the Oct breakout shelf $589–$595); later the 200-DMA ($557.76)</td><td>Exit tranches; reassess</td></tr><tr><td>Business deterioration</td><td>Q4 2026 print (late Jan): revenue/EPS miss vs Q4E EPS $5.11 (already cut for the Q3 pull-forward); rebates outgrowing network revenue (+18% vs +11%)</td><td>Re-check fundamental thesis</td></tr><tr><td>Regulatory headline gap</td><td>Credit Card Competition Act (CCCA) routing progress; interchange litigation (&gt;$1B unreserved claims vs $262M accrued)</td><td>Size down; gaps can skip the stop</td></tr><tr><td>Macro shock</td><td>VIX &gt;40, S&amp;P −20%; S&amp;P failing to reclaim its 200-DMA</td><td>Size down; wait for stability</td></tr><tr><td>Missed entry</td><td>Leadership persists, no pullback below $630</td><td>Accept it — price at fair value is not our trade</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance price history (computed); fundamental items from components 3, 4 and 7 (Dec 23, 2026)</p>
+<ul class="bullets"><li><strong>Soft stop:</strong> sustained close below the 200-DMA ($557.76, rising) = pause accumulation and reassess; the hard stop for any position is a 2-week close below $590, matching the valuation stop.</li></ul>
+<h2 id="variant-view-consensus-vs-our-read">Variant View — Consensus vs. Our Read</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Debate</th><th scope="col">Consensus / Sell-Side</th><th scope="col">Our Read</th></tr></thead><tbody><tr><td>Breakout to new highs: buy now or wait?</td><td>Momentum leader, Strong Buy consensus (40 analysts), mean target $734.78 (+9.0%) [Yahoo] — buy the breakout</td><td>Wait: +20.9% over the 200-DMA and 0.5% off the high with only +5.3% to our $710 target; the 100-DMA ($609) is −9.7% away and is where the stock re-rated from in October</td></tr><tr><td>Defensive leadership vs a wobbling market</td><td>With the S&amp;P −0.4% under its 200-DMA, payments are the safe haven; the bid persists</td><td>The +25.3 pt 3M outperformance is the risk — a crowded relative trade reverses fastest when the S&amp;P recovers and money rotates back to beta; MA&#x27;s beta 0.75 cuts both ways</td></tr><tr><td>Is the Dec 15 dip the low?</td><td>Higher low ($639.88 vs $625.59) confirms the uptrend</td><td>Agreed on trend — the tape is not the bear case. But the next dip, not this rally, offers a ≥3 : 1 entry</td></tr></tbody></table></div><p class="source">Source: Yahoo Finance (consensus target, beta, price history computed); valuation component 7 (Dec 23, 2026)</p>
+<div class="edge"><strong>The edge:</strong> The tape is pricing MA as the defensive leader at the same moment the reverse DCF says price already embeds consensus 12.7% FCF growth — momentum has no valuation cushion left, so we let the uptrend bring the stock back to the $600–$630 shelf where tape support and the ~26x FY2027E fundamental entry coincide.</div>
+<p><strong>Note:</strong> The technical setup confirms the crowd&#x27;s long trend; we do not fade it. Our variance is timing and price, not direction — a crowded-long, extended setup is a risk warning, not a short.</p>
+<h2 id="verdict">Verdict</h2>
+<div class="callout verdict neutral"><div class="signal"><span class="badge neutral"><span class="dot"></span>PASS</span> Conviction 4 / 10</div><div class="call-strip"><div class="stat"><div class="label">Current Price</div><div class="value">$674.13 (Yahoo Finance, Dec 23, 2026)</div></div><div class="stat"><div class="label">Trend</div><div class="value">Up</div></div><div class="stat"><div class="label">Market Regime</div><div class="value">Cautious (VIX 17.39; S&amp;P −0.4% vs 200-DMA)</div></div><div class="stat"><div class="label">Sentiment</div><div class="value">Neutral-to-Fear (F&amp;G 40; AAII bulls 42.7%)</div></div><div class="stat"><div class="label">Setup Score</div><div class="value"><strong>1 / 5</strong></div></div><div class="stat"><div class="label">Entry / Add Zone</div><div class="value">$600–$630 (starter $625–$630 at Nov 20 low / rising 50-DMA; core $600–$610 at 100-DMA / Oct 27 low / valuation&#x27;s start-below-$600)</div></div><div class="stat"><div class="label">Stop / Invalidation</div><div class="value">$590 (close below for 2+ weeks) — same as valuation stop; −12.5% from spot</div></div><div class="stat"><div class="label">Risk/Reward at entry</div><div class="value">3.8 : 1 at ~$615 blended (target $710, stop $590); 0.43 : 1 at spot</div></div><div class="stat"><div class="label">What to Do</div><div class="value"><strong>Wait</strong></div></div></div><ul class="bullets"><li><strong>Position sizing:</strong> zero at $674; 25% starter on a $625–$630 test with RSI 40–50, scale to 65% in $600–$610, final 35% only after the shelf holds 2+ weeks or a based breakout with the S&amp;P back above its 200-DMA.</li><li><strong>Biggest risk to watch:</strong> no pullback comes — MA&#x27;s defensive leadership keeps compounding while we wait; acceptable given only +5.3% to fair value.</li><li><strong>Summary:</strong> Strong, aligned uptrend but extended (+20.9% vs 200-DMA, setup 1/5) and already at the $710 fair value — wait for $600–$630 where tape support and the fundamental buy zone agree. A 2-week close below $590 invalidates the uptrend thesis.</li></ul><p class="source">Source: Yahoo Finance price history (computed); target $710 and stop $590 from valuation component 7</p><div class="scale">Conviction scale: 9–10 = highest-conviction book position · 7–8 = high · 5–6 = moderate/starter · 3–4 = low/watchlist · 1–2 = avoid or short candidate</div></div>
+<footer class="disclaimer">This analysis was generated by AI with human instructions. It is provided for informational purposes only and does not constitute investment advice. Past performance is not indicative of future results. Always conduct your own research and consult a qualified financial advisor before making any investment decisions.</footer>
+</main>
+</div>
+<script>/* Interactive layer for the HTML reports (inlined by report_renderer.py). No dependencies. */
+(function () {
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---------- theme ----------
+  function storedTheme() { try { return localStorage.getItem("report-theme"); } catch (e) { return null; } }
+  function storeTheme(t) { try { localStorage.setItem("report-theme", t); } catch (e) { /* private mode */ } }
+  var initial = storedTheme();
+  if (initial) document.documentElement.setAttribute("data-theme", initial);
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function labelToggle(btn) { btn.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode"; }
+  document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+    labelToggle(btn);
+    btn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      storeTheme(next);
+      labelToggle(btn);
+      redrawAll();
+    });
+  });
+
+  // ---------- collapsible side panel ----------
+  // The "toc-collapsed" class lives on <html>; a tiny script in <head> restores it before first paint.
+  (function () {
+    var toc = document.querySelector(".shell:not(.wide) > .toc");
+    if (!toc) return;   // wide layout has no side panel
+    var root = document.documentElement;
+    function stored() { try { return localStorage.getItem("toc-collapsed") === "1"; } catch (e) { return false; } }
+    function store(v) { try { localStorage.setItem("toc-collapsed", v ? "1" : "0"); } catch (e) { /* private mode */ } }
+    var hide = document.createElement("button");
+    hide.type = "button"; hide.className = "toc-toggle"; hide.textContent = "‹ Hide panel";
+    hide.title = "Hide the side panel"; hide.setAttribute("aria-expanded", "true");
+    toc.insertBefore(hide, toc.firstChild);
+    var show = document.createElement("button");
+    show.type = "button"; show.className = "toc-expand"; show.textContent = "☰";
+    show.title = "Show the side panel"; show.setAttribute("aria-label", "Show the side panel");
+    show.setAttribute("aria-expanded", "false");
+    document.body.appendChild(show);
+    function set(collapsed, persist) {
+      root.classList.toggle("toc-collapsed", collapsed);
+      hide.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      show.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      if (persist) store(collapsed);
+    }
+    hide.addEventListener("click", function () { set(true, true); });
+    show.addEventListener("click", function () { set(false, true); });
+    set(stored(), false);
+  })();
+
+  // ---------- number formatting (mirrors doc_utils.fmt_value) ----------
+  function fmtUSD(v, compact) {
+    if (v === null || v === undefined) return "N/A";
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (compact) {
+      if (a >= 1e9) return s + "$" + trim(a / 1e9) + "B";
+      if (a >= 1e6) return s + "$" + trim(a / 1e6) + "M";
+      if (a >= 1e3) return s + "$" + trim(a / 1e3) + "K";
+      return s + "$" + trim(a);
+    }
+    if (a >= 1e9) return s + "$" + (a / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(1) + "M";
+    if (a >= 1e3) return s + "$" + (a / 1e3).toFixed(1) + "K";
+    return s + "$" + a.toFixed(2);
+  }
+  function trim(x) { return (Math.round(x * 10) / 10).toString(); }
+  function formatter(unit, compact) {
+    if (unit === "usd") return function (v) { return fmtUSD(v, compact); };
+    if (unit === "pct") return function (v) { return v === null ? "N/A" : (compact ? trim(v) : v.toFixed(1)) + "%"; };
+    if (unit === "x") return function (v) { return v === null ? "N/A" : v.toFixed(compact ? 1 : 2) + "x"; };
+    if (unit === "price") return function (v) { return v === null ? "N/A" : "$" + v.toFixed(2); };
+    return function (v) { return v === null ? "N/A" : (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : trim(v)); };
+  }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function catLabel(c, long) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c);
+    if (!m) return c;
+    return long ? MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : MONTHS[+m[2] - 1] + " '" + m[1].slice(2);
+  }
+
+  // ---------- svg helpers ----------
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, str, attrs) {
+    var t = el("text", Object.assign({ x: x, y: y }, attrs || {}), parent);
+    t.textContent = str;
+    return t;
+  }
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function niceTicks(lo, hi, count) {
+    if (lo === hi) { hi = lo + 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / count)));
+    var err = (count * step) / span;
+    if (err <= 0.15) step *= 10; else if (err <= 0.35) step *= 5; else if (err <= 0.75) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, out = [];
+    for (var v = t0; v <= t1 + step / 2; v += step) out.push(Math.abs(v) < step / 1e6 ? 0 : v);
+    return out;
+  }
+  // A bar with a 4px rounded data-end, square at the baseline.
+  function barPath(x, w, yBase, yTip) {
+    var r = Math.min(4, w / 2, Math.abs(yBase - yTip));
+    if (yTip <= yBase) {
+      return "M" + x + "," + yBase + "V" + (yTip + r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+        "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip + r) + "V" + yBase + "Z";
+    }
+    return "M" + x + "," + yBase + "V" + (yTip - r) + "Q" + x + "," + yTip + " " + (x + r) + "," + yTip +
+      "H" + (x + w - r) + "Q" + (x + w) + "," + yTip + " " + (x + w) + "," + (yTip - r) + "V" + yBase + "Z";
+  }
+
+  // A series can borrow another slot's color (`slot`, 1-based) and be drawn faded (`faded`, e.g. consensus).
+  function colorOf(s, i) { return "var(--series-" + (s.slot || i + 1) + ")"; }
+
+  // Date categories: label the first point of every k-th month so labels never crowd.
+  function dateTicks(cats, width) {
+    var idx = [], lastKey = null;
+    cats.forEach(function (c, i) {
+      var m = /^(\d{4})-(\d{2})/.exec(c);
+      if (!m) return;
+      var key = m[1] + m[2];
+      if (key !== lastKey) { idx.push(i); lastKey = key; }
+    });
+    var maxLabels = Math.max(2, Math.floor(width / 72)), k = 1;
+    while (idx.length / k > maxLabels) k++;
+    return idx.filter(function (_, j) { return j % k === 0; });
+  }
+
+  // ---------- tooltip ----------
+  function tooltip(canvas) {
+    var tip = document.createElement("div");
+    tip.className = "tooltip";
+    tip.setAttribute("role", "status");
+    canvas.appendChild(tip);
+    return {
+      show: function (head, rows, x, y) {
+        tip.replaceChildren();
+        var h = document.createElement("div"); h.className = "tt-head"; h.textContent = head; tip.appendChild(h);
+        rows.forEach(function (r) {
+          var row = document.createElement("div"); row.className = "tt-row";
+          if (r.color) { var k = document.createElement("span"); k.className = "tt-key"; k.style.background = r.color; row.appendChild(k); }
+          var v = document.createElement("span"); v.className = "tt-val"; v.textContent = r.value; row.appendChild(v);
+          var n = document.createElement("span"); n.className = "tt-name"; n.textContent = r.name; row.appendChild(n);
+          if (r.note) { var o = document.createElement("span"); o.className = "tt-note"; o.textContent = "· " + r.note; row.appendChild(o); }
+          tip.appendChild(row);
+        });
+        tip.classList.add("show");
+        var cw = canvas.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = x + 14; if (left + tw > cw) left = Math.max(0, x - tw - 14);
+        tip.style.left = left + "px";
+        tip.style.top = Math.max(0, y - th / 2) + "px";
+      },
+      hide: function () { tip.classList.remove("show"); }
+    };
+  }
+
+  // ---------- data table view ----------
+  function dataTable(fig, data) {
+    var det = document.createElement("details"); det.className = "viz-data";
+    var sum = document.createElement("summary"); sum.textContent = "Show data"; det.appendChild(sum);
+    var wrap = document.createElement("div"); wrap.className = "table-wrap";
+    var tbl = document.createElement("table"), thead = tbl.createTHead(), hr = thead.insertRow(), body = tbl.createTBody();
+    var f = formatter(data.unit, false);
+    function th(t, num) { var c = document.createElement("th"); c.textContent = t; if (num) c.className = "num"; hr.appendChild(c); }
+    if (data.kind === "waterfall") {
+      th("Step"); th("Value", true);
+      data.steps.forEach(function (s) {
+        var r = body.insertRow(); r.insertCell().textContent = s.label;
+        var c = r.insertCell(); c.className = "num"; c.textContent = f(s.value);
+      });
+    } else {
+      th("Period");
+      data.series.forEach(function (s) { th(s.name, true); });
+      if (data.overlay) th(data.overlay.name, true);
+      if (data.category_notes) th("Note");
+      var step = data.categories.length > 60 ? 5 : 1;   // daily series: every 5th session keeps the table readable
+      data.categories.forEach(function (cat, i) {
+        if (step > 1 && (data.categories.length - 1 - i) % step !== 0) return;
+        var r = body.insertRow(); r.insertCell().textContent = catLabel(cat, true);
+        data.series.forEach(function (s) {
+          var c = r.insertCell(); c.className = "num";
+          c.textContent = s.values[i] === null ? "—" : f(s.values[i]) + (s.notes && s.notes[i] ? " (" + s.notes[i] + ")" : "");
+        });
+        if (data.overlay) {
+          var oc = r.insertCell(), ovv = data.overlay.points[i]; oc.className = "num";
+          oc.textContent = ovv === null ? "—" : formatter(data.overlay.unit || "price", false)(ovv);
+        }
+        if (data.category_notes) r.insertCell().textContent = data.category_notes[i] || "";
+      });
+    }
+    wrap.appendChild(tbl); det.appendChild(wrap); fig.appendChild(det);
+  }
+
+  // ---------- legend ----------
+  function legend(cap, data, state, kind, redraw) {
+    var box = document.createElement("div"); box.className = "legend";
+    var f = formatter(data.unit, false);
+    data.series.forEach(function (s, i) {
+      var b = document.createElement("button"); b.type = "button";
+      b.setAttribute("aria-pressed", "true");
+      var sw = document.createElement("span"); sw.className = "swatch" + (kind === "line" ? " line" : "");
+      sw.style.background = colorOf(s, i); if (s.faded) sw.style.opacity = "0.45"; b.appendChild(sw);
+      var name = document.createElement("span"); name.textContent = s.name; b.appendChild(name);
+      var last = null;
+      for (var k = s.values.length - 1; k >= 0; k--) if (s.values[k] !== null) { last = s.values[k]; break; }
+      if (data.legend_latest !== false) { var lv = document.createElement("span"); lv.className = "latest"; lv.textContent = f(last); b.appendChild(lv); }
+      b.title = "Click to hide or show " + s.name;
+      b.addEventListener("click", function () {
+        var visibleCount = state.visible.filter(Boolean).length;
+        if (state.visible[i] && visibleCount === 1) return;   // keep at least one series
+        state.visible[i] = !state.visible[i];
+        b.setAttribute("aria-pressed", String(state.visible[i]));
+        redraw();
+      });
+      box.appendChild(b);
+    });
+    if (data.overlay) {
+      var ov = data.overlay, ob = document.createElement("button"); ob.type = "button"; ob.setAttribute("aria-pressed", "true");
+      var osw = document.createElement("span"); osw.className = "swatch line";
+      osw.style.background = "var(--series-" + (ov.slot || 7) + ")"; ob.appendChild(osw);
+      var on = document.createElement("span"); on.textContent = ov.name + " (right axis)"; ob.appendChild(on);
+      var olast = ov.daily ? ov.daily.y[ov.daily.y.length - 1] : null;
+      if (olast === null) for (var q = ov.points.length - 1; q >= 0; q--) if (ov.points[q] !== null) { olast = ov.points[q]; break; }
+      var olv = document.createElement("span"); olv.className = "latest"; olv.textContent = formatter(ov.unit || "price", false)(olast); ob.appendChild(olv);
+      ob.title = "Latest value; click to hide or show " + ov.name;
+      ob.addEventListener("click", function () {
+        state.overlay = !state.overlay;
+        ob.setAttribute("aria-pressed", String(state.overlay));
+        redraw();
+      });
+      box.appendChild(ob);
+    }
+    cap.appendChild(box);
+  }
+
+  // ---------- bar & line charts ----------
+  var CHAR_W = 6.3;   // approx. width of one point-label character (10.5px semibold)
+  function pointLabel(parent, x, y, str, attrs) {
+    return text(parent, x, y, str, Object.assign({ "text-anchor": "middle", class: "point-label" }, attrs || {}));
+  }
+  function drawSeriesChart(canvas, data, state, tip) {
+    var kind = data.kind;
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(420, Math.max(260, W * 0.44)));
+    var shown = data.series.map(function (s, i) { return { s: s, i: i }; }).filter(function (o) { return state.visible[o.i]; });
+    var n = data.categories.length;
+    var ov = kind === "bar" && data.overlay && state.overlay ? data.overlay : null;
+    var fLabel = formatter(data.unit, true), fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    // line labels: every point when there is room; otherwise a thinned set (one series) or end labels (several)
+    var lineMode = null;
+    var m = { top: 16, right: 16, bottom: 34, left: 62 };
+    if (ov) m.right = 64;
+    if (data.category_dates) m.bottom += 14;   // second axis line: period-end date
+    if (kind === "line") {
+      lineMode = (W - m.left - m.right) / n >= 44 ? "all" : shown.length === 1 ? "thin" : "end";
+      if (lineMode === "end") {
+        var longest = 0;
+        shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) longest = Math.max(longest, fLabel(v).length); }); });
+        m.right = Math.max(m.right, longest * CHAR_W + 14);
+      }
+    }
+    var ih = H - m.top - m.bottom, iw = W - m.left - m.right, band = iw / n;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var vals = [];
+    shown.forEach(function (o) { o.s.values.forEach(function (v) { if (v !== null) vals.push(v); }); });
+    var lo = Math.min.apply(null, vals.concat(kind === "bar" ? [0] : [])), hi = Math.max.apply(null, vals.concat(kind === "bar" ? [0] : []));
+    (data.refs || []).forEach(function (r) { lo = Math.min(lo, r.value); hi = Math.max(hi, r.value); });
+    if (kind === "line") { var pad = (hi - lo) * 0.06 || 1, floor0 = lo >= 0; lo -= pad; hi += pad; if (floor0 && lo < 0) lo = 0; }
+    var fixed = data.y_min != null && data.y_max != null;
+    if (data.y_min != null) lo = data.y_min;
+    if (data.y_max != null) hi = data.y_max;
+    var ticks = niceTicks(lo, hi, 5);
+    if (fixed) ticks = ticks.filter(function (t) { return t >= lo && t <= hi; });
+    else if (kind === "bar") { lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]); }
+    else { lo = ticks[0]; hi = ticks[ticks.length - 1]; }
+
+    // bar geometry, then the label room it needs (labels turn vertical when wider than a bar)
+    var k = shown.length, gap = 2, bw = 0, groupW = 0, rotate = false, padTop = 0, padBottom = 0;
+    if (kind === "bar") {
+      bw = Math.max(3, Math.min(24, (band * 0.72 - gap * (k - 1)) / k));
+      groupW = bw * k + gap * (k - 1);
+      var maxChars = 0, anyNeg = false, anyPos = false;
+      shown.forEach(function (o) { o.s.values.forEach(function (v) {
+        if (v === null) return;
+        maxChars = Math.max(maxChars, fLabel(v).length);
+        if (v < 0) anyNeg = true; else anyPos = true;
+      }); });
+      rotate = maxChars * CHAR_W > (k === 1 ? band * 0.9 : bw + gap + 2);   // room = distance to the neighbouring bar
+      var room = rotate ? maxChars * CHAR_W + 8 : 16;
+      padTop = anyPos ? room : 0; padBottom = anyNeg ? room : 0;
+    } else if (lineMode === "all") { padTop = 14; padBottom = 14; }
+    var ovBand = 0;
+    var yTop = m.top + ovBand + padTop, yBot = m.top + ih - padBottom;
+    function y(v) { return yBot - ((v - lo) / (hi - lo)) * (yBot - yTop); }
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      if (t < lo - 1e-9 || t > hi + 1e-9) return;
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 && kind === "bar" ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var labelIdx, isDates = n > 40 && /^\d{4}-\d{2}-\d{2}$/.test(data.categories[0]);
+    if (isDates) labelIdx = dateTicks(data.categories, iw);
+    else {
+      var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 70))));
+      labelIdx = data.categories.map(function (_, i) { return i; }).filter(function (i) { return i % every === 0; });
+    }
+    labelIdx.forEach(function (i) {
+      text(g, m.left + band * (i + 0.5), m.top + ih + 18, catLabel(data.categories[i]), { "text-anchor": "middle" });
+      if (data.category_dates && data.category_dates[i]) text(g, m.left + band * (i + 0.5), m.top + ih + 33, "(" + data.category_dates[i] + ")", { "text-anchor": "middle" });
+    });
+    (data.refs || []).forEach(function (r) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(r.value), y2: y(r.value), class: "refline" }, g);
+      if (r.label) text(g, W - m.right - 4, y(r.value) - 5, r.label, { "text-anchor": "end", class: "ref-label" });
+    });
+    var marks = el("g", {}, svg), labels = el("g", {}, svg);
+    if (kind === "bar") {
+      shown.forEach(function (o, j) {
+        o.s.values.forEach(function (v, i) {
+          if (v === null) return;
+          var x = m.left + band * i + (band - groupW) / 2 + j * (bw + gap), cx = x + bw / 2, tipY = y(v);
+          el("path", { d: barPath(x, bw, y(0), tipY), fill: colorOf(o.s, o.i), "fill-opacity": o.s.faded ? 0.45 : 1 }, marks);
+          var neg = v < 0, ly = neg ? tipY + 4 : tipY - 4;
+          if (rotate) pointLabel(labels, cx, ly, fLabel(v), { "text-anchor": neg ? "end" : "start",
+            transform: "rotate(-90 " + cx + " " + ly + ")", dy: "0.35em" });
+          else pointLabel(labels, cx, neg ? tipY + 13 : tipY - 5, fLabel(v));
+        });
+      });
+    } else {
+      var ends = [];
+      shown.forEach(function (o) {
+        var d = "", pen = false, color = colorOf(o.s, o.i), last = -1;
+        o.s.values.forEach(function (v, i) {
+          if (v === null) { pen = false; return; }
+          d += (pen ? "L" : "M") + (m.left + band * (i + 0.5)) + "," + y(v); pen = true; last = i;
+        });
+        el("path", { d: d, fill: "none", stroke: color, "stroke-width": o.s.width || 2,
+          "stroke-opacity": o.s.faded ? 0.6 : 1, "stroke-dasharray": o.s.dashed ? "6 4" : "none",
+          "stroke-linejoin": "round", "stroke-linecap": "round" }, marks);
+        if (last < 0) return;
+        var pts;
+        if (lineMode === "all") pts = o.s.values.map(function (_, i) { return i; });
+        else if (lineMode === "thin") {
+          var minGap = Math.ceil(56 / band);
+          pts = (isDates ? labelIdx.slice() : o.s.values.map(function (_, i) { return i; }).filter(function (i) { return (last - i) % minGap === 0; }))
+            .filter(function (i) { return last - i >= minGap; });
+          pts.push(last);
+        } else pts = [last];
+        pts.forEach(function (i) {
+          var v = o.s.values[i];
+          if (v === null) return;
+          var px = m.left + band * (i + 0.5), py = y(v);
+          el("circle", { cx: px, cy: py, r: i === last ? 4 : 3, fill: color, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          if (lineMode === "end") { ends.push({ y: py, v: v, color: color }); return; }
+          // with several series, the highest value at a point labels above and the rest below
+          var below = false;
+          if (shown.length > 1) shown.forEach(function (p) { var w = p.s.values[i]; if (p !== o && w !== null && w > v) below = true; });
+          var ty = below ? py + 15 : Math.max(m.top + 8, py - 8);
+          pointLabel(labels, Math.min(W - m.right - 14, Math.max(m.left + 14, px)), ty, fLabel(v), { style: "fill:" + color });
+        });
+      });
+      // end labels in the right margin, nudged apart so they never collide
+      ends.sort(function (a, b) { return a.y - b.y; });
+      for (var e = 1; e < ends.length; e++) if (ends[e].y - ends[e - 1].y < 13) ends[e].y = ends[e - 1].y + 13;
+      ends.forEach(function (o) {
+        pointLabel(labels, W - m.right + 8, o.y + 4, fLabel(o.v), { "text-anchor": "start", style: "fill:" + o.color });
+      });
+    }
+    // overlay: its own right-hand axis in the band above the bars (the income trend's share price)
+    var y2 = null, fOv = null, color2 = null;
+    if (ov) {
+      fOv = formatter(ov.unit || "price", false);
+      color2 = "var(--series-" + (ov.slot || 7) + ")";
+      var pv = ov.points.filter(function (v) { return v !== null; }).concat(ov.daily ? ov.daily.y : []);
+      if (pv.length) {
+        var t2 = niceTicks(Math.min.apply(null, pv), Math.max.apply(null, pv), 3), lo2 = t2[0], hi2 = t2[t2.length - 1];
+        var top2 = yTop, bot2 = yBot;
+        y2 = function (v) { return bot2 - ((v - lo2) / (hi2 - lo2 || 1)) * (bot2 - top2); };
+        var fT2 = formatter(ov.unit || "price", true);
+        t2.forEach(function (t) {
+          text(g, W - m.right + 8, y2(t) + 4, (ov.unit || "price") === "price" ? "$" + trim(t) : fT2(t),
+            { "text-anchor": "start", class: "axis2", style: "fill:" + color2 });
+        });
+        el("line", { x1: W - m.right + 2, x2: W - m.right + 2, y1: y2(hi2), y2: y2(lo2), stroke: color2, "stroke-width": 1, "stroke-opacity": 0.5 }, g);
+        var ox = function (c) { return m.left + band * (c + 0.5); };
+        if (ov.daily && ov.daily.x.length) {
+          var d2 = "";
+          ov.daily.x.forEach(function (c, j) { d2 += (j ? "L" : "M") + ox(c).toFixed(1) + "," + y2(ov.daily.y[j]).toFixed(1); });
+          el("path", { d: d2, fill: "none", stroke: color2, "stroke-width": 1.4, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, marks);
+          var lx = ox(ov.daily.x[ov.daily.x.length - 1]), lyv = ov.daily.y[ov.daily.y.length - 1];
+          el("circle", { cx: lx, cy: y2(lyv), r: 4.5, fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+          var lt = ov.daily.last_label || fOv(lyv);
+          // keep the tag clear of the price line: try above, higher, below, then left of the end point
+          var tw = lt.length * CHAR_W, tx = Math.min(W - m.right - tw / 2, lx), ty = y2(lyv) - 9;
+          var cands = [[0, -9], [0, -30], [0, 24], [-tw * 0.8, -9], [-tw * 0.8, 24], [-tw * 1.6, -30]], bestC = null;
+          for (var ci = 0; ci < cands.length; ci++) {
+            var cxx = tx + cands[ci][0], cyy = y2(lyv) + cands[ci][1], hits = 0;
+            ov.daily.x.forEach(function (c, j) {
+              var px_ = ox(c), py_ = y2(ov.daily.y[j]);
+              if (Math.abs(px_ - cxx) < tw / 2 + 4 && py_ > cyy - 14 && py_ < cyy + 6) hits++;
+            });
+            if (!bestC || hits < bestC.hits) bestC = { hits: hits, dx: cands[ci][0], dy: cands[ci][1] };
+            if (!hits) break;
+          }
+          pointLabel(labels, Math.max(m.left + tw / 2, tx + bestC.dx), y2(lyv) + bestC.dy, lt, { style: "fill:" + color2, class: "point-label price-tag" });
+        }
+        ov.points.forEach(function (v, i) {
+          if (v === null) return;
+          var cx = ox(i), cy = y2(v), s = 5;
+          el("path", { d: "M" + cx + "," + (cy - s) + "L" + (cx + s) + "," + cy + "L" + cx + "," + (cy + s) + "L" + (cx - s) + "," + cy + "Z",
+            fill: color2, stroke: "var(--surface)", "stroke-width": 1.5 }, marks);
+        });
+      }
+    }
+    // hover layer
+    var hover = el("g", {}, svg), hl = null, cross = null, active = -1;
+    if (kind === "bar") hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    else cross = el("line", { class: "crosshair", y1: m.top, y2: m.top + ih, visibility: "hidden" }, hover);
+    if (hl) marks.parentNode.insertBefore(hover, marks);
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i;
+      var cx = m.left + band * (i + 0.5);
+      if (hl) { hl.setAttribute("x", m.left + band * i); hl.classList.add("active"); }
+      if (cross) { cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible"); }
+      var rows = shown.map(function (o) {
+        return { color: colorOf(o.s, o.i), value: fVal(o.s.values[i]), name: o.s.name,
+          note: o.s.notes ? o.s.notes[i] : null };
+      });
+      if (y2 && ov.points[i] !== null) rows.push({ color: color2, value: fOv(ov.points[i]), name: ov.name + " (period-end close)" });
+      var scale = canvas.clientWidth / W;
+      rows = rows.filter(function (r) { return r.value !== "N/A"; });
+      var head = catLabel(data.categories[i], true) + (data.category_notes && data.category_notes[i] ? " · " + data.category_notes[i] : "");
+      tip.show(head, rows, cx * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; if (hl) hl.classList.remove("active"); if (cross) cross.setAttribute("visibility", "hidden"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width);
+      var i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- waterfall ----------
+  function drawWaterfall(canvas, data, state, tip) {
+    var W = Math.max(320, canvas.clientWidth), H = Math.round(Math.min(340, Math.max(220, W * 0.36)));
+    var m = { top: 26, right: 16, bottom: 34, left: 62 };
+    var iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", tabindex: "0",
+      "aria-label": data.title + " — use left and right arrow keys to read values" });
+    var run = 0, bars = data.steps.map(function (s) {
+      var from = s.total ? 0 : run, to = s.total ? s.value : run + s.value;
+      run = to;
+      return { s: s, from: from, to: to };
+    });
+    var pts = [0];
+    bars.forEach(function (b) { pts.push(b.from, b.to); });
+    var ticks = niceTicks(Math.min.apply(null, pts), Math.max.apply(null, pts), 5);
+    var lo = ticks[0], hi = ticks[ticks.length - 1];
+    function y(v) { return m.top + ih - ((v - lo) / (hi - lo)) * ih; }
+    var fTick = formatter(data.unit, true), fVal = formatter(data.unit, false);
+    var g = el("g", {}, svg);
+    ticks.forEach(function (t) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), class: t === 0 ? "baseline" : "gridline" }, g);
+      text(g, m.left - 8, y(t) + 4, fTick(t), { "text-anchor": "end" });
+    });
+    var n = bars.length, band = iw / n, bw = Math.min(64, band * 0.5);
+    var hover = el("g", {}, svg), hl = el("rect", { class: "band-hit", y: m.top, height: ih, width: band }, hover);
+    var marks = el("g", {}, svg);
+    bars.forEach(function (b, i) {
+      var x = m.left + band * i + (band - bw) / 2;
+      var up = b.to >= b.from, color = b.s.total ? (b.to >= 0 ? "var(--pos)" : "var(--neg)") : (up ? "var(--pos)" : "var(--neg)");
+      var top = Math.min(y(b.from), y(b.to)), h = Math.max(1, Math.abs(y(b.from) - y(b.to)));
+      if (b.s.total) el("path", { d: barPath(x, bw, y(0), y(b.to)), fill: color }, marks);
+      else el("rect", { x: x, y: top, width: bw, height: h, rx: 3, fill: color, "fill-opacity": 0.75 }, marks);
+      if (i < n - 1) {
+        var nx = m.left + band * (i + 1) + (band - bw) / 2;
+        el("line", { x1: x + bw, x2: nx, y1: y(b.to), y2: y(b.to), class: "connector" }, marks);
+      }
+      var ly = (b.to >= b.from ? Math.min(y(b.to), y(b.from)) - 8 : Math.max(y(b.to), y(b.from)) + 16);
+      text(marks, x + bw / 2, b.s.total ? (b.to >= 0 ? y(b.to) - 8 : y(b.to) + 16) : ly,
+        (b.s.total || b.s.value < 0 ? "" : "+") + fVal(b.s.total ? b.to : b.s.value), { "text-anchor": "middle", class: "value-label" });
+      text(g, m.left + band * (i + 0.5), H - m.bottom + 18, b.s.label, { "text-anchor": "middle" });
+    });
+    var active = -1;
+    function activate(i) {
+      if (i < 0 || i >= n) return;
+      active = i; hl.setAttribute("x", m.left + band * i); hl.classList.add("active");
+      var b = bars[i], scale = canvas.clientWidth / W;
+      var rows = [{ value: fVal(b.s.total ? b.to : b.s.value), name: b.s.total ? "total" : "change" }];
+      if (!b.s.total) rows.push({ value: fVal(b.to), name: "running total" });
+      tip.show(b.s.label, rows, (m.left + band * (i + 0.5)) * scale, (m.top + ih / 3) * scale);
+    }
+    function clear() { active = -1; hl.classList.remove("active"); tip.hide(); }
+    svg.addEventListener("pointermove", function (e) {
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width), i = Math.floor((x - m.left) / band);
+      if (i >= 0 && i < n) activate(i); else clear();
+    });
+    svg.addEventListener("pointerleave", clear);
+    svg.addEventListener("blur", clear);
+    svg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { activate(Math.min(n - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { activate(active < 0 ? n - 1 : Math.max(0, active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") clear();
+    });
+    return svg;
+  }
+
+  // ---------- chart bootstrap ----------
+  var charts = [];
+  function redrawAll() { charts.forEach(function (c) { c.draw(); }); }
+  document.querySelectorAll("figure.viz[data-chart]").forEach(function (fig) {
+    var data;
+    try { data = JSON.parse(fig.querySelector("script.chart-data").textContent); } catch (e) { return; }
+    var cap = fig.querySelector("figcaption");
+    var canvas = document.createElement("div"); canvas.className = "viz-canvas";
+    fig.insertBefore(canvas, cap.nextSibling);
+    var state = { visible: (data.series || []).map(function () { return true; }), overlay: true };
+    var tip = tooltip(canvas), svg = null;
+    function draw() {
+      var next = data.kind === "waterfall" ? drawWaterfall(canvas, data, state, tip) : drawSeriesChart(canvas, data, state, tip);
+      if (svg) canvas.replaceChild(next, svg); else canvas.insertBefore(next, canvas.firstChild);
+      svg = next;
+    }
+    if (data.series && (data.series.length > 1 || data.overlay)) legend(cap, data, state, data.kind, draw);
+    dataTable(fig, data);
+    var src = fig.querySelector(".source");
+    if (src) fig.appendChild(src);
+    charts.push({ draw: draw });
+    draw();
+    if (window.ResizeObserver) {
+      var lastW = canvas.clientWidth;
+      new ResizeObserver(function () { if (Math.abs(canvas.clientWidth - lastW) > 4) { lastW = canvas.clientWidth; draw(); } }).observe(canvas);
+    }
+  });
+
+  // ---------- sortable tables ----------
+  function parseCell(t) {
+    var s = t.replace(/[−–]/g, "-").replace(/,/g, "");
+    var mm = /(-)?\s*\$?\s*(\d*\.?\d+)\s*([BMK%x×])?/.exec(s);
+    if (!mm) return null;
+    var v = parseFloat(mm[2]);
+    if (mm[1] || /^\s*\(.*\)\s*$/.test(s)) v = -v;
+    var mult = { B: 1e9, M: 1e6, K: 1e3 }[mm[3]];
+    return mult ? v * mult : v;
+  }
+  document.querySelectorAll("table.sortable").forEach(function (tbl) {
+    var heads = tbl.tHead ? tbl.tHead.rows[0].cells : [];
+    Array.prototype.forEach.call(heads, function (th, col) {
+      th.classList.add("sortable");
+      th.tabIndex = 0;
+      function sort() {
+        var dir = th.getAttribute("aria-sort") === "descending" ? "ascending" : "descending";
+        Array.prototype.forEach.call(heads, function (h) { h.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", dir);
+        var body = tbl.tBodies[0], rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function (a, b) {
+          var x = a.cells[col] ? a.cells[col].textContent : "", y2 = b.cells[col] ? b.cells[col].textContent : "";
+          var nx = parseCell(x), ny = parseCell(y2), r;
+          if (nx !== null && ny !== null) r = nx - ny;
+          else if (nx !== null) r = -1; else if (ny !== null) r = 1;
+          else r = x.localeCompare(y2);
+          return dir === "ascending" ? r : -r;
+        });
+        rows.forEach(function (r) { body.appendChild(r); });
+      }
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+    });
+  });
+
+  // ---------- table of contents scroll-spy ----------
+  var links = document.querySelectorAll(".toc a[href^='#']");
+  if (links.length && window.IntersectionObserver) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove("active"); });
+          var a = byId[en.target.id]; if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "0px 0px -70% 0px" });
+    Object.keys(byId).forEach(function (id) { var h = document.getElementById(id); if (h) obs.observe(h); });
+  }
+
+  // ---------- library search ----------
+  var search = document.getElementById("library-search");
+  if (search) {
+    search.addEventListener("input", function () {
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(function (c) {
+        var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        c.style.display = hit ? "" : "none";
+        var det = c.querySelector("details");
+        if (det && q && hit) det.open = true;
+      });
+      document.querySelectorAll(".stage").forEach(function (st) {
+        var any = st.querySelector(".card:not([style*='none'])");
+        st.style.display = !q || any || !st.querySelector(".card") ? "" : "none";
+      });
+    });
+  }
+
+  // ---------- floating back button: click = previous page (or the library), drag = move ----------
+  var fab = document.querySelector(".back-fab");
+  if (fab) {
+    try {
+      var pos = JSON.parse(localStorage.getItem("back-fab-pos") || "null");
+      if (pos) { fab.style.left = pos.x + "px"; fab.style.top = pos.y + "px"; fab.style.bottom = "auto"; }
+    } catch (e) {}
+    var drag = null;
+    fab.addEventListener("pointerdown", function (e) {
+      var r = fab.getBoundingClientRect();
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+      fab.setPointerCapture(e.pointerId);
+    });
+    fab.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 4) drag.moved = true;
+      if (!drag.moved) return;
+      var x = Math.min(Math.max(0, e.clientX - drag.dx), window.innerWidth - fab.offsetWidth);
+      var y = Math.min(Math.max(0, e.clientY - drag.dy), window.innerHeight - fab.offsetHeight);
+      fab.style.left = x + "px"; fab.style.top = y + "px"; fab.style.bottom = "auto";
+    });
+    fab.addEventListener("pointerup", function () {
+      if (drag && drag.moved) {
+        try { localStorage.setItem("back-fab-pos", JSON.stringify({ x: parseFloat(fab.style.left), y: parseFloat(fab.style.top) })); } catch (e) {}
+      }
+    });
+    fab.addEventListener("click", function (e) {
+      if (drag && drag.moved) { e.preventDefault(); drag = null; return; }
+      if (window.history.length > 1 && document.referrer) { e.preventDefault(); window.history.back(); }
+    });
+  }
+
+  // ---------- library cards: open the target card from a nav link / hash; open matches while filtering ----------
+  function openCardFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    var d = t && t.querySelector && t.querySelector("details");
+    if (d) d.open = true;
+  }
+  window.addEventListener("hashchange", openCardFromHash);
+  openCardFromHash();
+})();
+</script>
+</body>
+</html>
